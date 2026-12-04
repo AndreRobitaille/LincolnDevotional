@@ -1,0 +1,13 @@
+root = true
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[{script,permalink}.js]
+indent_style = space
+indent_size = 4
+
+[{theme,explore,static-entry-nav}.js]
+indent_style = space
+indent_size = 2
