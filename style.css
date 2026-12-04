@@ -408,6 +408,10 @@ a:focus-visible {
     text-wrap: balance;
 }
 
+.about-faq .entry-text + h4 {
+    margin-top: 1.5rem;
+}
+
 .about-link {
     font-weight: 600;
     color: var(--accent-strong);
