@@ -50,20 +50,22 @@
 
       <main class="main-content">
         
-          <nav class="entry-nav" aria-label="Entry navigation">
-            <a href="../december-31/">&larr; Previous</a>
-            
-            <div
-              class="date-picker-wrap"
-              data-entry-mmdd="0101"
-              data-routes-path="../../data/routes.json"
-            >
-              <span class="date-picker-label">Jump to</span>
-              <span class="current-date-display">January 1</span>
-              <input type="date" class="nav-date-input" aria-label="Jump to another date" />
-            </div>
-            <a href="../january-2/">Next &rarr;</a>
-          </nav>
+          <div>
+            <nav class="entry-nav" aria-label="Entry navigation">
+              <a href="../december-31/">&larr; Previous</a>
+              <div
+                class="date-picker-wrap"
+                data-entry-mmdd="0101"
+                data-routes-path="../../data/routes.json"
+              >
+                <span class="date-picker-label">Jump to</span>
+                <span class="current-date-display">January 1</span>
+                <input type="date" class="nav-date-input" aria-label="Jump to another date" aria-describedby="dateJumpStatus" />
+              </div>
+              <a href="../january-2/">Next &rarr;</a>
+            </nav>
+            <div id="dateJumpStatus" role="status"></div>
+          </div>
         <article class="entry-card" aria-live="polite">
           <header class="entry-header">
             <p class="entry-date">January 1</p>
@@ -111,7 +113,7 @@
         <p class="footer-legal"><a href="../../copyright.html">Copyright</a></p>
       </footer>
     </div>
-    <script src="../../static-entry-nav.js?v=20260519a"></script>
+    <script src="../../static-entry-nav.js?v=d5499e925135"></script>
     <script src="../../theme.js?v=20260123"></script>
     <script src="../../permalink.js?v=20260519a"></script>
   </body>

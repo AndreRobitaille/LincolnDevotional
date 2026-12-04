@@ -17,7 +17,10 @@ nohup.out
 
 # Local configuration and secrets
 .env
+.env.*
 __pycache__/
 *.pyc
 .worktrees/
 tmp/
+
+!/AGENTS.md

@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const dateInput = pickerWrap.querySelector(".nav-date-input");
   const currentDateDisplay = pickerWrap.querySelector(".current-date-display");
+  const status = document.getElementById("dateJumpStatus");
   const entryMmdd = pickerWrap.dataset.entryMmdd;
   const routesPath = pickerWrap.dataset.routesPath;
 
@@ -48,24 +49,27 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${value.slice(5, 7)}${value.slice(8, 10)}`;
   };
 
-  let routeMapPromise;
-  const loadRouteMap = async () => {
-    if (!routeMapPromise) {
-      routeMapPromise = fetch(routesPath).then((response) => {
+  let pendingRoutes;
+  const loadRouteMap = () => {
+    if (!pendingRoutes) {
+      pendingRoutes = fetch(routesPath).then((response) => {
         if (!response.ok) {
           throw new Error(`Failed to load route map: ${response.status}`);
         }
 
         return response.json();
+      }).finally(() => {
+        pendingRoutes = undefined;
       });
     }
 
-    return routeMapPromise;
+    return pendingRoutes;
   };
 
   const currentYearDate = buildCurrentYearDate(entryMmdd);
+  const initialPickerValue = currentYearDate ? toDateInputValue(currentYearDate) : "";
   if (currentYearDate) {
-    dateInput.value = toDateInputValue(currentYearDate);
+    dateInput.value = initialPickerValue;
     currentDateDisplay.title = `Current page date: ${currentDateDisplay.textContent}`;
   }
 
@@ -82,7 +86,12 @@ document.addEventListener("DOMContentLoaded", () => {
     event.stopPropagation();
   });
 
+  let latestSelection = 0;
   dateInput.addEventListener("change", async () => {
+    const selection = ++latestSelection;
+    if (status) {
+      status.textContent = "";
+    }
     const mmdd = getMmddFromInputValue(dateInput.value);
 
     if (!mmdd) {
@@ -92,15 +101,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const routes = await loadRouteMap();
-      const href = routes[mmdd];
-
-      if (!href) {
-        console.warn(`Static entry nav: no route found for ${mmdd}.`);
+      if (selection !== latestSelection) {
         return;
       }
 
+      const href = routes?.[mmdd];
+      if (typeof href !== "string" || !href) {
+        throw new Error(`No route for ${mmdd}`);
+      }
       window.location.href = href;
     } catch (error) {
+      if (selection !== latestSelection) {
+        return;
+      }
+
+      dateInput.value = initialPickerValue;
+      if (status) {
+        status.textContent = "Couldn’t jump to that date. Choose the date again to retry.";
+      }
       console.error("Static entry nav: failed to resolve route.", error);
     }
   });

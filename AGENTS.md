@@ -1,0 +1,1 @@
+# Lincoln Daily Devotional
