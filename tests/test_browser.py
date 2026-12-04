@@ -1,6 +1,7 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from functools import partial
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from os import environ
 from pathlib import Path
@@ -13,6 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 START_ENTRY = "entries/january-1/"
 LEAP_ENTRY = "entries/february-29/"
+ROUTE_MAP = "**/data/routes.json"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -90,6 +92,39 @@ class BrowserTests(unittest.TestCase):
             page.locator('input[type="date"]').fill("2024-02-29")
             page.wait_for_url(self.url + LEAP_ENTRY)
             expect(page.locator("article h1")).to_be_visible()
+
+    def test_failed_date_jump_announces_feedback_and_retries_the_same_date(self):
+        routes = json.loads((ROOT / "data/routes.json").read_text(encoding="utf-8"))
+        del routes["0229"]
+        failures = {
+            "unavailable": {"status": 503},
+            "invalid JSON": {"content_type": "application/json", "body": "{"},
+            "missing selected date": {"json": routes},
+        }
+        for fault, response in failures.items():
+            with self.subTest(fault=fault), self.page() as page:
+                page.route(ROUTE_MAP, lambda route: route.fulfill(**response), times=1)
+                page.goto(self.url + START_ENTRY)
+                title = page.locator("article h1").inner_text()
+                picker = page.locator('input[type="date"]')
+                picker.fill("2024-02-29")
+
+                expect(page.get_by_role("status")).to_contain_text("retry")
+                expect(page.locator("article h1")).to_have_text(title)
+                self.assertEqual(page.url, self.url + START_ENTRY)
+                picker.fill("2024-02-29")
+                page.wait_for_url(self.url + LEAP_ENTRY)
+
+    def test_latest_date_wins_when_two_choices_share_an_in_flight_manifest(self):
+        with self.page() as page:
+            page.goto(self.url + START_ENTRY)
+            page.locator('input[type="date"]').evaluate("""picker => {
+                for (const value of ['2024-02-29', '2024-03-01']) {
+                    picker.value = value;
+                    picker.dispatchEvent(new Event('change', {bubbles: true}));
+                }
+            }""")
+            page.wait_for_url(self.url + "entries/march-1/")
 
     def test_static_reading_and_year_end_links_work_without_javascript(self):
         with self.page(java_script_enabled=False) as page:

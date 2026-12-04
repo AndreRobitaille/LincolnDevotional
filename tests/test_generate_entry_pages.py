@@ -1,3 +1,4 @@
+from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 from datetime import date
@@ -439,7 +440,8 @@ class GenerateEntryPagesTests(unittest.TestCase):
             self.assertIn('type="date"', html)
             self.assertIn('data-entry-mmdd="0101"', html)
             self.assertIn('data-routes-path="../../data/routes.json"', html)
-            self.assertIn('<script src="../../static-entry-nav.js?v=20260519a"></script>', html)
+            version = sha256((ROOT / "static-entry-nav.js").read_bytes()).hexdigest()[:12]
+            self.assertIn(f'<script src="../../static-entry-nav.js?v={version}"></script>', html)
 
     def test_static_entry_permalink_avoids_share_filter_terms(self):
         with TemporaryDirectory() as tmp_dir:
