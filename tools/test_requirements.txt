@@ -1,0 +1,2 @@
+-r share_requirements.txt
+playwright==1.58.0

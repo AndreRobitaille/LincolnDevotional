@@ -126,6 +126,14 @@ and a successful `deploy` check, and prevents deletion and force pushes.
 
 ---
 
+## Design and release references
+
+- [Dated readings and crawlability](docs/superpowers/specs/2026-05-09-entry-pages-seo-design.md)
+- [Static date picker](docs/superpowers/specs/2026-05-19-static-entry-date-picker-design.md)
+- [Explore design](docs/superpowers/specs/2026-05-19-explore-topics-design.md) and [approved focused taxonomy](docs/superpowers/proposals/2026-11-01-focused-tags/README.md)
+- [Search metadata](docs/superpowers/specs/2026-05-20-seo-metadata-refresh-design.md) and [sharing previews](docs/SHARING.md)
+- [Historical SEO release review](docs/PR-11-REVIEW.md)
+
 ## Developer Tools
 
 The repository includes Python scripts in the `tools/` directory to manage data.
@@ -139,6 +147,17 @@ Create a `.env` file in the project root:
 ESV_API_KEY=your_api_key_here
 ```
 
+### Local validation
+
+The [deploy workflow](.github/workflows/deploy.yml) defines the CI checks. To run
+the local test suite with Chromium, install the pinned test dependencies.
+
+```bash
+python3 -m pip install -r tools/test_requirements.txt
+python3 -m playwright install chromium
+python3 -m unittest discover -s tests
+```
+
 ### Scripts
 
 - **Audit Topics**: `python3 tools/audit_topics.py`
@@ -149,8 +168,6 @@ ESV_API_KEY=your_api_key_here
 
 - **Generate Pages and Search Index**: `python3 tools/generate_entry_pages.py`
   Rebuilds committed entry pages, the explore page, and `data/search-index.json` from local data. ESV text comes only from `data/esv_cache.json`; generation makes no API calls. Before writing, the generator expands cached reference ranges and rejects more than 500 verse occurrences or more than half of any book. Book/chapter verse totals are read from the bundled KJV SWORD module using Python's standard library. Repeated or overlapping quotations count each time; unknown or invalid references fail the check.
-
-  Run `python3 -m unittest tests.test_generate_entry_pages tests.test_tag_entries_openai tests.test_share_images tests.test_audit_topics tests.test_render_home_reading tests.test_refresh_home_reading` after regeneration. The deploy workflow runs these tests and the sharing image checker before FTPS; pull requests run validation without uploading. The tests also detect a stale committed index.
 
 - **Generate Sharing Images**: `python3 tools/generate_share_images.py`
   Install the maintenance dependency with `python3 -m pip install -r tools/share_requirements.txt`. Rebuilds the 367 committed PNGs in `assets/og/v1/` using bundled artwork and fonts, with no API or AI calls. Run `python3 tools/generate_share_images.py --check` to verify all images without writing. Review changed source entries and their headlines before regeneration; see [Sharing previews](docs/SHARING.md).

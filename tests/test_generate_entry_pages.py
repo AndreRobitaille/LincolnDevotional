@@ -1,3 +1,4 @@
+from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 from datetime import date
@@ -439,7 +440,8 @@ class GenerateEntryPagesTests(unittest.TestCase):
             self.assertIn('type="date"', html)
             self.assertIn('data-entry-mmdd="0101"', html)
             self.assertIn('data-routes-path="../../data/routes.json"', html)
-            self.assertIn('<script src="../../static-entry-nav.js?v=20260519a"></script>', html)
+            version = sha256((ROOT / "static-entry-nav.js").read_bytes()).hexdigest()[:12]
+            self.assertIn(f'<script src="../../static-entry-nav.js?v={version}"></script>', html)
 
     def test_static_entry_permalink_avoids_share_filter_terms(self):
         with TemporaryDirectory() as tmp_dir:
@@ -777,7 +779,7 @@ class EsvLimitTests(unittest.TestCase):
 
     def test_deploy_runs_the_test_command_before_ftps_and_requires_success(self):
         workflow = (ROOT / ".github" / "workflows" / "deploy.yml").read_text()
-        command = "python3 -m unittest tests.test_generate_entry_pages tests.test_tag_entries_openai"
+        command = "python3 -m unittest discover -s tests"
         self.assertLess(workflow.index(command), workflow.index("uses: SamKirkland/FTP-Deploy-Action"))
         self.assertIn("if: ${{ success() && github.event_name != 'pull_request' }}", workflow)
         self.assertNotIn("continue-on-error", workflow)

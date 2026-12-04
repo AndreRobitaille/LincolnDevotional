@@ -7,9 +7,13 @@ on:
     branches: ["master"]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('deploy-{0}', github.ref) || 'publish-lincolndevotional' }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -19,13 +23,17 @@ jobs:
         with:
           python-version: '3.14'
 
-      - name: Install sharing image tools
-        run: python3 -m pip install -r tools/share_requirements.txt
-
-      - name: Validate pages, sharing images, and ESV limits
+      - name: Install validation tools
         run: |
+          python3 -m pip install -r tools/test_requirements.txt
+          python3 -m playwright install --with-deps chromium
+
+      - name: Validate source and generated site
+        run: |
+          for script in ./*.js; do node --check "$script" || exit 1; done
+          python3 -m compileall -q tools tests
           python3 tools/audit_topics.py
-          python3 -m unittest tests.test_generate_entry_pages tests.test_tag_entries_openai tests.test_share_images tests.test_audit_topics tests.test_render_home_reading tests.test_refresh_home_reading
+          python3 -m unittest discover -s tests
           python3 tools/generate_share_images.py --check
 
       - name: Stamp the home page with the build-date reading
@@ -46,6 +54,14 @@ jobs:
             **/.git*
             **/.git/**
             **/.github/**
+            **/.env
+            **/.env.*
+            **/.editorconfig
+            **/.agents/**
+            **/.codex/**
+            **/.cursor/**
+            **/.cursorrules
+            **/tmp/**
             **/docs/**
             **/data/entry_topics_cache.json
             **/tools/**

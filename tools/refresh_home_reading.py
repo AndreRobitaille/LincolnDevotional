@@ -172,6 +172,7 @@ class FtpsSession:
         self._ftp.delete(name)
 
     def size(self, name: str) -> int:
+        self._ftp.voidcmd("TYPE I")
         value = self._ftp.size(name)
         if value is None:
             raise OSError(f"FTP server did not return a size for {name}")

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
+from functools import cache
 from html import escape
 import hashlib
 import json
@@ -153,21 +154,22 @@ def render_common_social_meta(site_url, entry=None, title=None, description=None
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />'''
 
 
+@cache
 def build_static_asset_version():
-    return "20260519a"
+    return hashlib.sha256((ROOT / "static-entry-nav.js").read_bytes()).hexdigest()[:12]
 
 
 def render_static_date_picker(entry):
     return f"""
-            <div
-              class="date-picker-wrap"
-              data-entry-mmdd="{entry['mmdd']}"
-              data-routes-path="../../data/routes.json"
-            >
-              <span class="date-picker-label">Jump to</span>
-              <span class="current-date-display">{escape(entry['display_date'])}</span>
-              <input type="date" class="nav-date-input" aria-label="Jump to another date" />
-            </div>"""
+              <div
+                class="date-picker-wrap"
+                data-entry-mmdd="{entry['mmdd']}"
+                data-routes-path="../../data/routes.json"
+              >
+                <span class="date-picker-label">Jump to</span>
+                <span class="current-date-display">{escape(entry['display_date'])}</span>
+                <input type="date" class="nav-date-input" aria-label="Jump to another date" aria-describedby="dateJumpStatus" />
+              </div>"""
 
 
 def normalize_poem_lines(poem_text):
@@ -493,11 +495,13 @@ def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, top
     next_link = f'<a href="../{slugify_entry(next_entry)}/">Next &rarr;</a>'
     date_picker = render_static_date_picker(entry)
     navigation = f"""
-          <nav class="entry-nav" aria-label="Entry navigation">
-            {prev_link}
-            {date_picker}
-            {next_link}
-          </nav>"""
+          <div>
+            <nav class="entry-nav" aria-label="Entry navigation">
+              {prev_link}{date_picker}
+              {next_link}
+            </nav>
+            <div id="dateJumpStatus" role="status"></div>
+          </div>"""
 
     prev_head_link = f'<link rel="prev" href="{build_entry_href(previous_entry)}" />' if previous_entry else ""
     next_head_link = f'<link rel="next" href="{build_entry_href(next_entry)}" />' if next_entry else ""

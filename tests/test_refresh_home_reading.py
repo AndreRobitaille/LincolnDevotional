@@ -4,6 +4,7 @@ from io import StringIO
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -11,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from tools.refresh_home_reading import (
+    FtpsSession,
     activity_error,
     live_matches,
     main,
@@ -253,10 +255,20 @@ class RefreshHomeReadingTests(unittest.TestCase):
                     validate_publish(case_html, case_sitemap, case_when)
         self.assertEqual(session.files, before)
 
-    def test_committed_home_page_matches_its_stamp_date(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        validate_publish(html, sitemap, date(2026, 11, 19))
+    def test_repository_files_validate_after_a_render(self):
+        when = date(2026, 11, 19)
+        home_before = (ROOT / "index.html").read_bytes()
+        sitemap_before = (ROOT / "sitemap.xml").read_bytes()
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(ROOT / "data", root / "data")
+            shutil.copy(ROOT / "index.html", root / "index.html")
+            shutil.copy(ROOT / "sitemap.xml", root / "sitemap.xml")
+            rendered = rendered_bytes(root, when)
+        self.assertIn(b'data-entry-mmdd="1119"', rendered["index.html"])
+        self.assertIn(b"<lastmod>2026-11-19</lastmod>", rendered["sitemap.xml"])
+        self.assertEqual((ROOT / "index.html").read_bytes(), home_before)
+        self.assertEqual((ROOT / "sitemap.xml").read_bytes(), sitemap_before)
 
     def test_live_matches_is_false_when_live_is_missing(self):
         rendered = {"index.html": b"html", "sitemap.xml": b"map"}
@@ -300,6 +312,24 @@ class RefreshHomeReadingTests(unittest.TestCase):
         self.assertEqual(session.files["index.html"], rendered["index.html"])
         self.assertEqual(session.files["sitemap.xml"], rendered["sitemap.xml"])
         self.assertEqual(set(session.files), {"index.html", "sitemap.xml"})
+
+    def test_existence_check_uses_binary_mode_before_size(self):
+        class RecordingFtp:
+            def __init__(self):
+                self.commands = []
+
+            def voidcmd(self, command):
+                self.commands.append(command)
+
+            def size(self, name):
+                self.commands.append(f"SIZE {name}")
+                if "TYPE I" not in self.commands:
+                    raise OSError("550 SIZE not allowed in ASCII mode")
+                return 4
+
+        ftp = RecordingFtp()
+        self.assertTrue(FtpsSession(ftp).exists("index.html"))
+        self.assertEqual(ftp.commands, ["TYPE I", "SIZE index.html"])
 
     def test_size_mismatch_leaves_the_live_file_and_removes_the_temp(self):
         session = MemorySession({"index.html": b"original"})
@@ -403,17 +433,16 @@ class RefreshHomeReadingTests(unittest.TestCase):
         self.assertIn("tools/refresh_home_reading.py", workflow)
         self.assertNotIn("pull_request", workflow)
         self.assertNotIn("SamKirkland", workflow)
+        self.assertIn("publish-lincolndevotional", workflow)
+        deploy = (ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
+        self.assertIn("publish-lincolndevotional", deploy)
 
     def test_deploy_workflow_runs_refresh_tests_before_ftps(self):
         workflow = (ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
-        command = (
-            "python3 -m unittest tests.test_generate_entry_pages "
-            "tests.test_tag_entries_openai tests.test_share_images "
-            "tests.test_audit_topics tests.test_render_home_reading "
-            "tests.test_refresh_home_reading"
-        )
+        command = "python3 -m unittest discover -s tests"
         self.assertIn(command, workflow)
         self.assertLess(workflow.index(command), workflow.index("SamKirkland/FTP-Deploy-Action"))
+        self.assertTrue((ROOT / "tests" / "test_refresh_home_reading.py").is_file())
 
 
 if __name__ == "__main__":
