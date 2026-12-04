@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.14'
 
@@ -25,12 +25,15 @@ jobs:
       - name: Validate pages, sharing images, and ESV limits
         run: |
           python3 tools/audit_topics.py
-          python3 -m unittest tests.test_generate_entry_pages tests.test_tag_entries_openai tests.test_share_images tests.test_audit_topics
+          python3 -m unittest tests.test_generate_entry_pages tests.test_tag_entries_openai tests.test_share_images tests.test_audit_topics tests.test_render_home_reading
           python3 tools/generate_share_images.py --check
+
+      - name: Stamp the home page with the build-date reading
+        run: python3 tools/render_home_reading.py
 
       - name: Deploy via FTPS
         if: ${{ success() && github.event_name != 'pull_request' }}
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
