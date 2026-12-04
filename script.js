@@ -67,8 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
             displayEntryForDate(currentDate);
         } catch (error) {
             console.error("Could not load devotional data:", error);
-            devotionalContent.title.textContent = "Error loading data.";
-            devotionalContent.devotional.textContent = error.message; // Show specific error on screen
+            if (!renderedMmdd()) {
+                devotionalContent.title.textContent = "Error loading data.";
+                devotionalContent.devotional.textContent = error.message;
+            }
         }
     }
 
