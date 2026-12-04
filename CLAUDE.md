@@ -4,7 +4,10 @@
 
 **Pushing to `master` deploys straight to production.** `.github/workflows/deploy.yml`
 FTPS-uploads the repo root to the live cPanel host on every push to `master`. The home
-page stamp uses today's date in Central time. There is no staging step and no manual gate. Work on a branch; merge only when the change is ready to
+page stamp uses today's date in Central time. `.github/workflows/refresh-home.yml` runs
+at 05:05 and 06:05 UTC and uploads only `index.html` and `sitemap.xml` for the
+Central-time reading. It does not commit the rendered page. There is no
+staging step and no manual gate. Work on a branch; merge only when the change is ready to
 be live. `master` is the default branch. Pull requests targeting it run validation
 without uploading. See [README.md](README.md#deployment-and-default-branch) for updating
 an existing clone after the branch rename.
@@ -25,12 +28,13 @@ import `tools.*` and resolve `tests/`:
 
 ```bash
 python3 tools/audit_topics.py
-python3 -m unittest tests.test_generate_entry_pages tests.test_tag_entries_openai tests.test_share_images tests.test_audit_topics tests.test_render_home_reading
+python3 -m unittest tests.test_generate_entry_pages tests.test_tag_entries_openai tests.test_share_images tests.test_audit_topics tests.test_render_home_reading tests.test_refresh_home_reading
 python3 tools/generate_share_images.py --check
 ```
 
 The tests mock their network calls, so no API keys are needed. They cover page and
-search generation, topic assignment and validation, sharing images, and ESV limits.
+search generation, topic assignment and validation, sharing images, ESV limits, and
+the nightly home reading.
 The front-end has no automated tests. For UI changes, verify by hand: load a date, use
 the date picker, toggle light/dark, and check the console for errors.
 
