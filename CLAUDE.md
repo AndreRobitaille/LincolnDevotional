@@ -4,7 +4,10 @@
 
 **Pushing to `master` deploys straight to production.** `.github/workflows/deploy.yml`
 FTPS-uploads the repo root to the live cPanel host on every push to `master`. The home
-page stamp uses today's date in Central time. There is no staging step and no manual gate. Work on a branch; merge only when the change is ready to
+page stamp uses today's date in Central time. `.github/workflows/refresh-home.yml` runs
+at 05:05 and 06:05 UTC and uploads only `index.html` and `sitemap.xml` for the
+Central-time reading. It does not commit the rendered page. There is no
+staging step and no manual gate. Work on a branch; merge only when the change is ready to
 be live. `master` is the default branch. Pull requests targeting it run validation
 without uploading. See [README.md](README.md#deployment-and-default-branch) for updating
 an existing clone after the branch rename.

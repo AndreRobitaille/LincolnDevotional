@@ -7,6 +7,10 @@ on:
     branches: ["master"]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('deploy-{0}', github.ref) || 'publish-lincolndevotional' }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-24.04
