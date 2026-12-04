@@ -4,6 +4,8 @@ from io import StringIO
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -376,6 +378,20 @@ class RefreshHomeReadingTests(unittest.TestCase):
             self.assertNotIn(password, stderr.getvalue())
             self.assertEqual(entry.read_text(encoding="utf-8"), "sentinel")
             self.assertEqual((root / "data" / "entries.json").read_bytes(), entries_bytes)
+
+    def test_workflow_command_runs_the_script_file(self):
+        workflow = (ROOT / ".github" / "workflows" / "refresh-home.yml").read_text(encoding="utf-8")
+        command = "python3 tools/refresh_home_reading.py"
+        self.assertIn(command, workflow)
+        completed = subprocess.run(
+            [sys.executable, "tools/refresh_home_reading.py", "--help"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertIn("--root", completed.stdout)
 
     def test_refresh_workflow_schedules_the_script_without_a_full_deploy(self):
         workflow = (ROOT / ".github" / "workflows" / "refresh-home.yml").read_text(encoding="utf-8")

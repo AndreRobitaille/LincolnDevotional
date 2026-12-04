@@ -102,14 +102,15 @@ reading into the home page, and then uploads the site to production over FTPS. T
 requests targeting `master` run the same validation without uploading.
 
 `.github/workflows/refresh-home.yml` runs at 05:05 and 06:05 UTC. It renders the
-Central-time reading and uploads only `index.html` and `sitemap.xml`. The 05:05 UTC
-run publishes the new day during daylight time. During standard time, 05:05 UTC is
-still the previous evening in Chicago. That run leaves the current day in place.
-Matching live files stay in place. The workflow checks both files before upload.
-It stores each file under a temporary name and then renames that file into place.
-If `master` has no commit for 45 days, the job fails and says GitHub disables
-scheduled workflows on a public repository after 60 days without a commit. The
-workflow does not commit the rendered page.
+Central-time reading and uploads only `index.html` and `sitemap.xml`. During daylight
+time, 05:05 UTC is just after midnight in Chicago and publishes that new day. During
+standard time, 05:05 UTC is still the previous evening, so the run publishes that
+Chicago date and does not publish the UTC date. The 06:05 UTC run is after midnight
+in both seasons. Matching live files stay in place. The workflow checks both files
+before upload. It stores each file under a temporary name and then renames that file
+into place. If `master` has no commit for 45 days, the job fails and says GitHub
+disables scheduled workflows on a public repository after 60 days without a commit.
+The workflow does not commit the rendered page.
 
 For an existing clone whose local branch is still named `main`, update it with:
 

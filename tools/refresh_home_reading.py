@@ -13,10 +13,12 @@ from io import BytesIO
 from pathlib import Path
 from typing import Protocol
 
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from tools.render_home_reading import central_today, render_root
 
-
-ROOT = Path(__file__).resolve().parent.parent
 HOME_LOC = "https://lincolndevotional.com/"
 UPLOAD_NAMES = ("index.html", "sitemap.xml")
 REQUIRED_SLOTS = ("title", "kjv", "verse-ref", "poem")
@@ -119,10 +121,12 @@ def activity_error(last_commit_at: datetime, now: datetime) -> str | None:
         return None
     days = elapsed.days
     return (
-        f"The last commit is {days} days old, GitHub disables scheduled workflows "
-        f"on a public repository after {SCHEDULE_CUTOFF_DAYS} days without a commit, "
-        "this run still published or left the live files in place, a commit on master "
-        "resets the clock, and a stopped schedule is re-enabled from the Actions tab."
+        f"The last commit is {days} days old. "
+        f"GitHub disables scheduled workflows on a public repository after "
+        f"{SCHEDULE_CUTOFF_DAYS} days without a commit. "
+        "This run still published or left the live files in place. "
+        "A commit on master resets the clock. "
+        "Re-enable a stopped schedule from the Actions tab."
     )
 
 
