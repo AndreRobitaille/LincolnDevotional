@@ -1,6 +1,7 @@
 name: Refresh home reading
 
 on:
+  # Two UTC slots cover just after midnight Central in both CST and CDT.
   schedule:
     - cron: '5 5 * * *'
     - cron: '5 6 * * *'
