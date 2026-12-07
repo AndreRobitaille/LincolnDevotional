@@ -101,12 +101,14 @@ runs the Python tests, checks the committed sharing images, writes that day's
 reading into the home page, and then uploads the site to production over FTPS. There is no staging step or manual deployment gate. Pull
 requests targeting `master` run the same validation without uploading.
 
-`.github/workflows/refresh-home.yml` runs at 05:05 and 06:05 UTC. It renders the
-Central-time reading and uploads only `index.html` and `sitemap.xml`. During daylight
-time, 05:05 UTC is just after midnight in Chicago and publishes that new day. During
-standard time, 05:05 UTC is still the previous evening, so the run publishes that
-Chicago date and does not publish the UTC date. The 06:05 UTC run is after midnight
-in both seasons. Matching live files stay in place. The workflow checks both files
+`.github/workflows/refresh-home.yml` runs at 05:37, 06:37, and 15:17 UTC. It renders
+the Central-time reading and uploads only `index.html` and `sitemap.xml`. During
+daylight time, 05:37 UTC is 12:37 AM CDT, just after midnight in Chicago, and publishes
+that new day. During standard time, 05:37 UTC is 11:37 PM CST, still the previous
+evening, so the run publishes that Chicago date and does not publish the UTC date. The
+06:37 UTC run is after midnight in both seasons: 12:37 AM CST or 1:37 AM CDT. The
+15:17 UTC run is a mid-morning backup if an overnight run is delayed or dropped:
+9:17 AM CST or 10:17 AM CDT. Matching live files stay in place. The workflow checks both files
 before upload. It stores each file under a temporary name and then renames that file
 into place. If `master` has no commit for 45 days, the job fails and says GitHub
 disables scheduled workflows on a public repository after 60 days without a commit.
