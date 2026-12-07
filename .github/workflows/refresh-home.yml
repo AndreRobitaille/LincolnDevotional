@@ -1,10 +1,13 @@
 name: Refresh home reading
 
 on:
-  # Two UTC slots cover just after midnight Central in both CST and CDT.
+  # Overnight slots cover just after midnight Central in both CST and CDT.
+  # Minute 37 avoids GitHub's high-load start of the hour. 15:17 UTC is a
+  # mid-morning Central backup if an overnight run is delayed or dropped.
   schedule:
-    - cron: '5 5 * * *'
-    - cron: '5 6 * * *'
+    - cron: '37 5 * * *'
+    - cron: '37 6 * * *'
+    - cron: '17 15 * * *'
   workflow_dispatch:
 
 permissions:

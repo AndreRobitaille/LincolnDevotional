@@ -187,12 +187,14 @@ class RefreshHomeReadingTests(unittest.TestCase):
         self.assertEqual(scheduled_reading_date(utc(2026, 7, 15, 5, 0)), date(2026, 7, 15))
 
     def test_both_cron_times_during_standard_time(self):
-        self.assertEqual(scheduled_reading_date(utc(2026, 1, 15, 5, 5)), date(2026, 1, 14))
-        self.assertEqual(scheduled_reading_date(utc(2026, 1, 15, 6, 5)), date(2026, 1, 15))
+        self.assertEqual(scheduled_reading_date(utc(2026, 1, 15, 5, 37)), date(2026, 1, 14))
+        self.assertEqual(scheduled_reading_date(utc(2026, 1, 15, 6, 37)), date(2026, 1, 15))
+        self.assertEqual(scheduled_reading_date(utc(2026, 1, 15, 15, 17)), date(2026, 1, 15))
 
     def test_both_cron_times_during_daylight_time(self):
-        self.assertEqual(scheduled_reading_date(utc(2026, 7, 15, 5, 5)), date(2026, 7, 15))
-        self.assertEqual(scheduled_reading_date(utc(2026, 7, 15, 6, 5)), date(2026, 7, 15))
+        self.assertEqual(scheduled_reading_date(utc(2026, 7, 15, 5, 37)), date(2026, 7, 15))
+        self.assertEqual(scheduled_reading_date(utc(2026, 7, 15, 6, 37)), date(2026, 7, 15))
+        self.assertEqual(scheduled_reading_date(utc(2026, 7, 15, 15, 17)), date(2026, 7, 15))
 
     def test_spring_forward_2026_second_sunday(self):
         before = scheduled_reading_date(utc(2026, 3, 8, 5, 5))
@@ -425,8 +427,9 @@ class RefreshHomeReadingTests(unittest.TestCase):
 
     def test_refresh_workflow_schedules_the_script_without_a_full_deploy(self):
         workflow = (ROOT / ".github" / "workflows" / "refresh-home.yml").read_text(encoding="utf-8")
-        self.assertIn("cron: '5 5 * * *'", workflow)
-        self.assertIn("cron: '5 6 * * *'", workflow)
+        self.assertIn("cron: '37 5 * * *'", workflow)
+        self.assertIn("cron: '37 6 * * *'", workflow)
+        self.assertIn("cron: '17 15 * * *'", workflow)
         self.assertIn("workflow_dispatch", workflow)
         for name in ("FTP_SERVER", "FTP_USERNAME", "FTP_PASSWORD", "FTP_SERVER_DIR"):
             self.assertIn(name, workflow)
