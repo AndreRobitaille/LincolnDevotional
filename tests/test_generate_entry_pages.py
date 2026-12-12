@@ -36,6 +36,29 @@ def assert_in_order(test_case, html, fragments):
         current_index = next_index
 
 
+def script_tag(prefix, name):
+    version = sha256((ROOT / name).read_bytes()).hexdigest()[:12]
+    return f'<script defer src="{prefix}{name}?v={version}"></script>'
+
+
+def assert_page_assets(test_case, html, prefix):
+    head, body = html.split("</head>")
+    test_case.assertIn(script_tag(prefix, "analytics.js"), head)
+    test_case.assertEqual(html.count("analytics.js"), 1)
+    test_case.assertNotIn("<script src=", body)
+    test_case.assertNotIn("fonts.googleapis.com", html)
+    test_case.assertNotIn("fonts.gstatic.com", html)
+    style = (ROOT / "style.css").read_text()
+    test_case.assertIn(f'{prefix}style.css?v={sha256(style.encode()).hexdigest()[:12]}', head)
+    fonts = re.findall(r'<link rel="preload" href="([^"]+)" as="font" type="font/woff2" crossorigin />', head)
+    test_case.assertEqual(len(set(fonts)), 2)
+    for url in fonts:
+        test_case.assertTrue(url.startswith(prefix + "assets/fonts/"))
+        path = url.removeprefix(prefix)
+        test_case.assertIn(f'url("{path}")', style)
+        test_case.assertTrue((ROOT / path).read_bytes().startswith(b"wOF2"))
+
+
 class ExploreLinksParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -285,8 +308,9 @@ class GenerateEntryPagesTests(unittest.TestCase):
             self.assertIn('<footer class="site-footer">', explore_html)
             self.assertNotIn('static-entry-nav.js', explore_html)
             self.assertNotIn('permalink.js', explore_html)
-            self.assertIn('<script src="../theme.js?v=20261212"></script>', explore_html)
-            self.assertIn('<script src="../explore.js', explore_html)
+            assert_in_order(self, explore_html, [
+                script_tag("../", name) for name in ("library.js", "theme.js", "explore.js")
+            ])
 
             # New browse UI elements
             self.assertIn("Find a devotion for today’s need", explore_html)
@@ -298,9 +322,9 @@ class GenerateEntryPagesTests(unittest.TestCase):
             self.assertIn('id="explore-data"', explore_html)
 
             # Topic and need chips render
-            self.assertIn('data-facet="topic"', explore_html)
-            self.assertIn('data-slug="comfort"', explore_html)
-            self.assertIn('data-facet="need"', explore_html)
+            self.assertIn('<form class="collection-picker" method="get"', explore_html)
+            self.assertIn('type="submit" name="topic" value="comfort"', explore_html)
+            self.assertIn('type="submit" name="need"', explore_html)
 
             # Entry-page chips link to the canonical filtered URL
             self.assertIn('class="entry-topic-chips"', entry_html)
@@ -330,7 +354,7 @@ class GenerateEntryPagesTests(unittest.TestCase):
         self.assertIn('2 devotions</span>', html)
         self.assertIn('1 devotion</span>', html)
         self.assertNotIn('Loading devotions', html)
-        assert_in_order(self, html, ['January</h3>', 'February</h3>'])
+        assert_in_order(self, html, ['January</h2>', 'February</h2>'])
 
     def test_generate_site_adds_common_social_metadata_to_entries_and_explore(self):
         with TemporaryDirectory() as tmp_dir:
@@ -440,8 +464,7 @@ class GenerateEntryPagesTests(unittest.TestCase):
             self.assertIn('type="date"', html)
             self.assertIn('data-entry-mmdd="0101"', html)
             self.assertIn('data-routes-path="../../data/routes.json"', html)
-            version = sha256((ROOT / "static-entry-nav.js").read_bytes()).hexdigest()[:12]
-            self.assertIn(f'<script src="../../static-entry-nav.js?v={version}"></script>', html)
+            self.assertIn(script_tag("../../", "static-entry-nav.js"), html)
 
     def test_static_entry_permalink_avoids_share_filter_terms(self):
         with TemporaryDirectory() as tmp_dir:
@@ -454,7 +477,7 @@ class GenerateEntryPagesTests(unittest.TestCase):
             self.assertIn('id="devotionLinkArea"', html)
             self.assertIn('id="devotionLink"', html)
             self.assertIn('Share this devotion', html)
-            self.assertIn('<script src="../../permalink.js?v=20260519a"></script>', html)
+            self.assertIn(script_tag("../../", "permalink.js"), html)
             self.assertNotIn('entry-share', html)
             self.assertNotIn('share.js', html)
 
@@ -549,13 +572,10 @@ class GenerateEntryPagesTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<h1\b", html)), 1)
         self.assertIn(f'<h1 class="entry-title">{self.entries[0]["title"]}</h1>', html)
         self.assertIn('<p class="site-title">The Believer\'s Daily Treasure</p>', html)
-        self.assertNotIn("<h2", html)
+        self.assertEqual(re.findall(r'<h2 class="entry-section-title">(.+?)</h2>', html), ["Scripture", "Poem"])
         self.assertIn('<a aria-current="page" href="/">Today</a>', html)
         self.assertNotIn("index.html", html)
-        self.assertIn('rel="preload" as="style"', html)
-        self.assertIn("onload=\"this.onload=null;this.rel='stylesheet'\"", html)
-        self.assertIn("<noscript><link rel=\"stylesheet\"", html)
-        self.assertIn('<script defer src="../../analytics.js?v=20261212"></script>', html)
+        assert_page_assets(self, html, "../../")
 
         self.assertEqual(len(EXPLORE_TITLE), 64)
         self.assertEqual(len(EXPLORE_DESCRIPTION), 147)
@@ -567,7 +587,7 @@ class GenerateEntryPagesTests(unittest.TestCase):
         self.assertIn('<p class="site-title">The Believer\'s Daily Treasure</p>', explore)
         self.assertIn('<a href="/">Today</a>', explore)
         self.assertNotIn("index.html", explore)
-        self.assertIn('<script defer src="../analytics.js?v=20261212"></script>', explore)
+        assert_page_assets(self, explore, "../")
 
     def test_sitemap_lastmod_is_stable_until_page_content_changes(self):
         with TemporaryDirectory() as tmp_dir:
@@ -660,8 +680,7 @@ class GenerateEntryPagesTests(unittest.TestCase):
         self.assertIn('<h1 class="site-title">The Believer\'s Daily Treasure</h1>', html)
         self.assertEqual(len(re.findall(r"<h1\b", html)), 1)
         self.assertIn('<a aria-current="page" href="/">Today</a>', html)
-        self.assertIn('<script defer src="analytics.js?v=20261212"></script>', html)
-        self.assertIn('rel="preload" as="style"', html)
+        assert_page_assets(self, html, "")
 
     def test_home_has_no_intro_and_keeps_the_noscript_browse_link(self):
         home = (ROOT / "index.html").read_text()
@@ -684,11 +703,11 @@ class GenerateEntryPagesTests(unittest.TestCase):
             self.assertIn(f"<h1 class=\"entry-title about-title\">", html)
             self.assertIn(heading, html)
             self.assertIn('<p class="site-title">The Believer\'s Daily Treasure</p>', html)
-            self.assertNotIn("<h2", html)
+            self.assertIn('<h2 class="entry-section-title">', html)
+            self.assertNotIn("<h4", html)
             self.assertIn('<a href="/">Today</a>', html)
             self.assertNotIn('href="index.html"', html)
-            self.assertIn('<script defer src="analytics.js?v=20261212"></script>', html)
-            self.assertIn("<noscript><link rel=\"stylesheet\"", html)
+            assert_page_assets(self, html, "")
 
     def test_scripts_other_than_analytics_do_not_call_gtag(self):
         for path in ROOT.glob("*.js"):

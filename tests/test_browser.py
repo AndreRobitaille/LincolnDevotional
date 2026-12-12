@@ -1,5 +1,5 @@
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from functools import partial
 import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -9,6 +9,7 @@ from threading import Thread
 import unittest
 
 from playwright.sync_api import expect, sync_playwright
+from tools.render_home_reading import apply_home_reading, build_reading
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -77,6 +78,115 @@ class BrowserTests(unittest.TestCase):
             page.locator("#prevDayBtn").click()
             expect(page.locator("#entryDisplayDate")).to_have_text("February 29")
 
+    def serve_home(self, page, when):
+        def data(name):
+            return json.loads((ROOT / "data" / name).read_text())
+
+        reading = build_reading(data("entries.json"), data("esv_cache.json"), data("routes.json"), when)
+        html, _ = apply_home_reading(
+            (ROOT / "index.html").read_text(), (ROOT / "sitemap.xml").read_text(), reading
+        )
+        page.route(self.url, lambda route: route.fulfill(content_type="text/html", body=html))
+
+    def test_home_local_date_and_arrows_need_no_archive_even_across_new_year(self):
+        with self.page(timezone_id="America/Los_Angeles") as page:
+            self.serve_home(page, date(2027, 1, 1))
+            page.clock.set_fixed_time(datetime(2027, 1, 1, 7, tzinfo=timezone.utc))
+            requests = []
+            page.on("request", lambda request: requests.append(request.url))
+            page.goto(self.url)
+            expect(page.locator("#currentDisplayDate")).to_have_text("December 31")
+            expect(page.locator("#datePicker")).to_have_value("2026-12-31")
+            expect(page.locator(".bookmark")).to_be_visible()
+            page.locator("#prevDayBtn").click()
+            expect(page.locator("#entryDisplayDate")).to_have_text("December 30")
+            page.locator("#nextDayBtn").click()
+            page.locator("#nextDayBtn").click()
+            expect(page.locator("#entryDisplayDate")).to_have_text("January 1")
+            expect(page.locator("#datePicker")).to_have_value("2027-01-01")
+            expect(page.locator("#devotionLink")).to_have_attribute("href", "/entries/january-1/")
+            self.assertFalse(any(url.endswith(("entries.json", "esv_cache.json", "routes.json", "search-index.json"))
+                                 for url in requests))
+            self.assertEqual(page.evaluate("readingLibrary.list('recent').map(item => item.day)"),
+                             ["0101", "1231", "1230"])
+
+    def test_home_failed_date_change_preserves_the_reading_and_retries(self):
+        with self.page(timezone_id="UTC") as page:
+            self.serve_home(page, date(2026, 2, 28))
+            page.clock.set_fixed_time(datetime(2026, 2, 28, 12, tzinfo=timezone.utc))
+            page.route("**/data/entries.json", lambda route: route.fulfill(status=503), times=1)
+            page.goto(self.url)
+            page.locator("#nextDayBtn").click()
+            expect(page.locator("#entryDisplayDate")).to_have_text("February 29")
+            expect(page.locator("#datePicker")).to_have_value("2024-02-29")
+            page.locator("#datePicker").fill("2026-08-08")
+            expect(page.locator("#dateJumpStatus")).to_contain_text("retry")
+            expect(page.locator("#entryDisplayDate")).to_have_text("February 29")
+            expect(page.locator("#devotionLink")).to_have_attribute("href", "/entries/february-29/")
+            expect(page.locator("#datePicker")).to_have_value("2024-02-29")
+            page.locator("#datePicker").fill("2026-08-08")
+            expect(page.locator("#entryDisplayDate")).to_have_text("August 8")
+            expect(page.locator("#dateJumpStatus")).to_be_empty()
+            expect(page.locator(".entry-topic-chips")).to_contain_text("Grief")
+
+    def test_late_archive_response_does_not_overwrite_a_nearby_reading(self):
+        with self.page(timezone_id="UTC") as page:
+            self.serve_home(page, date(2026, 1, 1))
+            page.clock.set_fixed_time(datetime(2026, 1, 1, 12, tzinfo=timezone.utc))
+            pending = []
+            page.route("**/data/entries.json", lambda route: pending.append(route))
+            page.goto(self.url)
+            picker = page.locator("#datePicker")
+            with page.expect_request("**/data/entries.json"):
+                picker.fill("2026-08-08")
+            expect(page.locator("#currentDisplayDate")).to_have_text("Loading…")
+            picker.fill("2026-09-08")
+            picker.fill("2026-01-02")
+            expect(page.locator("#entryDisplayDate")).to_have_text("January 2")
+            self.assertEqual(len(pending), 1)
+            with page.expect_response("**/data/entries.json"):
+                pending[0].continue_()
+            picker.fill("2026-10-23")
+            expect(page.locator("#entryDisplayDate")).to_have_text("October 23")
+            self.assertEqual(page.evaluate("readingLibrary.list('recent').map(item => item.day)"),
+                             ["1023", "0102", "0101"])
+            self.assertEqual(len(pending), 1)
+
+    def test_returning_to_today_while_the_archive_fails_does_not_break_the_next_jump(self):
+        with self.page(timezone_id="UTC") as page:
+            self.serve_home(page, date(2026, 1, 1))
+            page.clock.set_fixed_time(datetime(2026, 1, 1, 12, tzinfo=timezone.utc))
+            pending = []
+            page.route("**/data/entries.json", lambda route: pending.append(route), times=1)
+            page.goto(self.url)
+            picker = page.locator("#datePicker")
+            with page.expect_request("**/data/entries.json"):
+                picker.fill("2026-08-08")
+            picker.fill("2026-01-01")
+            with page.expect_response("**/data/entries.json"):
+                pending[0].fulfill(status=503)
+            expect(page.locator("#currentDisplayDate")).to_have_text("January 1")
+            expect(page.locator("#dateJumpStatus")).to_be_empty()
+            picker.fill("2026-08-08")
+            expect(page.locator("#currentDisplayDate")).to_have_text("August 8")
+
+    def test_unavailable_scripts_leave_the_stamped_date_both_translations_and_real_links(self):
+        with self.page() as page:
+            self.serve_home(page, date(2026, 1, 1))
+            page.route("**/*.js?*", lambda route: route.abort())
+            page.goto(self.url)
+            expect(page.locator(".entry-controls")).to_be_hidden()
+            expect(page.locator("#entryDisplayDate")).to_be_visible()
+            expect(page.locator("#entryDisplayDate")).to_have_text("January 1")
+            expect(page.locator(".verse-block:visible")).to_have_count(2)
+            expect(page.locator(".site-nav [href$='#library']")).to_be_hidden()
+            page.locator("#devotionLink").click()
+            page.wait_for_url(self.url + START_ENTRY)
+            expect(page.locator(".nav-date-input")).to_be_hidden()
+            expect(page.locator(".verse-block:visible")).to_have_count(2)
+            page.get_by_role("link", name="Next").click()
+            page.wait_for_url(self.url + "entries/january-2/")
+
     def test_theme_follows_system_and_persists_an_explicit_preference(self):
         with self.page(color_scheme="dark") as page:
             page.goto(self.url)
@@ -86,6 +196,95 @@ class BrowserTests(unittest.TestCase):
             expect(page.locator("html")).to_have_attribute("data-theme", "light")
             page.goto(self.url + LEAP_ENTRY)
             expect(page.locator("html")).to_have_attribute("data-theme", "light")
+
+    def test_slow_scripts_keep_the_reading_and_archive_in_place(self):
+        for path, selector in (
+            (LEAP_ENTRY, ".entry-poem"),
+            ("entries/august-8/#need=grieving-a-loss", ".entry-poem"),
+            ("explore/", "#month-1"),
+        ):
+            with self.subTest(path=path), self.page(viewport={"width": 390, "height": 844}) as page:
+                page.add_init_script("""
+                    localStorage.setItem("theme", "dark");
+                    localStorage.setItem("treasure.translation", '"esv"');
+                    localStorage.setItem("treasure.size", '"large"');
+                """)
+                pending = []
+                page.route("**/theme.js?*", lambda route: pending.append(route))
+                page.goto(self.url + path, wait_until="commit")
+                target = page.locator(selector)
+                expect(target).to_be_visible()
+                page.evaluate("document.fonts.ready")
+                expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+                expect(page.locator("html")).to_have_attribute("data-size", "large")
+                if path == LEAP_ENTRY:
+                    expect(page.locator(".verse-block").first).to_be_hidden()
+                    expect(page.locator(".verse-block").last).to_be_visible()
+                if "#need=" in path:
+                    expect(page.locator(".entry-nav")).to_be_hidden()
+                    expect(page.locator(".entry-date")).to_be_visible()
+                before = target.bounding_box()["y"]
+                pending[0].continue_()
+                page.wait_for_load_state("load")
+                expect(page.locator(".open-settings")).to_be_visible()
+                self.assertAlmostEqual(target.bounding_box()["y"], before, delta=1)
+
+    def test_unavailable_explore_script_reveals_the_archive_on_a_library_link(self):
+        with self.page() as page:
+            page.route("**/explore.js?*", lambda route: route.abort())
+            page.goto(self.url + "explore/#library")
+            expect(page.locator(".explore-opening")).to_be_hidden()
+            expect(page.locator(".collection-picker")).to_be_hidden()
+            expect(page.locator(".explore-entry")).to_have_count(366)
+            page.locator(".explore-entry").first.click()
+            page.wait_for_url(self.url + START_ENTRY)
+
+    def test_search_typed_before_the_script_loads_survives_and_stays_private(self):
+        with self.page() as page:
+            pending = []
+            page.route("**/explore.js?*", lambda route: pending.append(route))
+            page.goto(self.url + "explore/", wait_until="commit")
+            search = page.get_by_role("searchbox")
+            search.fill("Matthew 6:6")
+            pending[0].continue_()
+            page.wait_for_load_state("load")
+            expect(search).to_be_focused()
+            expect(search).to_have_value("Matthew 6:6")
+            expect(page.locator(".explore-entry")).to_have_count(1)
+            self.assertEqual(page.url, self.url + "explore/")
+
+    def test_collection_opens_with_the_keyboard_before_the_script_loads(self):
+        with self.page() as page:
+            pending = []
+            page.route("**/explore.js?*", lambda route: pending.append(route), times=1)
+            page.goto(self.url + "explore/", wait_until="commit")
+            page.get_by_role("searchbox").fill("private")
+            chip = page.get_by_role("button", name="Grief", exact=False)
+            chip.press("Enter")
+            page.wait_for_url(self.url + "explore/?need=grieving-a-loss")
+            expect(page.locator("h1")).to_have_text("Grief")
+            expect(page.locator(".explore-entry")).to_have_count(3)
+            self.assertEqual(len(pending), 1)
+            pending[0].abort()
+
+    def test_analytics_configures_once_without_private_collection_or_library_choices(self):
+        with self.page() as page:
+            page.goto(self.url + "explore/?need=grieving-a-loss&utm_source=weekly")
+            config = """dataLayer.filter(event => event[0] === 'config').map(event => event[2])"""
+            self.assertEqual(page.evaluate(config), [
+                {"page_location": self.url + "explore/?utm_source=weekly", "page_referrer": ""},
+            ])
+            page.locator(".explore-entry").first.click()
+            page.wait_for_load_state("load")
+            self.assertEqual(page.evaluate(config), [
+                {"page_location": self.url + "entries/august-8/", "page_referrer": self.url + "explore/"},
+            ])
+            page.get_by_role("link", name="Library").click()
+            expect(page.get_by_role("heading", name="Your library")).to_be_visible()
+            page.get_by_role("button", name="History").click()
+            self.assertEqual(page.evaluate(config), [
+                {"page_location": self.url + "explore/", "page_referrer": self.url + "entries/august-8/"},
+            ])
 
     def test_static_picker_navigates_to_leap_day(self):
         with self.page() as page:
@@ -145,10 +344,10 @@ class BrowserTests(unittest.TestCase):
             suggestion = retired.get_by_role("link").first
             suggestion.click()
             expect(retired).to_be_hidden()
-            expect(page.locator('button[data-facet][aria-pressed="true"]')).to_have_count(1)
+            expect(page.locator('.facet-chip[aria-pressed="true"]')).to_have_count(1)
             page.get_by_role("searchbox").fill("find-no-reading-165")
             expect(page.locator("[data-result-count]")).to_have_text("0 devotions")
-            expect(page.locator('button[data-facet][aria-pressed="true"]')).to_have_count(1)
+            expect(page.locator('.facet-chip[aria-pressed="true"]')).to_have_count(1)
 
     def test_mobile_collection_preserves_context_and_shares_a_plain_date(self):
         with self.page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True) as page:
@@ -311,6 +510,7 @@ class BrowserTests(unittest.TestCase):
             page.goto(self.url + "entries/august-8/#need=grieving-a-loss")
             page.locator(".bookmark").click()
             page.get_by_role("link", name="Library").click()
+            expect(page.get_by_role("heading", name="Your library")).to_be_visible()
             expect(page.locator(".explore-entry")).to_have_attribute(
                 "href", "/entries/august-8/#need=grieving-a-loss"
             )
@@ -349,9 +549,9 @@ class BrowserTests(unittest.TestCase):
         with self.page() as page:
             page.goto(self.url + "explore/")
             page.get_by_label("Jump to month").select_option("12")
-            expect(page.locator("#month-12 h3")).to_be_focused()
+            expect(page.get_by_role("heading", name="December", level=2)).to_be_focused()
             page.locator(".topic-picker summary").click()
-            page.locator('[data-slug="drawing-near-in-prayer"]').click()
+            page.locator('button[value="drawing-near-in-prayer"]').click()
             expect(page.locator(".explore-entry")).to_have_count(12)
             page.get_by_role("searchbox").fill("Matthew 6:6")
             expect(page.locator(".explore-entry")).to_have_count(1)

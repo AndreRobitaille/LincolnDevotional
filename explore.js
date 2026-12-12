@@ -9,7 +9,7 @@
   const searchStatus = document.getElementById("search-status");
   const retiredFilter = document.querySelector("[data-retired-filter]");
   const filterDescription = document.querySelector("[data-filter-description]");
-  if (!dataNode || !resultsNode) {
+  if (!dataNode || !resultsNode || typeof readingLibrary === "undefined") {
     return;
   }
 
@@ -314,8 +314,8 @@
     clearButton.textContent = collection ? "Change collection" : "Filter by collection";
     picker.hidden = !!collection || (!!query && !choosing);
     retiredFilter.hidden = true;
-    for (const chip of picker.querySelectorAll("[data-facet]")) {
-      const key = chip.dataset.facet + "=" + chip.dataset.slug;
+    for (const chip of picker.querySelectorAll(".facet-chip")) {
+      const key = chip.name + "=" + chip.value;
       chip.setAttribute("aria-pressed", String(key === selected));
     }
     if (collection?.retired) {
@@ -342,17 +342,18 @@
     }
   }
 
-  for (const chip of picker.querySelectorAll("[data-facet]")) {
-    chip.addEventListener("click", () => {
-      if (chip.dataset.disabled !== "true") chooseCollection(chip.dataset.facet + "=" + chip.dataset.slug);
-    });
-  }
+  // Before this script is ready, the form opens the same collection URL.
+  picker.addEventListener("submit", event => {
+    event.preventDefault();
+    const chip = event.submitter;
+    if (chip) chooseCollection(chip.name + "=" + chip.value);
+  });
   clearButton.addEventListener("click", () => chooseCollection(null));
   for (const [number, name] of monthsByNumber) {
     monthSelect.add(new Option(name, number));
   }
   monthSelect.addEventListener("change", () => {
-    const title = document.querySelector("#month-" + monthSelect.value + " h3");
+    const title = document.querySelector("#month-" + monthSelect.value + " .explore-month-title");
     if (title) {
       title.focus({ preventScroll: true });
       title.scrollIntoView();
@@ -396,5 +397,8 @@
     if (!event.key || ["treasure.bookmarks", "treasure.recent", "treasure.paused"].includes(event.key)) renderResults();
   });
   heading.tabIndex = -1;
+  // Keep an early search in this tab, out of the form and URL.
+  if (searchInput.value) history.replaceState({ ...history.state, search: searchInput.value }, "");
+  if (document.activeElement === searchInput) loadSearchIndex();
   readLocation();
 })();

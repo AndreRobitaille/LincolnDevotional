@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from calendar import isleap
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from html import escape
@@ -45,6 +46,7 @@ class HomeReading:
     href: str
     iso_date: str
     link_title: str
+    nearby_json: str
 
 
 def central_today(now: datetime | None = None) -> date:
@@ -71,6 +73,35 @@ def render_poem_html(poem_text: str) -> str:
     return "".join(lines)
 
 
+def esv_passage(cache, key):
+    record = cache.get(key) if isinstance(cache, dict) else None
+    return record["text"] if isinstance(record, dict) and isinstance(record.get("text"), str) else ""
+
+
+def nearby_readings(entries, current, esv_cache, routes, when):
+    # A reader may be a day ahead or behind Chicago. Keep both arrows immediate.
+    index = entries.index(current)
+    offsets = range(-2, 3)
+    # In a non-leap year, Feb 28 and Mar 1 are two places apart in the book.
+    if not isleap(when.year):
+        if current["mmdd"] == "0228":
+            offsets = range(-2, 4)
+        elif current["mmdd"] == "0301":
+            offsets = range(-3, 3)
+    readings = {}
+    for offset in offsets:
+        entry = entries[(index + offset) % len(entries)]
+        key = entry["mmdd"]
+        readings[key] = {
+            **{field: entry[field] for field in REQUIRED_FIELDS},
+            "mmdd": key,
+            "esv": esv_passage(esv_cache, key),
+            "href": routes.get(key),
+        }
+    # A literal closing script tag must never terminate the JSON element.
+    return json.dumps(readings, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
 def build_reading(entries, esv_cache, routes, when: date) -> HomeReading:
     if not isinstance(entries, list):
         raise ValueError("entries must be a list")
@@ -90,11 +121,6 @@ def build_reading(entries, esv_cache, routes, when: date) -> HomeReading:
     href = routes.get(mmdd)
     if not isinstance(href, str) or not href.startswith("/entries/") or not href.endswith("/"):
         raise ValueError(f"entry {mmdd} has no entry page route")
-    esv_text = ""
-    if isinstance(esv_cache, dict):
-        cached = esv_cache.get(mmdd)
-        if isinstance(cached, dict) and isinstance(cached.get("text"), str):
-            esv_text = cached["text"]
     return HomeReading(
         mmdd=mmdd,
         display_date=entry["display_date"],
@@ -102,12 +128,13 @@ def build_reading(entries, esv_cache, routes, when: date) -> HomeReading:
         bible_verse=entry["bible_verse"],
         verse_ref=entry["verse_ref"],
         poem_html=render_poem_html(entry["poem"]),
-        esv_text=esv_text,
+        esv_text=esv_passage(esv_cache, mmdd),
         href=href,
         iso_date=when.isoformat(),
         link_title=(
             f"The Believer's Daily Treasure — {entry['display_date']}: {entry['title']}"
         ),
+        nearby_json=nearby_readings(entries, entry, esv_cache, routes, when),
     )
 
 
@@ -168,6 +195,10 @@ def apply_home_reading(html: str, sitemap: str, reading: HomeReading) -> tuple[s
     stamped = fill_slot(stamped, "esv", escape(reading.esv_text))
     stamped = fill_slot(stamped, "verse-ref", escape(reading.verse_ref))
     stamped = fill_slot(stamped, "poem", reading.poem_html)
+    stamped = fill_slot(
+        stamped, "nearby",
+        f'<script type="application/json" id="nearby-readings">{reading.nearby_json}</script>',
+    )
     sitemap_stamped, count = HOME_LASTMOD_RE.subn(
         lambda _match: f"<loc>{HOME_LOC}</loc><lastmod>{reading.iso_date}</lastmod>",
         sitemap,

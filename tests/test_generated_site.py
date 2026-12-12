@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from tools.generate_entry_pages import (
-    ROOT, SITE_URL, generate_site, render_reader_controls, render_site_header, render_site_footer,
+    ROOT, SITE_URL, generate_site, render_page_assets, render_reader_controls, render_site_header, render_site_footer,
 )
 
 
@@ -60,6 +60,7 @@ class GeneratedSiteTests(unittest.TestCase):
     def test_shared_reader_controls_and_navigation_match_the_static_pages(self):
         for name, page in (("index", "home"), ("about", "about"), ("copyright", "copyright")):
             html = (ROOT / f"{name}.html").read_text()
+            self.assertIn(render_page_assets("", page), html)
             self.assertIn(render_site_header("", page), html)
             self.assertIn(render_site_footer(""), html)
             if page == "home":

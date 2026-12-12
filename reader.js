@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  if (typeof readingLibrary === "undefined") return;
   const home = document.getElementById("devotionalContent");
   const bookmark = document.querySelector(".bookmark");
   const status = document.querySelector(".reader-status");

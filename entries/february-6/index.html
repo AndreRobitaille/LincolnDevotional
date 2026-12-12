@@ -27,12 +27,41 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="prev" href="/entries/february-5/" />
     <link rel="next" href="/entries/february-7/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;500;600&display=swap" /></noscript>
-    <link rel="stylesheet" href="../../style.css?v=20261212" />
-    <script defer src="../../analytics.js?v=20261212"></script>
+    <script type="application/json" id="collection-data">{"topic=love-for-god-and-christ":{"name":"Loving God","number":2,"total":5,"previous":"/entries/february-1/","next":"/entries/february-11/","next_title":"Christ is Precious"}}</script>
+    <script>
+      (() => {
+        const layout = document.documentElement.dataset;
+        layout.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        layout.translation = "kjv";
+        layout.loading = "";
+        const steps = document.getElementById("collection-data");
+        if (steps && location.hash && Object.hasOwn(JSON.parse(steps.textContent), location.hash.slice(1))) {
+          layout.loading = "collection";
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+          delete layout.loading;
+          // If preferences failed to load, leave both translations readable.
+          if (document.querySelector(".open-settings").hidden) delete layout.translation;
+          if (typeof readingLibrary === "undefined") {
+            document.querySelector('.site-nav [href$="#library"]').hidden = true;
+          }
+        });
+        try {
+          layout.theme = localStorage.getItem("theme") || layout.theme;
+          layout.size = JSON.parse(localStorage.getItem("treasure.size")) || "normal";
+          layout.translation = JSON.parse(localStorage.getItem("treasure.translation")) || "kjv";
+        } catch {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../../style.css?v=2e3d5012c75a" />
+    <link rel="preload" href="../../assets/fonts/newsreader-latin-v26.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/crimsonpro-latin-v28.woff2" as="font" type="font/woff2" crossorigin />
+    <script defer src="../../library.js?v=af5b64063617"></script>
+    <script defer src="../../theme.js?v=aadde2d2d4ef"></script>
+    <script defer src="../../reader.js?v=fa03143f4ce7"></script>
+    <script defer src="../../permalink.js?v=15b18eb4ebc0"></script>
+    <script defer src="../../static-entry-nav.js?v=be5c30c1d395"></script>
+    <script defer src="../../analytics.js?v=87e6394dfe9c"></script>
   </head>
   <body>
     <div class="page">
@@ -80,7 +109,7 @@
               >
                 <span class="date-picker-label">Jump to</span>
                 <span class="current-date-display">February 6</span>
-                <input type="date" class="nav-date-input" aria-label="Jump to another date" aria-describedby="dateJumpStatus" />
+                <input type="date" class="nav-date-input" aria-label="Jump to another date" aria-describedby="dateJumpStatus" hidden />
               </div>
             <a href="../february-7/">Next &rarr;</a>
         </nav>
@@ -91,7 +120,7 @@
             <h1 class="entry-title">Love to Christ</h1>
           </header>
           <section class="entry-section entry-section--scripture">
-            <h3 class="entry-section-title">Scripture</h3>
+            <h2 class="entry-section-title">Scripture</h2>
             <div class="verse-reference">
               <p class="entry-verse-ref">Matthew 10:37</p>
               <details class="version-picker" hidden>
@@ -115,7 +144,7 @@
             </div>
           </section>
           <section class="entry-section entry-poem">
-            <h3 class="entry-section-title">Poem</h3>
+            <h2 class="entry-section-title">Poem</h2>
             <div class="entry-text"><div class="poem-line">Whom have I on earth below?</div>
 <div class="poem-line">Thee, and only thee, I know:</div>
 <div class="poem-line">Whom have I in heaven but thee?</div>
@@ -147,11 +176,5 @@
         <a href="../../copyright.html">Copyright</a>
       </footer>
     </div>
-    <script src="../../static-entry-nav.js?v=d5499e925135"></script>
-    <script type="application/json" id="collection-data">{"topic=love-for-god-and-christ":{"name":"Loving God","number":2,"total":5,"previous":"/entries/february-1/","next":"/entries/february-11/","next_title":"Christ is Precious"}}</script>
-    <script src="../../library.js?v=20261212"></script>
-    <script src="../../theme.js?v=20261212"></script>
-    <script src="../../reader.js?v=20261212"></script>
-    <script src="../../permalink.js?v=20260519a"></script>
   </body>
 </html>

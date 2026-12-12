@@ -94,6 +94,7 @@ FIXTURE_HTML = """<!doctype html>
     <aside class="entry-permalink hidden" id="devotionLinkArea" aria-label="Share this devotion">
       <a id="devotionLink" class="entry-permalink-link" href="#">Share this devotion</a>
     </aside>
+    <!--home-slot:nearby--><!--/home-slot:nearby-->
   </body>
 </html>
 """

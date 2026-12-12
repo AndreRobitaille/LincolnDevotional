@@ -1,7 +1,47 @@
+/* Google Fonts Latin files, with their OFL notices in assets/fonts. */
+@font-face {
+    font-family: "Newsreader";
+    src: url("assets/fonts/newsreader-latin-v26.woff2") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Crimson Pro";
+    src: url("assets/fonts/crimsonpro-latin-v28.woff2") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Crimson Pro";
+    src: url("assets/fonts/crimsonpro-latin-italic-v28.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+/* Match the widths of headings, verses and poems during the font swap. */
+@font-face {
+    font-family: "Newsreader fallback";
+    src: local("Times New Roman Bold"), local("Liberation Serif Bold");
+    font-weight: 600;
+    size-adjust: 104%;
+}
+@font-face {
+    font-family: "Crimson fallback";
+    src: local("Times New Roman"), local("Liberation Serif");
+    size-adjust: 98.5%;
+}
+@font-face {
+    font-family: "Crimson fallback";
+    src: local("Times New Roman Italic"), local("Liberation Serif Italic");
+    font-style: italic;
+    size-adjust: 91%;
+}
+
 :root {
     color-scheme: light;
     --font-body: "Crimson Pro", "Georgia", serif;
     --font-display: "Newsreader", "Georgia", serif;
+    --font-title: "Newsreader", "Newsreader fallback", "Georgia", serif;
     --font-ui: var(--font-display);
     --surface-elevated: #fffdf7;
     --surface-highlight: #fffefb;
@@ -327,10 +367,11 @@ button:enabled:hover, a:hover, summary:hover { color: var(--accent-strong); }
 .entry-card:not(.in-collection) .entry-date { display: none; }
 .entry-date { margin-bottom: 8px; }
 .entry-title {
-    max-width: 27ch;
+    /* The equivalent of 27ch in Newsreader, independent of the fallback's zero width. */
+    max-width: 16.48em;
     margin: 0 auto;
     color: var(--title);
-    font: 600 clamp(1.92rem, 3.3vw, 2.85rem)/1.13 var(--font-display);
+    font: 600 clamp(1.92rem, 3.3vw, 2.85rem)/1.13 var(--font-title);
     letter-spacing: -.022em;
     text-wrap: balance;
 }
@@ -413,16 +454,27 @@ button:enabled:hover, a:hover, summary:hover { color: var(--accent-strong); }
 .version-list button::before { content: ""; flex: 0 0 17px; }
 .version-list [aria-pressed=true]::before { content: "✓"; font-family: sans-serif; }
 .version-list [aria-pressed=true], .version-list button:hover, .entry-topic-chips a:hover { background: var(--wash); }
-.verse-columns { margin: 0 auto; font-size: var(--reading-size); max-width: 47ch; }
-.verse-block .entry-text { text-wrap: pretty; }
-.verse-columns:has(.verse-block:not([hidden]) + .verse-block:not(.hidden, [hidden])) {
-    max-width: none;
-    display: grid;
+.verse-columns, .entry-poem {
+    font-family: "Crimson Pro", "Crimson fallback", "Georgia", serif;
+}
+.verse-columns {
+    margin: 0 auto;
+    font-size: var(--reading-size);
+    max-width: 26.57em; /* 47ch in Crimson Pro */
     grid-template-columns: 1fr 1fr;
     gap: 32px;
 }
+.verse-block .entry-text { text-wrap: pretty; }
+[data-translation="kjv"] .verse-block + .verse-block,
+[data-translation="esv"] .verse-block:first-child:has(+ .verse-block:not(.hidden)),
+html:is([data-translation="kjv"], [data-translation="esv"]) .version-label {
+    display: none;
+}
+html:not([data-translation="kjv"], [data-translation="esv"]) .verse-columns:has(.verse-block + .verse-block:not(.hidden)) {
+    max-width: none;
+    display: grid;
+}
 .version-label { display: block; color: var(--rubric); margin-bottom: 5px; }
-.verse-columns:is([data-translation="kjv"], [data-translation="esv"]) .version-label { display: none; }
 .entry-poem {
     width: fit-content;
     max-width: 100%;
@@ -499,7 +551,7 @@ button:enabled:hover, a:hover, summary:hover { color: var(--accent-strong); }
     .reading-actions { margin-top: 16px; }
 }
 @media (max-width: 720px) {
-    .verse-columns:has(.verse-block:not([hidden]) + .verse-block:not(.hidden, [hidden])) {
+    .verse-columns {
         grid-template-columns: 1fr;
         gap: 12px;
     }
@@ -518,11 +570,28 @@ button:enabled:hover, a:hover, summary:hover { color: var(--accent-strong); }
     .bookmark, .entry-permalink-link { gap: 5px; }
 }
 html:not([data-theme]) .site-nav a[href$="#library"],
-html:not([data-theme]) .entry-controls,
-html:not([data-theme]) .date-picker-wrap::before,
-html:not([data-theme]) .nav-date-input { display: none; }
-html:not([data-theme]) #devotionalContent .entry-date { display: block; }
-html:not([data-theme]) .verse-columns { margin-top: 16px; }
+html:not([data-loading]) .date-picker-wrap:has(.nav-date-input[hidden])::before { display: none; }
+.date-picker-wrap:has(.nav-date-input[hidden]) { cursor: auto; }
+html:not([data-loading]) .entry-controls[hidden] + .entry-card .entry-date { display: block; }
+html:not([data-translation]) .verse-columns { margin-top: 16px; }
+
+/* Reserve space for controls while their deferred scripts are loading. */
+html[data-loading="collection"] .entry-nav { visibility: hidden; }
+html[data-loading="collection"] .entry-card .entry-date { display: block; }
+html[data-loading] :is(.open-settings, .bookmark)[hidden] {
+    display: flex !important;
+    visibility: hidden;
+}
+html[data-loading] .entry-controls[hidden],
+html[data-loading] .entry-section--scripture:has(.verse-block + .verse-block:not(.hidden)) .version-picker[hidden],
+html[data-loading] .explore-main:has(.explore-search[hidden]) .month-picker {
+    display: block !important;
+    visibility: hidden;
+}
+html[data-loading] .entry-controls[hidden] .current-date-display { visibility: visible; }
+html[data-loading] .explore-filters:has(.explore-search[hidden]) :is(.explore-search, .collection-picker) {
+    display: block !important;
+}
 
 .permalink-toast {
     position: absolute;
@@ -653,7 +722,7 @@ html:not([data-theme]) .verse-columns { margin-top: 16px; }
     line-height: 1.6;
 }
 
-.about-faq h4 {
+.about-faq h3 {
     margin: 1rem 0 0.25rem;
     font-family: var(--font-display);
     font-size: 1.125rem;
@@ -662,7 +731,7 @@ html:not([data-theme]) .verse-columns { margin-top: 16px; }
     text-wrap: balance;
 }
 
-.about-faq .entry-text + h4 {
+.about-faq .entry-text + h3 {
     margin-top: 1.5rem;
 }
 
@@ -685,7 +754,10 @@ html:not([data-theme]) .verse-columns { margin-top: 16px; }
 
 /* Explore and Library */
 .explore-main { max-width: 43rem; }
-.explore-header { margin: 30px 0 20px; }
+.explore-opening { color: var(--muted); }
+.explore-opening:not([hidden]) ~ *,
+.explore-main:has(.explore-opening:not([hidden])) + .site-footer { display: none; }
+.explore-header, .explore-opening { margin: 30px 0 20px; }
 .explore-header .entry-title { margin: 0; max-width: none; }
 .explore-filter-description, .library p, .explore-empty {
     color: var(--muted);
@@ -802,7 +874,7 @@ html:not([data-theme]) .verse-columns { margin-top: 16px; }
 .remove-bookmark { font-size: 1rem; padding: 0 8px; }
 .library:not([hidden]) ~ .explore-results .reading-arrow { display: none; }
 @media (max-width: 520px) {
-    .explore-header { margin: 20px 0 16px; }
+    .explore-header, .explore-opening { margin: 20px 0 16px; }
     .explore-header .entry-title { font-size: 1.8rem; }
     .facet-chip { font-size: 1rem; padding: 4px 9px; gap: 6px; }
     .reading-list .explore-entry { gap: 8px; padding: 15px 0; }

@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  if (typeof readingLibrary === "undefined") return;
   const root = document.documentElement;
   const settings = document.getElementById("preferences");
   const open = document.querySelector(".open-settings");
@@ -10,7 +11,7 @@
   const buttons = document.querySelectorAll("[data-version]");
   const picker = document.querySelector(".version-picker");
   const columns = document.querySelector(".verse-columns");
-  const [kjv, esv] = document.querySelectorAll(".verse-block");
+  const esv = document.querySelector(".verse-block + .verse-block");
   const labels = { kjv: "KJV", esv: "ESV", both: "KJV & ESV" };
   let preference;
   let version;
@@ -30,9 +31,7 @@
       button.disabled = !available && button.dataset.version !== "kjv";
     }
     if (!columns) return;
-    kjv.hidden = active === "esv";
-    if (esv) esv.hidden = active === "kjv";
-    columns.dataset.translation = active;
+    root.dataset.translation = active;
     picker.hidden = !available;
     picker.querySelector(".selected-version").textContent = labels[active];
   }

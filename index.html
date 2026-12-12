@@ -27,12 +27,42 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;500;600&display=swap" /></noscript>
-    <link rel="stylesheet" href="style.css?v=20261212" />
-    <script defer src="analytics.js?v=20261212"></script>
+    <!-- Page assets -->
+    <script>
+      (() => {
+        const layout = document.documentElement.dataset;
+        layout.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        layout.translation = "kjv";
+        layout.loading = "";
+        const steps = document.getElementById("collection-data");
+        if (steps && location.hash && Object.hasOwn(JSON.parse(steps.textContent), location.hash.slice(1))) {
+          layout.loading = "collection";
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+          delete layout.loading;
+          // If preferences failed to load, leave both translations readable.
+          if (document.querySelector(".open-settings").hidden) delete layout.translation;
+          if (typeof readingLibrary === "undefined") {
+            document.querySelector('.site-nav [href$="#library"]').hidden = true;
+          }
+        });
+        try {
+          layout.theme = localStorage.getItem("theme") || layout.theme;
+          layout.size = JSON.parse(localStorage.getItem("treasure.size")) || "normal";
+          layout.translation = JSON.parse(localStorage.getItem("treasure.translation")) || "kjv";
+        } catch {}
+      })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=2e3d5012c75a" />
+    <link rel="preload" href="assets/fonts/newsreader-latin-v26.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/crimsonpro-latin-v28.woff2" as="font" type="font/woff2" crossorigin />
+    <script defer src="library.js?v=af5b64063617"></script>
+    <script defer src="theme.js?v=aadde2d2d4ef"></script>
+    <script defer src="reader.js?v=fa03143f4ce7"></script>
+    <script defer src="permalink.js?v=15b18eb4ebc0"></script>
+    <script defer src="script.js?v=720f4d57f6e7"></script>
+    <script defer src="analytics.js?v=87e6394dfe9c"></script>
+    <!-- End page assets -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,7 +112,7 @@
       </dialog>
 
       <main class="main-content" id="devotionalContent" data-entry-mmdd="1119">
-        <section class="entry-controls" aria-label="Devotional navigation">
+        <section class="entry-controls" aria-label="Devotional navigation" hidden>
           <div class="entry-nav">
             <button id="prevDayBtn" class="nav-button" type="button">
               &larr; Previous
@@ -100,6 +130,7 @@
               Next &rarr;
             </button>
           </div>
+          <p id="dateJumpStatus" role="status"></p>
         </section>
 
         <article class="entry-card" aria-live="polite">
@@ -163,11 +194,6 @@
         <a href="copyright.html">Copyright</a>
       </footer>
     </div>
-
-    <script src="library.js?v=20261212"></script>
-    <script src="theme.js?v=20261212"></script>
-    <script src="reader.js?v=20261212"></script>
-    <script src="permalink.js?v=20260519a"></script>
-    <script src="script.js?v=20261212"></script>
+    <!--home-slot:nearby--><script type="application/json" id="nearby-readings">{"1117":{"display_date":"November 17","title":"Of Entire Acquittal","bible_verse":"Who shall lay any thing to the charge of God's elect? It is God that justifieth. Who is he that condemneth? It is Christ that died; yea rather, that is risen again, who is even at the right hand of God, who also maketh intercession for us.","verse_ref":"Romans 8:33-34","poem":"Fear not the trump's earth-rending sound,\r\nDread not the day of doom;\r\nFor He that is to be thy Judge,\r\nThy Saviour is become.","mmdd":"1117","esv":"Who shall bring any charge against God’s elect? It is God who justifies. Who is to condemn? Christ Jesus is the one who died—more than that, who was raised—who is at the right hand of God, who indeed is interceding for us.","href":"/entries/november-17/"},"1118":{"display_date":"November 18","title":"Of Participation in the Judgement","bible_verse":"Do ye not know that the saints shall judge the world? and if the world shall be judged by you, are ye unworthy to judge the smallest matters?","verse_ref":"1 Corinthians 6:2","poem":"See the Judge, our nature wearing,\r\nClothed in majesty divine;\r\nYe who long for his appearing\r\nThen shall say, \"This God is mine:\"\r\nGracious Saviour,\r\nOwn us in that day of thine!","mmdd":"1118","esv":"Or do you not know that the saints will judge the world? And if the world is to be judged by you, are you incompetent to try trivial cases?","href":"/entries/november-18/"},"1119":{"display_date":"November 19","title":"Of Being Presented Faultless","bible_verse":"Now unto him that is able to keep you from falling, and to present you faultless before the presence of his glory with exceeding joy,","verse_ref":"Jude 24","poem":"What transport then shall fill my heart,\r\nWhen thou my worthless name wilt own;\r\nWhen I shall see thee as thou art,\r\nAnd know as I myself am known!","mmdd":"1119","esv":"Now to him who is able to keep you from stumbling and to present you blameless before the presence of his glory with great joy.","href":"/entries/november-19/"},"1120":{"display_date":"November 20","title":"Of an Incorruptible Body","bible_verse":"So when this corruptible shall have put on incorruption, and this mortal shall have put on immortality, then shall be brought to pass the saying that is written, Death is swallowed up in victory.","verse_ref":"1 Corinthians 15:54","poem":"Where then thy triumph, Grave? and where thy sting,\r\nO sullen Death? what terror dost thou bring?\r\nWe burst thine iron band, and soar on high:\r\nGlory to Christ the Lord, who brings us victory!","mmdd":"1120","esv":"When the perishable puts on the imperishable, and the mortal puts on immortality, then shall come to pass the saying that is written: “Death is swallowed up in victory.”","href":"/entries/november-20/"},"1121":{"display_date":"November 21","title":"Of a Glorious Body","bible_verse":"Who shall change our vile body, that it may be fashioned like unto his glorious body, according to the working whereby he is able even to subdue all things unto himself.","verse_ref":"Philippians 3:21","poem":"My flesh shall slumber in the ground\r\nTill the last trumpet's joyful sound;\r\nThen burst the chains, with sweet surprise,\r\nAnd in my Saviour's image rise.","mmdd":"1121","esv":"Who will transform our lowly body to be like his glorious body, by the power that enables him even to subject all things to himself.","href":"/entries/november-21/"}}</script><!--/home-slot:nearby-->
   </body>
 </html>
