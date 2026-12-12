@@ -162,6 +162,9 @@ python3 -m unittest discover -s tests
 
 ### Scripts
 
+- **Tag entries** — `python3 tools/tag_entries_openai.py --dry-run --limit 2 --report`
+  A dry run prints sample tags without calling OpenAI or writing files. Live runs use `gpt-6.1-terra` through the Responses API and require `OPENAI_API_KEY` in the environment. Use `--entry 0101` to tag just January 1. Without an entry or limit, a fresh run tags all 366 readings. A draft from another model cannot be resumed with `--resume`.
+
 - **Audit Topics**: `python3 tools/audit_topics.py`
   Validates all 366 assignments before generation and deployment. Labels use one or two words where possible and never more than three; each topic or reader need contains at most 25 readings, including secondary membership. The taxonomy has 40 topics and 7 reader needs. See the [editorial record](docs/superpowers/proposals/2026-11-01-focused-tags/README.md) for definitions and full passage lists.
 

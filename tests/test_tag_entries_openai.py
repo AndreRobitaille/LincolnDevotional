@@ -258,6 +258,7 @@ class TagEntriesOpenAITests(unittest.TestCase):
     def test_parse_assignment_response_extracts_json_from_responses_envelope(self):
         payload = {
             "output": [
+                {"type": "reasoning", "summary": []},
                 {"type": "message", "content": [{"type": "output_text", "text": '{"primary_topic":"comfort","topics":["comfort"],"reader_needs":[]}'}]}
             ]
         }
@@ -288,7 +289,7 @@ class TagEntriesOpenAITests(unittest.TestCase):
         with patch("tools.tag_entries_openai.request.urlopen", side_effect=fake_urlopen):
             fetch_assignment(entry, self.taxonomy, "test-key")
 
-        self.assertEqual(captured["body"]["model"], "gpt-5-mini")
+        self.assertEqual(captured["body"]["model"], "gpt-6.1-terra")
         self.assertEqual(captured["body"]["text"]["format"]["type"], "json_object")
         self.assertIn("Return only a valid JSON object", captured["body"]["input"])
         self.assertIn("application/json", captured["headers"].get("Content-type", captured["headers"].get("Content-Type", "")))
