@@ -29,10 +29,10 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Newsreader:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Newsreader:wght@400;500;600&display=swap" /></noscript>
-    <link rel="stylesheet" href="style.css?v=20261003b" />
-    <script defer src="analytics.js?v=20260509e"></script>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;500;600&display=swap" /></noscript>
+    <link rel="stylesheet" href="style.css?v=20261212" />
+    <script defer src="analytics.js?v=20261212"></script>
   </head>
   <body>
     <div class="page">
@@ -40,21 +40,35 @@
         <div class="brand">
           <p class="site-eyebrow">Abraham Lincoln's Daily Devotional</p>
           <p class="site-title">The Believer's Daily Treasure</p>
-          <p class="site-tagline">
-            Texts of scripture, arranged for every day in the year.
-          </p>
         </div>
-        <div class="site-actions">
-          <nav class="site-nav" aria-label="Primary">
-            <a href="/">Devotional</a>
-            <a href="explore/">By Topic</a>
-            <a href="about.html">About</a>
-          </nav>
-          <button class="theme-toggle" id="themeToggle" type="button">
-            Dark mode
-          </button>
-        </div>
+        <nav class="site-nav" aria-label="Primary"><a href="/">Today</a><a href="explore/">By Topic</a><a href="explore/#library">Library</a><a href="about.html">About</a></nav>
+        <button type="button" class="open-settings" aria-haspopup="dialog" aria-controls="preferences" hidden>
+          <span aria-hidden="true">Aa</span> Settings
+        </button>
       </header>
+      <dialog id="preferences" aria-labelledby="preferences-title" closedby="any">
+        <form method="dialog">
+          <strong id="preferences-title">Reading preferences</strong>
+          <button type="submit">Close <span aria-hidden="true">×</span></button>
+        </form>
+        <div class="reader-controls">
+          <p id="translation-label" class="facet-legend">Bible translation</p>
+          <div class="translations" role="group" aria-labelledby="translation-label">
+            <button type="button" data-version="kjv">KJV</button>
+            <button type="button" data-version="esv">ESV</button>
+            <button type="button" data-version="both">Compare</button>
+          </div>
+          <label class="type-size">Text size
+            <select aria-label="Reading text size">
+              <option value="normal">Standard text</option>
+              <option value="large">Large text</option>
+              <option value="largest">Extra large text</option>
+            </select>
+          </label>
+          <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
+          <p role="status"></p>
+        </div>
+      </dialog>
 
       <main class="main-content">
         <article class="about-card">
@@ -133,22 +147,15 @@
       </main>
 
       <footer class="site-footer">
-        <p class="footer-sites">
-          <a href="https://lincolndevotional.com/">LincolnDevotional.com</a>,
-          the daily devotional Abraham Lincoln carried.
-        </p>
-        <p class="footer-sites">
-          <a href="https://tworiversmatters.com/"
-            >TwoRiversMatters.com</a
-          >, covering Two Rivers, Wisconsin city government, meetings, and civic
-          news.
-        </p>
-        <p class="footer-legal">
-          <a href="copyright.html">Copyright</a>
-        </p>
+        <a href="https://lincolndevotional.com/">LincolnDevotional.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://tworiversmatters.com/">TwoRiversMatters.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="copyright.html">Copyright</a>
       </footer>
     </div>
 
-    <script src="theme.js?v=20260123"></script>
+    <script src="library.js?v=20261212"></script>
+    <script src="theme.js?v=20261212"></script>
   </body>
 </html>

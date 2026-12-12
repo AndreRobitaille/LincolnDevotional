@@ -81,6 +81,7 @@ class BrowserTests(unittest.TestCase):
         with self.page(color_scheme="dark") as page:
             page.goto(self.url)
             expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+            page.get_by_role("button", name="Settings").click()
             page.get_by_role("button", name="Light mode").click()
             expect(page.locator("html")).to_have_attribute("data-theme", "light")
             page.goto(self.url + LEAP_ENTRY)
@@ -109,7 +110,7 @@ class BrowserTests(unittest.TestCase):
                 picker = page.locator('input[type="date"]')
                 picker.fill("2024-02-29")
 
-                expect(page.get_by_role("status")).to_contain_text("retry")
+                expect(page.locator("#dateJumpStatus")).to_contain_text("retry")
                 expect(page.locator("article h1")).to_have_text(title)
                 self.assertEqual(page.url, self.url + START_ENTRY)
                 picker.fill("2024-02-29")
@@ -148,3 +149,228 @@ class BrowserTests(unittest.TestCase):
             page.get_by_role("searchbox").fill("find-no-reading-165")
             expect(page.locator("[data-result-count]")).to_have_text("0 devotions")
             expect(page.locator('button[data-facet][aria-pressed="true"]')).to_have_count(1)
+
+    def test_mobile_collection_preserves_context_and_shares_a_plain_date(self):
+        with self.page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True) as page:
+            page.goto(self.url + "explore/")
+            page.get_by_role("button", name="Grief", exact=False).tap()
+            expect(page.locator("h1")).to_have_text("Grief")
+            results = page.locator(".explore-entry")
+            expect(results).to_have_count(3)
+            self.assertLess(results.first.bounding_box()["y"], 600)
+            results.first.tap()
+            nav = page.locator(".collection-nav")
+            expect(nav).to_contain_text("1 of 3")
+            expect(page.locator(".entry-nav")).to_be_hidden()
+            expect(page.locator("#devotionLink")).to_have_attribute("href", "/entries/august-8/")
+            page.reload()
+            page.get_by_role("link", name="Next in Grief").tap()
+            expect(page.locator("article h1")).to_have_text("Of Departed Friends")
+            expect(nav).to_contain_text("2 of 3")
+            page.get_by_role("link", name="Back to Grief").tap()
+            expect(page.locator(".resume-reading")).to_have_attribute(
+                "href", "/entries/november-29/#need=grieving-a-loss"
+            )
+            page.locator(".resume-reading").tap()
+            expect(nav).to_contain_text("3 of 3")
+            expect(page.get_by_role("link", name="All readings in Grief")).to_be_visible()
+            page.get_by_role("link", name="Previous").tap()
+            expect(nav).to_contain_text("2 of 3")
+            page.goto(self.url + "entries/august-8/")
+            expect(page.locator(".entry-nav")).to_be_visible()
+            expect(page.locator(".entry-topic-chips")).to_contain_text("Grief")
+            page.get_by_role("link", name="Next", exact=False).tap()
+            page.wait_for_url(self.url + "entries/august-9/")
+
+    def test_invalid_and_unrelated_collection_fragments_keep_calendar_navigation(self):
+        with self.page() as page:
+            for context in ("need=grieving-a-loss", "__proto__", "topic=toString"):
+                page.goto(self.url + START_ENTRY + "#" + context)
+                expect(page.locator(".entry-nav")).to_be_visible()
+                expect(page.locator(".collection-steps")).to_be_hidden()
+
+    def test_reading_preferences_survive_navigation_and_missing_esv(self):
+        with self.page(viewport={"width": 375, "height": 812}) as page:
+            page.goto(self.url + START_ENTRY)
+            kjv, esv = page.locator(".verse-block").all()
+            expect(kjv).to_be_visible()
+            expect(esv).to_be_hidden()
+            page.get_by_role("button", name="Settings").click()
+            page.get_by_role("button", name="Compare", exact=True).click()
+            expect(kjv).to_be_visible()
+            expect(esv).to_be_visible()
+            page.get_by_label("Reading text size").select_option("largest")
+            page.get_by_role("button", name="ESV", exact=True).click()
+            page.get_by_role("button", name="Close").click()
+            expect(kjv).to_be_hidden()
+            page.route("**/data/esv_cache.json", lambda route: route.fulfill(json={}))
+            page.goto(self.url)
+            page.locator("#datePicker").fill("2024-02-29")
+            expect(page.locator("#entryDisplayDate")).to_have_text("February 29")
+            expect(kjv).to_be_visible()
+            expect(page.locator(".version-picker")).to_be_hidden()
+            page.get_by_role("button", name="Settings").click()
+            expect(page.get_by_role("button", name="ESV")).to_be_disabled()
+            expect(page.locator("html")).to_have_attribute("data-size", "largest")
+            page.goto(self.url + LEAP_ENTRY)
+            expect(page.locator(".selected-version")).to_have_text("ESV")
+            expect(page.locator('.translations [data-version="esv"]')).to_have_attribute("aria-pressed", "true")
+            expect(esv).to_be_visible()
+            expect(kjv).to_be_hidden()
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+    def test_translation_shortcut_and_settings_stay_in_sync(self):
+        with self.page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True) as page:
+            page.goto(self.url)
+            picker = page.locator(".version-picker summary")
+            expect(picker).to_contain_text("KJV")
+            picker.press("Enter")
+            expect(page.get_by_role("button", name="King James Version (KJV)")).to_have_attribute("aria-pressed", "true")
+            page.keyboard.press("Tab")
+            page.keyboard.press("Escape")
+            expect(picker).to_be_focused()
+            expect(page.locator(".version-list")).to_be_hidden()
+            picker.tap()
+            page.get_by_role("button", name="English Standard Version (ESV)").tap()
+            expect(picker).to_contain_text("ESV")
+            expect(page.locator(".version-list")).to_be_hidden()
+            expect(page.locator("#entryDevotional")).to_be_hidden()
+            page.locator("#nextDayBtn").tap()
+            expect(page.locator("#entryEsv")).to_be_visible()
+            expect(page.locator("#entryDevotional")).to_be_hidden()
+            settings = page.get_by_role("button", name="Settings")
+            settings.press("Enter")
+            expect(page.get_by_role("dialog", name="Reading preferences")).to_be_visible()
+            expect(page.get_by_role("button", name="ESV")).to_have_attribute("aria-pressed", "true")
+            page.get_by_role("button", name="Compare").click()
+            page.keyboard.press("Escape")
+            expect(settings).to_be_focused()
+            expect(picker).to_contain_text("KJV & ESV")
+            page.goto(self.url + LEAP_ENTRY)
+            expect(page.locator(".verse-block:visible")).to_have_count(2)
+            picker.tap()
+            page.locator(".entry-title").tap()
+            expect(page.locator(".version-list")).to_be_hidden()
+            picker.tap()
+            page.get_by_role("button", name="King James Version (KJV)").tap()
+            expect(page.locator(".verse-block:visible")).to_have_count(1)
+            page.reload()
+            expect(page.locator(".selected-version")).to_have_text("KJV")
+
+    def test_narrow_header_footer_and_settings_across_page_types(self):
+        with self.page(viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True) as page:
+            for path in ("", START_ENTRY, "explore/", "explore/#library", "about.html", "copyright.html"):
+                with self.subTest(path=path):
+                    page.goto(self.url + path)
+                    expect(page.locator(".site-nav a:visible")).to_have_text(["Today", "By Topic", "Library", "About"])
+                    expect(page.locator(".site-footer a:visible")).to_have_text(
+                        ["LincolnDevotional.com", "TwoRiversMatters.com", "Copyright"]
+                    )
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    settings = page.get_by_role("button", name="Settings")
+                    self.assertGreaterEqual(settings.bounding_box()["height"], 44)
+                    settings.tap()
+                    page.get_by_label("Reading text size").select_option("large")
+                    page.get_by_role("button", name="Close").tap()
+                    expect(page.locator("#preferences")).to_be_hidden()
+                    expect(page.locator("html")).to_have_attribute("data-size", "large")
+
+    def test_related_links_open_from_the_current_reading(self):
+        with self.page() as page:
+            page.goto(self.url + "entries/august-8/")
+            related = page.locator(".entry-topic-chips")
+            link = related.get_by_text("Grief")
+            expect(link).to_be_hidden()
+            related.locator("summary").click()
+            expect(link).to_be_visible()
+            link.click()
+            expect(page.locator("h1")).to_have_text("Grief")
+
+    def test_home_tracks_displayed_reading_across_dates_and_library_visits(self):
+        with self.page() as page:
+            page.goto(self.url)
+            page.locator("#datePicker").fill("2024-08-08")
+            expect(page.locator(".entry-topic-chips")).to_contain_text("Grief")
+            page.locator(".bookmark").click()
+            expect(page.locator(".bookmark")).to_have_attribute("aria-pressed", "true")
+            page.locator("#nextDayBtn").click()
+            expect(page.locator(".bookmark")).to_have_attribute("aria-pressed", "false")
+            expect(page.locator(".entry-topic-chips")).not_to_contain_text("Grief")
+            page.get_by_role("link", name="Library").click()
+            expect(page.locator(".explore-entry")).to_have_count(1)
+            page.locator(".explore-entry").click()
+            expect(page.locator(".entry-date")).to_have_text("August 8")
+            expect(page.locator(".bookmark")).to_have_attribute("aria-pressed", "true")
+            page.get_by_role("link", name="Library").click()
+            page.get_by_role("button", name="Remove bookmark for August 8").click()
+            page.reload()
+            expect(page.locator(".explore-empty")).to_contain_text("Bookmark")
+
+    def test_library_recent_readings_and_progress_can_be_paused_and_cleared(self):
+        with self.page() as page:
+            page.goto(self.url + "entries/august-8/#need=grieving-a-loss")
+            page.locator(".bookmark").click()
+            page.get_by_role("link", name="Library").click()
+            expect(page.locator(".explore-entry")).to_have_attribute(
+                "href", "/entries/august-8/#need=grieving-a-loss"
+            )
+            page.get_by_role("button", name="History").click()
+            expect(page.locator(".explore-entry")).to_have_count(1)
+            page.get_by_label("Remember the last 30 readings").uncheck()
+            page.goto(self.url + START_ENTRY)
+            page.goto(self.url + "explore/#history")
+            expect(page.locator(".explore-entry")).to_have_count(1)
+            expect(page.locator("#keepHistory")).not_to_be_checked()
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.get_by_role("button", name="Clear history").click()
+            page.reload()
+            expect(page.locator(".explore-entry")).to_have_count(0)
+            page.get_by_role("button", name="Bookmarks").click()
+            expect(page.locator(".explore-entry")).to_have_count(1)
+
+    def test_storage_denied_preserves_reading_and_reports_unsaved_bookmark(self):
+        with self.page() as page:
+            page.add_init_script("""Object.defineProperty(window, "localStorage", {
+                get() { throw new DOMException("Storage disabled", "SecurityError"); }
+            });""")
+            page.goto(self.url + START_ENTRY)
+            page.get_by_role("button", name="Settings").click()
+            page.get_by_role("button", name="Compare", exact=True).click()
+            expect(page.locator("#preferences [role=status]")).to_contain_text("Allow site storage")
+            page.get_by_role("button", name="Close").click()
+            expect(page.locator(".verse-block:visible")).to_have_count(2)
+            page.locator(".bookmark").click()
+            expect(page.locator(".reader-status")).to_contain_text("Allow site storage")
+            expect(page.locator(".bookmark")).to_have_attribute("aria-pressed", "false")
+            page.get_by_role("link", name="By Topic").click()
+            expect(page.locator(".explore-entry")).to_have_count(366)
+
+    def test_search_back_navigation_topic_browsing_and_month_jump(self):
+        with self.page() as page:
+            page.goto(self.url + "explore/")
+            page.get_by_label("Jump to month").select_option("12")
+            expect(page.locator("#month-12 h3")).to_be_focused()
+            page.locator(".topic-picker summary").click()
+            page.locator('[data-slug="drawing-near-in-prayer"]').click()
+            expect(page.locator(".explore-entry")).to_have_count(12)
+            page.get_by_role("searchbox").fill("Matthew 6:6")
+            expect(page.locator(".explore-entry")).to_have_count(1)
+            self.assertNotIn("Matthew", page.url)
+            page.locator(".explore-entry").click()
+            expect(page.locator(".collection-nav")).to_contain_text("Prayer")
+            page.go_back()
+            expect(page.get_by_role("searchbox")).to_have_value("Matthew 6:6")
+            expect(page.locator(".explore-entry")).to_have_count(1)
+            page.get_by_role("searchbox").fill("")
+            page.locator(".explore-clear").click()
+            expect(page.locator(".explore-entry")).to_have_count(366)
+
+    def test_no_script_archive_and_reading_still_include_real_content(self):
+        with self.page(java_script_enabled=False) as page:
+            page.goto(self.url + "explore/")
+            expect(page.locator(".explore-entry")).to_have_count(366)
+            expect(page.locator(".collection-picker")).to_be_hidden()
+            page.locator(".explore-entry").first.click()
+            expect(page.locator(".verse-block:visible")).to_have_count(2)
+            expect(page.locator(".bookmark")).to_be_hidden()
+            expect(page.locator(".reader-controls")).to_be_hidden()

@@ -59,8 +59,14 @@ One poem substitution present in later printings was removed in favor of the ori
 - **Static Architecture**  
   Fully static HTML, CSS, and JavaScript. No backend, database, or build tools required.
 
-- **Parallel Translations**  
-  Includes the full King James Version (KJV) text and, where available, the English Standard Version (ESV) for comparison.
+- **Reading preferences**
+  The homepage and all 366 dated pages share a compact reader. KJV is the default. Choose ESV or Compare where the second translation is available. Open Aa Settings for text size, translation and light or dark mode. On a reading, the translation beside the Scripture reference opens the same choices with their full names. This browser remembers translation, text size, and light or dark mode. With JavaScript off, the static readings include both available translations.
+
+- **Guided collections**
+  By Topic offers seven reader needs, 40 topics, and a monthly archive. Selecting a collection brings its readings forward in calendar order, each with a Scripture reference and a poem excerpt. For example, `/explore/?need=grieving-a-loss` opens the Grief collection. Its first reading at `/entries/august-8/#need=grieving-a-loss` leads to October 23. The regular August 8 page still leads to August 9. Share always uses the plain dated link. Unknown collection fragments fall back to calendar navigation.
+
+- **Library**
+  Bookmarks and the 30 most recent reading visits are stored in this browser on this device. A visit records a date key and any active collection, without a copy of the passage. By Topic uses recent visits to offer the next reading in a collection. Under Library → History, readers can pause recording or clear history and collection progress while keeping bookmarks. Clearing site storage removes the library and preferences. Readers can still browse when site storage is unavailable.
 
 - **Search Devotions**
   Search all 366 entries from `/explore/` by title, scripture reference, poem, or KJV/ESV verse text. Search ignores case and repeated whitespace and matches literal text, including partial words and contiguous phrases. It combines with the existing topic or need filter and keeps results in calendar order. The index loads only when search receives focus or input; ESV snippets retain their translation label. All entry links remain available without JavaScript.

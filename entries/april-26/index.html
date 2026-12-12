@@ -29,10 +29,10 @@
     <link rel="next" href="/entries/april-27/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Newsreader:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Newsreader:wght@400;500;600&display=swap" /></noscript>
-    <link rel="stylesheet" href="../../style.css?v=20261101a" />
-    <script defer src="../../analytics.js?v=20260509e"></script>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;500;600&display=swap" /></noscript>
+    <link rel="stylesheet" href="../../style.css?v=20261212" />
+    <script defer src="../../analytics.js?v=20261212"></script>
   </head>
   <body>
     <div class="page">
@@ -40,19 +40,39 @@
         <div class="brand">
           <p class="site-eyebrow">Abraham Lincoln's Daily Devotional</p>
           <p class="site-title">The Believer's Daily Treasure</p>
-          <p class="site-tagline">Texts of scripture, arranged for every day in the year.</p>
         </div>
-        <div class="site-actions">
-          <nav class="site-nav" aria-label="Primary"><a aria-current="page" href="/">Devotional</a><a href="../../explore/">By Topic</a><a href="../../about.html">About</a></nav>
-          <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
-        </div>
+        <nav class="site-nav" aria-label="Primary"><a aria-current="page" href="/">Today</a><a href="../../explore/">By Topic</a><a href="../../explore/#library">Library</a><a href="../../about.html">About</a></nav>
+        <button type="button" class="open-settings" aria-haspopup="dialog" aria-controls="preferences" hidden>
+          <span aria-hidden="true">Aa</span> Settings
+        </button>
       </header>
-
+      <dialog id="preferences" aria-labelledby="preferences-title" closedby="any">
+        <form method="dialog">
+          <strong id="preferences-title">Reading preferences</strong>
+          <button type="submit">Close <span aria-hidden="true">×</span></button>
+        </form>
+        <div class="reader-controls">
+          <p id="translation-label" class="facet-legend">Bible translation</p>
+          <div class="translations" role="group" aria-labelledby="translation-label">
+            <button type="button" data-version="kjv">KJV</button>
+            <button type="button" data-version="esv">ESV</button>
+            <button type="button" data-version="both">Compare</button>
+          </div>
+          <label class="type-size">Text size
+            <select aria-label="Reading text size">
+              <option value="normal">Standard text</option>
+              <option value="large">Large text</option>
+              <option value="largest">Extra large text</option>
+            </select>
+          </label>
+          <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
+          <p role="status"></p>
+        </div>
+      </dialog>
       <main class="main-content">
-        
-          <div>
-            <nav class="entry-nav" aria-label="Entry navigation">
-              <a href="../april-25/">&larr; Previous</a>
+        <nav class="collection-nav" aria-label="Reading collection" hidden></nav>
+        <nav class="entry-nav" aria-label="Entry navigation">
+            <a href="../april-25/">&larr; Previous</a>
               <div
                 class="date-picker-wrap"
                 data-entry-mmdd="0426"
@@ -62,10 +82,9 @@
                 <span class="current-date-display">April 26</span>
                 <input type="date" class="nav-date-input" aria-label="Jump to another date" aria-describedby="dateJumpStatus" />
               </div>
-              <a href="../april-27/">Next &rarr;</a>
-            </nav>
-            <div id="dateJumpStatus" role="status"></div>
-          </div>
+            <a href="../april-27/">Next &rarr;</a>
+        </nav>
+        <div id="dateJumpStatus" role="status"></div>
         <article class="entry-card" aria-live="polite">
           <header class="entry-header">
             <p class="entry-date">April 26</p>
@@ -73,18 +92,27 @@
           </header>
           <section class="entry-section entry-section--scripture">
             <h3 class="entry-section-title">Scripture</h3>
+            <div class="verse-reference">
+              <p class="entry-verse-ref">Luke 21:34</p>
+              <details class="version-picker" hidden>
+                <summary><span class="visually-hidden">Change Bible translation, currently </span><span class="selected-version">KJV</span></summary>
+                <div class="version-list" role="group" aria-label="Bible translation">
+                  <button type="button" data-version="kjv">King James Version (KJV)</button>
+                  <button type="button" data-version="esv">English Standard Version (ESV)</button>
+                  <button type="button" data-version="both">Compare both</button>
+                </div>
+              </details>
+            </div>
             <div class="verse-columns">
               <div class="verse-block">
                 <span class="version-label">KJV</span>
                 <p class="entry-text">And take heed to yourselves, lest at any time your hearts be overcharged with surfeiting, and drunkenness, and cares of this life, and so that day come upon you unawares.</p>
               </div>
-              
               <div class="verse-block">
                 <span class="version-label">ESV</span>
                 <p class="entry-text">“But watch yourselves lest your hearts be weighed down with dissipation and drunkenness and cares of this life, and that day come upon you suddenly like a trap.</p>
               </div>
             </div>
-            <p class="entry-verse-ref">Luke 21:34</p>
           </section>
           <section class="entry-section entry-poem">
             <h3 class="entry-section-title">Poem</h3>
@@ -95,26 +123,37 @@
 <div class="poem-line">And leave these seats of vanity,</div>
 <div class="poem-line">And upward learn to fly?</div></div>
           </section>
-          <div class="entry-topic-chips"><a class="topic-chip topic-chip--primary" href="/explore/?topic=self-control-and-self-denial">Self Control</a></div>
         </article>
+        <nav class="collection-steps" aria-label="Continue reading" hidden></nav>
       </main>
 
-      <aside class="entry-permalink" id="devotionLinkArea" aria-label="Share this devotion">
-        <a id="devotionLink" class="entry-permalink-link" href="/entries/april-26/" data-link-title="The Believer&#x27;s Daily Treasure — April 26: Temperance">
-          <span class="entry-permalink-flourish entry-permalink-flourish--left" aria-hidden="true">&#10086;</span>
-          <span class="entry-permalink-text">Share this devotion</span>
-          <span class="entry-permalink-flourish entry-permalink-flourish--right" aria-hidden="true">&#10086;</span>
-        </a>
-      </aside>
-
+      <div class="reading-actions">
+        <button class="bookmark" type="button" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg>
+          <span>Bookmark</span>
+        </button>
+        <aside class="entry-permalink" id="devotionLinkArea" aria-label="Share this devotion">
+          <a id="devotionLink" class="entry-permalink-link" href="/entries/april-26/" data-link-title="The Believer&#x27;s Daily Treasure — April 26: Temperance">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2 M7 7l5-5 5 5 M7 10H4v11h16V10h-3"/></svg>
+            Share<span class="visually-hidden"> this devotion</span>
+          </a>
+        </aside>
+        <details class="entry-topic-chips"><summary>Related</summary><div><a class="topic-chip topic-chip--primary" href="/explore/?topic=self-control-and-self-denial">Self Control</a></div></details>
+      </div>
+      <p class="reader-status" role="status"></p>
       <footer class="site-footer">
-        <p class="footer-sites"><a href="https://lincolndevotional.com/">LincolnDevotional.com</a>, the daily devotional Abraham Lincoln carried.</p>
-        <p class="footer-sites"><a href="https://tworiversmatters.com/">TwoRiversMatters.com</a>, covering Two Rivers, Wisconsin city government, meetings, and civic news.</p>
-        <p class="footer-legal"><a href="../../copyright.html">Copyright</a></p>
+        <a href="https://lincolndevotional.com/">LincolnDevotional.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://tworiversmatters.com/">TwoRiversMatters.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="../../copyright.html">Copyright</a>
       </footer>
     </div>
     <script src="../../static-entry-nav.js?v=d5499e925135"></script>
-    <script src="../../theme.js?v=20260123"></script>
+    <script type="application/json" id="collection-data">{"topic=self-control-and-self-denial":{"name":"Self Control","number":6,"total":12,"previous":"/entries/april-22/","next":"/entries/june-17/","next_title":"Moderation"}}</script>
+    <script src="../../library.js?v=20261212"></script>
+    <script src="../../theme.js?v=20261212"></script>
+    <script src="../../reader.js?v=20261212"></script>
     <script src="../../permalink.js?v=20260519a"></script>
   </body>
 </html>

@@ -11,5 +11,16 @@
     window.gtag = gtag;
 
     gtag('js', new Date());
-    gtag('config', GA_ID);
+    // Keep collection and library choices out of the page location and
+    // same-site referrer supplied to analytics.
+    const page = new URL(location.href);
+    page.hash = '';
+    page.searchParams.delete('need');
+    page.searchParams.delete('topic');
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    if (referrer?.origin === location.origin) {
+        referrer.search = '';
+        referrer.hash = '';
+    }
+    gtag('config', GA_ID, { page_location: page.href, page_referrer: referrer?.href || '' });
 })();

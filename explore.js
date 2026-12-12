@@ -17,7 +17,7 @@
   try {
     data = JSON.parse(dataNode.textContent || "{}");
   } catch (err) {
-    renderMessage("Unable to load devotions.");
+    // Leave the static archive available when enhancement fails.
     return;
   }
 
@@ -100,68 +100,56 @@
     }
     const excerpt = (start ? "…" : "") + displayText.slice(start, end)
       + (end < displayText.length ? "…" : "");
-    return record.verse_ref + " · " + field.label + ": " + excerpt;
+    return field.label + ": " + excerpt;
   }
 
-  // Global single-select: at most one chip is active across both facets.
-  // state.facet is "topic" | "need" | null; state.slug is the selected value or null.
-  const state = {
-    facet: null,
-    slug: null,
-  };
-
-  function firstValue(raw) {
-    if (!raw) return null;
-    const value = raw.split(",")[0].trim();
-    return value || null;
-  }
-
-  function readUrlState() {
-    const params = new URLSearchParams(window.location.search);
-    const topic = firstValue(params.get("topic"));
-    const need = firstValue(params.get("need"));
-    if (topic) {
-      state.facet = "topic";
-      state.slug = topic;
-    } else if (need) {
-      state.facet = "need";
-      state.slug = need;
-    } else {
-      state.facet = null;
-      state.slug = null;
+  const heading = document.querySelector(".explore-header h1");
+  const originalHeading = heading.textContent;
+  const picker = document.querySelector(".collection-picker");
+  const monthSelect = document.querySelector(".month-picker");
+  const archive = Array.from(resultsNode.children);
+  const resume = document.querySelector(".resume-reading");
+  const libraryPanel = document.querySelector(".library");
+  const libraryStatus = document.getElementById("libraryStatus");
+  const keepHistory = document.getElementById("keepHistory");
+  const clearHistory = document.getElementById("clearHistory");
+  const groups = new Map();
+  for (const [facet, records] of [["need", data.needs], ["topic", data.topics]]) {
+    for (const group of records) {
+      const key = facet + "=" + group.slug;
+      const members = entries.filter(entry => entry[facet + "s"].includes(group.slug));
+      groups.set(key, { ...group, key, members });
     }
   }
+  const byDay = new Map(entries.map(entry => [entry.mmdd, entry]));
+  let collection;
+  let libraryTab;
+  let choosing = false;
 
-  function writeUrlState() {
-    const params = new URLSearchParams(window.location.search);
+  function readLocation() {
+    const params = new URLSearchParams(location.search);
+    const facet = params.get("topic") ? "topic" : "need";
+    const slug = (params.get(facet) || "").split(",")[0].trim();
+    libraryTab = location.hash === "#library" ? "bookmarks" :
+      location.hash === "#history" ? "recent" : null;
+    collection = !libraryTab && slug ? groups.get(facet + "=" + slug) || { retired: slug } : null;
+    choosing = !!history.state?.choosing;
+    libraryStatus.textContent = "";
+    searchInput.value = history.state?.search || "";
+    if (searchInput.value) loadSearchIndex();
+    renderResults();
+  }
+
+  function chooseCollection(key) {
+    const params = new URLSearchParams(location.search);
     params.delete("topic");
     params.delete("need");
-    if (state.facet && state.slug) {
-      params.set(state.facet, state.slug);
-    }
-    const search = params.toString();
-    const newUrl = window.location.pathname + (search ? "?" + search : "");
-    window.history.replaceState(null, "", newUrl);
-  }
-
-  function matchesFilters(entry) {
-    if (!state.facet || !state.slug) {
-      return true;
-    }
-    const haystack =
-      state.facet === "topic" ? entry.topics || [] : entry.needs || [];
-    return haystack.indexOf(state.slug) !== -1;
-  }
-
-  function groupByMonth(filtered) {
-    const groups = new Map();
-    for (const entry of filtered) {
-      if (!groups.has(entry.month)) {
-        groups.set(entry.month, []);
-      }
-      groups.get(entry.month).push(entry);
-    }
-    return groups;
+    if (key) params.set(...key.split("="));
+    const url = location.pathname + (params.size ? "?" + params : "");
+    history.pushState({ search: searchInput.value, choosing: !key }, "", url);
+    readLocation();
+    heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
   }
 
   function el(tag, props, children) {
@@ -191,182 +179,222 @@
     resultsNode.appendChild(el("p", { class: "explore-empty", text: text }));
   }
 
-  function renderFilterContext() {
-    const records = state.facet === "need" ? data.needs : data.topics;
-    const selected = (records || []).find((record) => record.slug === state.slug);
-    if (filterDescription) {
-      filterDescription.hidden = !selected;
-      filterDescription.textContent = selected
-        ? selected.name + ": " + selected.description : "";
-    }
-    if (!retiredFilter) return !state.facet || Boolean(selected);
-    retiredFilter.replaceChildren();
-    retiredFilter.hidden = !state.facet || Boolean(selected);
-    if (retiredFilter.hidden) return true;
-
-    const legacyChoices = (data.legacy || {})[state.slug];
-    const suggestions = Array.isArray(legacyChoices) ? legacyChoices : [];
-    retiredFilter.appendChild(el("p", {
-      text: suggestions.length
-        ? "This older filter has been replaced. Choose a focused tag, or clear filters to browse all readings."
-        : "This filter is unavailable. Choose another tag, or clear filters to browse all readings.",
+  function renderRetired() {
+    const suggestions = data.legacy[collection.retired];
+    const choices = Array.isArray(suggestions) ? suggestions : [];
+    retiredFilter.replaceChildren(el("p", {
+      text: choices.length
+        ? "This collection has changed. Try one of these instead."
+        : "This collection isn’t available. Choose another to keep reading.",
     }));
-    const choices = el("div", { class: "facet-chips" });
-    for (const suggestion of suggestions) {
-      const params = new URLSearchParams(window.location.search);
-      params.delete("topic");
-      params.delete("need");
-      params.set(suggestion.facet, suggestion.slug);
-      choices.appendChild(el("a", {
+    const links = el("div", { class: "facet-chips" });
+    for (const choice of choices) {
+      links.append(el("a", {
         class: "facet-chip",
-        href: "?" + params.toString(),
-        text: suggestion.name,
+        href: "?" + choice.facet + "=" + choice.slug,
+        text: choice.name,
       }));
     }
-    retiredFilter.appendChild(choices);
-    return false;
+    retiredFilter.append(links);
+    retiredFilter.hidden = false;
+    countNode.textContent = "";
+    resultsNode.replaceChildren();
+  }
+
+  function resultLink(entry, key = "") {
+    return el("a", {
+      class: "explore-entry",
+      href: entry.href + (key ? "#" + key : ""),
+    });
+  }
+
+  function setCount(count) {
+    countNode.textContent = count + (count === 1 ? " devotion" : " devotions");
+  }
+
+  function readingRow(entry, key, query = "") {
+    const link = resultLink(entry, key);
+    const group = groups.get(key);
+    const position = group ? group.members.indexOf(entry) + 1 : 0;
+    if (group && !libraryTab) {
+      link.append(el("span", { class: "reading-number", text: position }));
+    }
+    const metadata = [entry.verse_ref, entry.display_date];
+    if (group && libraryTab) metadata.push(group.name + " · " + position + " of " + group.count);
+    const copy = el("span", { class: "reading-copy" }, [
+      el("span", { class: "explore-entry-title", text: entry.title }),
+      el("span", { class: "reading-reference", text: metadata.join(" · ") }),
+      el("span", { class: "explore-entry-snippet", text: query ? searchSnippet(entry, query) : entry.first_line }),
+    ]);
+    link.append(copy, el("span", { class: "reading-arrow", text: "→", "aria-hidden": "true" }));
+    return el("li", {}, [link]);
+  }
+
+  function storedReadings(tab) {
+    return readingLibrary.list(tab).flatMap(item => {
+      const entry = byDay.get(item.day);
+      if (!entry) return [];
+      const group = groups.get(item.collection);
+      return [{ entry, key: group?.members.includes(entry) ? group.key : "" }];
+    });
+  }
+
+  function showResume() {
+    const last = storedReadings("recent").find(item =>
+      item.key && (!collection || item.key === collection.key),
+    );
+    if (!last) return;
+    const group = groups.get(last.key);
+    const next = group.members[group.members.indexOf(last.entry) + 1];
+    if (!next) return;
+    resume.textContent = "Continue " + group.name + " → " + next.title;
+    resume.href = next.href + "#" + group.key;
+    resume.hidden = false;
+  }
+
+  function renderLibrary() {
+    const recent = libraryTab === "recent";
+    const records = storedReadings(libraryTab);
+    heading.textContent = "Your library";
+    for (const button of libraryPanel.querySelectorAll("[data-library]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.library === libraryTab));
+    }
+    libraryPanel.querySelector(".history-controls").hidden = !recent;
+    keepHistory.checked = !readingLibrary.get("paused", false);
+    clearHistory.disabled = !records.length;
+    setCount(records.length);
+    if (!records.length) {
+      renderMessage(recent ? "No recent readings." : "Choose Bookmark below a devotion to keep it here.");
+      return;
+    }
+    const list = el("ul", { class: "reading-list" });
+    for (const { entry, key } of records) {
+      const row = readingRow(entry, key);
+      if (!recent) {
+        const remove = el("button", {
+          class: "remove-bookmark", type: "button", text: "Remove",
+          "aria-label": "Remove bookmark for " + entry.display_date,
+        });
+        remove.addEventListener("click", () => {
+          if (!readingLibrary.toggleBookmark(entry.mmdd, key)) {
+            libraryStatus.textContent = readingLibrary.unavailable;
+            return;
+          }
+          libraryStatus.textContent = "Removed " + entry.display_date + " from bookmarks.";
+          renderLibrary();
+          (resultsNode.querySelector("button") || libraryPanel.querySelector("[data-library]")).focus();
+        });
+        row.append(remove);
+      }
+      list.append(row);
+    }
+    resultsNode.replaceChildren(list);
   }
 
   function renderResults() {
-    const validFilter = renderFilterContext();
-    if (clearButton) clearButton.hidden = !state.facet;
-    if (!validFilter) {
-      if (countNode) countNode.textContent = "Choose a tag";
-      renderMessage("Choose a focused tag above, or clear filters to see all devotions.");
-      return;
-    }
-    const query = searchIndex && searchInput ? normalizeSearch(searchInput.value) : "";
-    const filtered = entries.filter((entry) =>
-      matchesFilters(entry) && matchesSearch(entry, query),
-    );
-
-    if (countNode) {
-      const word = filtered.length === 1 ? "devotion" : "devotions";
-      countNode.textContent = filtered.length + " " + word;
-    }
-    if (clearButton) {
-      clearButton.hidden = !state.facet;
-    }
-
-    if (filtered.length === 0) {
-      const message = query
-        ? "No devotions match your search and filters. Try another word or clear a filter."
-        : "No devotions match these filters. Try clearing one.";
-      renderMessage(message);
+    const query = normalizeSearch(searchInput.value);
+    const selected = collection?.key;
+    const inLibrary = !!libraryTab;
+    const nav = document.querySelector(".site-nav");
+    nav.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    nav.querySelector(inLibrary ? '[href$="#library"]' : '[href$="explore/"]').setAttribute("aria-current", "page");
+    libraryPanel.hidden = !inLibrary;
+    document.querySelector(".explore-filters").hidden = inLibrary;
+    monthSelect.hidden = inLibrary || !!collection || !!query;
+    resume.hidden = true;
+    filterDescription.hidden = !selected;
+    clearButton.hidden = inLibrary || (!collection && (!query || choosing));
+    if (inLibrary) {
+      renderLibrary();
       return;
     }
 
-    resultsNode.textContent = "";
-    const groups = groupByMonth(filtered);
-    const monthNumbers = Array.from(groups.keys()).sort((a, b) => a - b);
-    const showPrimaryBadge = state.facet === "topic";
-
-    const fragment = document.createDocumentFragment();
-    for (const num of monthNumbers) {
-      const monthEntries = groups.get(num);
-      const monthName = monthsByNumber.get(num) || "";
-      const countLabel =
-        monthEntries.length === 1
-          ? "1 devotion"
-          : monthEntries.length + " devotions";
-
-      const header = el("header", { class: "explore-month-header" }, [
-        el("h3", { class: "explore-month-title", text: monthName }),
-        el("span", { class: "explore-month-count", text: countLabel }),
-      ]);
-
-      const list = el("ul", { class: "explore-entries-list" });
-      for (const entry of monthEntries) {
-        const link = el("a", {
-          class: "explore-entry",
-          href: entry.href,
-        });
-        link.appendChild(
-          el("span", { class: "explore-entry-date", text: entry.display_date }),
-        );
-        link.appendChild(
-          el("span", { class: "explore-entry-title", text: entry.title }),
-        );
-        if (showPrimaryBadge && entry.primary === state.slug) {
-          link.appendChild(
-            el("span", { class: "explore-entry-primary", text: "Primary" }),
-          );
-        }
-        if (query) {
-          link.appendChild(el("span", {
-            class: "explore-entry-snippet",
-            text: searchSnippet(entry, query),
-          }));
-        }
-        list.appendChild(el("li", {}, [link]));
-      }
-
-      fragment.appendChild(
-        el("section", { class: "explore-month" }, [header, list]),
-      );
+    heading.textContent = collection?.name || originalHeading;
+    filterDescription.textContent = collection?.description || "";
+    clearButton.textContent = collection ? "Change collection" : "Filter by collection";
+    picker.hidden = !!collection || (!!query && !choosing);
+    retiredFilter.hidden = true;
+    for (const chip of picker.querySelectorAll("[data-facet]")) {
+      const key = chip.dataset.facet + "=" + chip.dataset.slug;
+      chip.setAttribute("aria-pressed", String(key === selected));
     }
-    resultsNode.appendChild(fragment);
-  }
-
-  function syncChipStates() {
-    document.querySelectorAll(".facet-chip").forEach((chip) => {
-      const active =
-        state.facet === chip.dataset.facet && state.slug === chip.dataset.slug;
-      chip.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-  }
-
-  function toggleChip(chip) {
-    if (chip.dataset.disabled === "true") {
+    if (collection?.retired) {
+      renderRetired();
       return;
     }
-    const facet = chip.dataset.facet;
-    const slug = chip.dataset.slug;
-    if (state.facet === facet && state.slug === slug) {
-      // Clicking the active chip clears the selection.
-      state.facet = null;
-      state.slug = null;
+    if (!query && !readingLibrary.get("paused", false)) showResume();
+    if (query && !searchIndex && searchPromise) {
+      countNode.textContent = "";
+      resultsNode.replaceChildren();
+      return;
+    }
+    const search = searchIndex ? query : "";
+    const members = collection ? collection.members : entries;
+    const filtered = members.filter(entry => matchesSearch(entry, search));
+    setCount(filtered.length);
+    if (!filtered.length) {
+      renderMessage("No devotions found. Try another word or change the collection.");
+    } else if (!selected && !search) {
+      if (resultsNode.firstElementChild !== archive[0]) resultsNode.replaceChildren(...archive);
     } else {
-      // Clicking any other chip replaces whatever was selected before.
-      state.facet = facet;
-      state.slug = slug;
+      resultsNode.replaceChildren(el("ol", { class: "reading-list" },
+        filtered.map(entry => readingRow(entry, selected, search))));
     }
-    syncChipStates();
-    writeUrlState();
-    renderResults();
   }
 
-  function clearAll() {
-    state.facet = null;
-    state.slug = null;
-    syncChipStates();
-    writeUrlState();
-    renderResults();
-  }
-
-  document.querySelectorAll(".facet-chip").forEach((chip) => {
-    chip.addEventListener("click", function () {
-      toggleChip(chip);
-    });
-  });
-  if (clearButton) {
-    clearButton.addEventListener("click", clearAll);
-  }
-  if (searchInput && searchStatus) {
-    searchInput.closest(".explore-search").hidden = false;
-    searchInput.addEventListener("focus", loadSearchIndex);
-    searchInput.addEventListener("input", function () {
-      loadSearchIndex();
-      renderResults();
+  for (const chip of picker.querySelectorAll("[data-facet]")) {
+    chip.addEventListener("click", () => {
+      if (chip.dataset.disabled !== "true") chooseCollection(chip.dataset.facet + "=" + chip.dataset.slug);
     });
   }
-  window.addEventListener("popstate", function () {
-    readUrlState();
-    syncChipStates();
-    renderResults();
+  clearButton.addEventListener("click", () => chooseCollection(null));
+  for (const [number, name] of monthsByNumber) {
+    monthSelect.add(new Option(name, number));
+  }
+  monthSelect.addEventListener("change", () => {
+    const title = document.querySelector("#month-" + monthSelect.value + " h3");
+    if (title) {
+      title.focus({ preventScroll: true });
+      title.scrollIntoView();
+    }
+    monthSelect.value = "";
   });
 
-  readUrlState();
-  syncChipStates();
-  renderResults();
+  searchInput.closest(".explore-search").hidden = false;
+  searchInput.addEventListener("focus", loadSearchIndex);
+  searchInput.addEventListener("input", () => {
+    choosing = false;
+    history.replaceState({ search: searchInput.value }, "");
+    loadSearchIndex();
+    renderResults();
+  });
+  libraryPanel.querySelectorAll("[data-library]").forEach(button => {
+    button.addEventListener("click", () => {
+      libraryStatus.textContent = "";
+      location.hash = button.dataset.library === "recent" ? "history" : "library";
+    });
+  });
+  keepHistory.addEventListener("change", () => {
+    if (!readingLibrary.set("paused", !keepHistory.checked)) {
+      keepHistory.checked = !keepHistory.checked;
+      libraryStatus.textContent = readingLibrary.unavailable;
+    } else {
+      libraryStatus.textContent = keepHistory.checked ? "History on." : "History paused.";
+    }
+  });
+  clearHistory.addEventListener("click", () => {
+    if (!window.confirm("Clear your reading history and collection progress on this device?")) return;
+    libraryStatus.textContent = readingLibrary.set("recent", []) ? "History cleared." : readingLibrary.unavailable;
+    renderLibrary();
+  });
+
+  window.addEventListener("popstate", readLocation);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) readLocation();
+  });
+  window.addEventListener("storage", event => {
+    if (!event.key || ["treasure.bookmarks", "treasure.recent", "treasure.paused"].includes(event.key)) renderResults();
+  });
+  heading.tabIndex = -1;
+  readLocation();
 })();
