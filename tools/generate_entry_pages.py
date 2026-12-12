@@ -58,11 +58,11 @@ EXPLORE_DESCRIPTION = (
 ENTRY_TITLE_SUFFIX = " • Lincoln's Devotional"
 ENTRY_TITLE_LIMIT = 65
 FONT_STYLESHEET = (
-    "https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600"
+    "https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400"
     "&family=Newsreader:wght@400;500;600&display=swap"
 )
-STYLE_VERSION = "20261101a"
-ANALYTICS_SRC_VERSION = "20260509e"
+READER_VERSION = "20261212"
+ANALYTICS_SRC_VERSION = "20261212"
 SITEMAP_LASTMOD_CACHE = "data/sitemap_lastmod.json"
 ROUTES_PATH = ROOT / "data" / "routes.json"
 REQUIRED_FIELDS = ("mmdd", "month", "day", "display_date", "title", "bible_verse", "verse_ref", "poem")
@@ -80,14 +80,6 @@ def slugify_entry(entry):
 
 def build_entry_href(entry):
     return f"/entries/{slugify_entry(entry)}/"
-
-
-def build_topic_href(topic_slug):
-    return f"/explore/?topic={topic_slug}"
-
-
-def build_topic_map(topic_taxonomy):
-    return {topic["slug"]: topic for topic in topic_taxonomy.get("topics", [])}
 
 
 def build_entry_title(entry):
@@ -200,8 +192,7 @@ def render_poem_html(poem_text):
 def render_esv_block(esv_text):
     if not esv_text:
         return ""
-    return f"""
-              <div class="verse-block">
+    return f"""<div class="verse-block">
                 <span class="version-label">ESV</span>
                 <p class="entry-text">{escape(esv_text)}</p>
               </div>"""
@@ -209,8 +200,9 @@ def render_esv_block(esv_text):
 
 def render_primary_nav(prefix, current_page=None):
     links = [
-        ("Devotional", "/", current_page == "devotional"),
+        ("Today", "/", current_page == "devotional"),
         ("By Topic", f"{prefix}explore/", current_page == "explore"),
+        ("Library", f"{prefix}explore/#library", False),
         ("About", f"{prefix}about.html", current_page == "about"),
     ]
     items = []
@@ -220,27 +212,114 @@ def render_primary_nav(prefix, current_page=None):
     return f'<nav class="site-nav" aria-label="Primary">{"".join(items)}</nav>'
 
 
-def render_topic_chips(assignment, topic_map):
-    if not assignment:
+def render_site_header(prefix, current_page):
+    heading = "h1" if current_page == "home" else "p"
+    nav_page = "devotional" if current_page == "home" else current_page
+    return f"""<header class="site-header">
+        <div class="brand">
+          <p class="site-eyebrow">Abraham Lincoln's Daily Devotional</p>
+          <{heading} class="site-title">The Believer's Daily Treasure</{heading}>
+        </div>
+        {render_primary_nav(prefix, nav_page)}
+        <button type="button" class="open-settings" aria-haspopup="dialog" aria-controls="preferences" hidden>
+          <span aria-hidden="true">Aa</span> Settings
+        </button>
+      </header>
+      <dialog id="preferences" aria-labelledby="preferences-title" closedby="any">
+        <form method="dialog">
+          <strong id="preferences-title">Reading preferences</strong>
+          <button type="submit">Close <span aria-hidden="true">×</span></button>
+        </form>
+        <div class="reader-controls">
+          <p id="translation-label" class="facet-legend">Bible translation</p>
+          <div class="translations" role="group" aria-labelledby="translation-label">
+            <button type="button" data-version="kjv">KJV</button>
+            <button type="button" data-version="esv">ESV</button>
+            <button type="button" data-version="both">Compare</button>
+          </div>
+          <label class="type-size">Text size
+            <select aria-label="Reading text size">
+              <option value="normal">Standard text</option>
+              <option value="large">Large text</option>
+              <option value="largest">Extra large text</option>
+            </select>
+          </label>
+          <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
+          <p role="status"></p>
+        </div>
+      </dialog>"""
+
+
+def render_site_footer(prefix):
+    return f"""<footer class="site-footer">
+        <a href="https://lincolndevotional.com/">LincolnDevotional.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://tworiversmatters.com/">TwoRiversMatters.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="{prefix}copyright.html">Copyright</a>
+      </footer>"""
+
+
+def inline_json(data):
+    # Script contents are raw text. Avoid both closing tags and HTML entities.
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
+def collection_steps(payload):
+    """Calendar order within each collection, with only the current step on each page."""
+    steps = {entry["mmdd"]: {} for entry in payload["entries"]}
+    for facet, field in (("topic", "topics"), ("need", "needs")):
+        for group in payload[field]:
+            slug = group["slug"]
+            key = f"{facet}={slug}"
+            members = [entry for entry in payload["entries"] if slug in entry[field]]
+            for i, entry in enumerate(members):
+                step = {"name": group["name"], "number": i + 1, "total": len(members)}
+                if i:
+                    step["previous"] = members[i - 1]["href"]
+                if i + 1 < len(members):
+                    step["next"] = members[i + 1]["href"]
+                    step["next_title"] = members[i + 1]["title"]
+                steps[entry["mmdd"]][key] = step
+    return steps
+
+
+def render_topic_chips(steps, primary):
+    if not steps:
         return ""
-    primary_slug = assignment.get("primary_topic")
-    ordered_slugs = []
-    if primary_slug:
-        ordered_slugs.append(primary_slug)
-    for topic_slug in assignment.get("topics", []):
-        if topic_slug not in ordered_slugs:
-            ordered_slugs.append(topic_slug)
     chips = []
-    for topic_slug in ordered_slugs:
-        topic = topic_map.get(topic_slug)
-        if not topic:
-            continue
-        is_primary = topic_slug == primary_slug
-        cls = "topic-chip topic-chip--primary" if is_primary else "topic-chip"
-        chips.append(f'<a class="{cls}" href="{build_topic_href(topic_slug)}">{escape(topic["name"])}</a>')
-    if not chips:
-        return ""
-    return f'<div class="entry-topic-chips">{"".join(chips)}</div>'
+    for key, step in sorted(steps.items(), key=lambda item: item[0] != f"topic={primary}"):
+        cls = "topic-chip topic-chip--primary" if key == f"topic={primary}" else "topic-chip"
+        chips.append(f'<a class="{cls}" href="/explore/?{escape(key)}">{escape(step["name"])}</a>')
+    return f'<details class="entry-topic-chips"><summary>Related</summary><div>{"".join(chips)}</div></details>'
+
+
+def render_reader_controls():
+    return """<details class="version-picker" hidden>
+                <summary><span class="visually-hidden">Change Bible translation, currently </span><span class="selected-version">KJV</span></summary>
+                <div class="version-list" role="group" aria-label="Bible translation">
+                  <button type="button" data-version="kjv">King James Version (KJV)</button>
+                  <button type="button" data-version="esv">English Standard Version (ESV)</button>
+                  <button type="button" data-version="both">Compare both</button>
+                </div>
+              </details>"""
+
+
+def render_reading_actions(href, link_title, topic_chips):
+    return f"""<div class="reading-actions">
+        <button class="bookmark" type="button" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg>
+          <span>Bookmark</span>
+        </button>
+        <aside class="entry-permalink" id="devotionLinkArea" aria-label="Share this devotion">
+          <a id="devotionLink" class="entry-permalink-link" href="{href}" data-link-title="{escape(link_title)}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2 M7 7l5-5 5 5 M7 10H4v11h16V10h-3"/></svg>
+            Share<span class="visually-hidden"> this devotion</span>
+          </a>
+        </aside>
+        {topic_chips}
+      </div>
+      <p class="reader-status" role="status"></p>"""
 
 
 def build_explore_payload(entries, entry_topics, topic_taxonomy):
@@ -272,6 +351,8 @@ def build_explore_payload(entries, entry_topics, topic_taxonomy):
             "title": entry["title"],
             "href": build_entry_href(entry),
             "primary": primary,
+            "verse_ref": entry["verse_ref"],
+            "first_line": entry["poem"].splitlines()[0],
             "topics": topics,
             "needs": needs,
         })
@@ -364,8 +445,8 @@ def render_explore_results(payload):
             for entry in entries
         )
         sections.append(
-            '<section class="explore-month"><header class="explore-month-header">'
-            f'<h3 class="explore-month-title">{escape(month["name"])}</h3>'
+            f'<section class="explore-month" id="month-{month["number"]}"><header class="explore-month-header">'
+            f'<h3 class="explore-month-title" tabindex="-1">{escape(month["name"])}</h3>'
             f'<span class="explore-month-count">{count_label}</span></header>'
             f'<ul class="explore-entries-list">{items}</ul></section>'
         )
@@ -403,7 +484,7 @@ def render_explore_page(topic_taxonomy, payload, site_url):
         '<p class="facet-empty-note">Reader-need tagging is in progress — these filters will populate as entries are tagged.</p>'
     )
 
-    inline_payload = escape(json.dumps(payload, ensure_ascii=False), quote=False)
+    inline_payload = inline_json(payload)
 
     return f"""<!doctype html>
 <html lang="en">
@@ -418,29 +499,29 @@ def render_explore_page(topic_taxonomy, payload, site_url):
     <meta property="og:url" content="{site_url}/explore/" />
     {render_common_social_meta(site_url, title=EXPLORE_TITLE, description=EXPLORE_DESCRIPTION)}
     {render_font_links()}
-    <link rel="stylesheet" href="../style.css?v={STYLE_VERSION}" />
+    <link rel="stylesheet" href="../style.css?v={READER_VERSION}" />
     {render_analytics_script(f"../analytics.js?v={ANALYTICS_SRC_VERSION}")}
   </head>
   <body>
     <div class="page">
-      <header class="site-header">
-        <div class="brand">
-          <p class="site-eyebrow">Abraham Lincoln's Daily Devotional</p>
-          <p class="site-title">The Believer's Daily Treasure</p>
-          <p class="site-tagline">Texts of scripture, arranged for every day in the year.</p>
-        </div>
-        <div class="site-actions">
-          {render_primary_nav("../", current_page="explore")}
-          <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
-        </div>
-      </header>
+      {render_site_header("../", "explore")}
       <main class="main-content explore-main">
-        <article class="entry-card explore-hero" aria-live="polite">
-          <header class="entry-header">
-            <p class="entry-date">By Topic</p>
-            <h1 class="entry-title">Find a devotion for today’s need</h1>
-          </header>
-        </article>
+        <header class="explore-header">
+          <h1 class="entry-title">Find a devotion for today’s need</h1>
+          <p class="explore-filter-description" data-filter-description hidden></p>
+        </header>
+        <section class="library" aria-label="Your library" hidden>
+          <p>Saved in this browser on this device.</p>
+          <div class="library-actions">
+            <button type="button" data-library="bookmarks">Bookmarks</button>
+            <button type="button" data-library="recent">History</button>
+          </div>
+          <div class="history-controls" hidden>
+            <label><input type="checkbox" id="keepHistory" /> Remember the last 30 readings</label>
+            <button type="button" id="clearHistory">Clear history</button>
+          </div>
+          <p role="status" id="libraryStatus"></p>
+        </section>
 
         <section class="explore-filters" aria-label="Filter devotions">
           <div class="explore-search" hidden>
@@ -449,43 +530,47 @@ def render_explore_page(topic_taxonomy, payload, site_url):
             <p id="search-status" class="explore-search-status" role="status"></p>
           </div>
           <div class="explore-retired" data-retired-filter role="status" hidden></div>
-          <fieldset class="facet-group" data-facet-group="need">
-            <legend class="facet-legend">By need</legend>
-            <div class="facet-chips" role="group" aria-label="Reader-need filters">{need_chips_html}</div>
-            {needs_note}
-          </fieldset>
-          <fieldset class="facet-group" data-facet-group="topic">
-            <legend class="facet-legend">By topic</legend>
-            {topic_groups}
-          </fieldset>
-          <p class="explore-filter-description" data-filter-description hidden></p>
-          <div class="explore-summary">
-            <span class="explore-count" data-result-count>{payload['total']} devotions</span>
-            <button class="explore-clear" type="button" hidden>Clear filters</button>
+          <div class="collection-picker" hidden>
+            <fieldset class="facet-group" data-facet-group="need">
+              <legend class="facet-legend">By need</legend>
+              <div class="facet-chips" role="group" aria-label="Reader-need filters">{need_chips_html}</div>{needs_note}
+            </fieldset>
+            <details class="topic-picker">
+              <summary>Browse all {len(payload["topics"])} topics</summary>
+              <fieldset class="facet-group" data-facet-group="topic">
+                <legend class="visually-hidden">By topic</legend>
+                {topic_groups}
+              </fieldset>
+            </details>
           </div>
         </section>
+        <div class="explore-summary">
+          <span class="explore-count" data-result-count aria-live="polite">{payload['total']} devotions</span>
+          <button class="explore-clear" type="button" hidden>Change collection</button>
+          <select class="month-picker" aria-label="Jump to month" hidden>
+            <option value="">Choose month</option>
+          </select>
+        </div>
+        <a class="resume-reading" hidden></a>
 
-        <section class="explore-results" data-explore-results aria-live="polite" aria-label="Devotions">
+        <section class="explore-results" data-explore-results aria-label="Devotions">
           {render_explore_results(payload)}
         </section>
       </main>
 
-      <footer class="site-footer">
-        <p class="footer-sites"><a href="https://lincolndevotional.com/">LincolnDevotional.com</a>, the daily devotional Abraham Lincoln carried.</p>
-        <p class="footer-sites"><a href="https://tworiversmatters.com/">TwoRiversMatters.com</a>, covering Two Rivers, Wisconsin city government, meetings, and civic news.</p>
-        <p class="footer-legal"><a href="../copyright.html">Copyright</a></p>
-      </footer>
+      {render_site_footer("../")}
     </div>
     <script type="application/json" id="explore-data">{inline_payload}</script>
-    <script src="../theme.js?v=20260123"></script>
-    <script src="../explore.js?v=20261101a"></script>
+    <script src="../library.js?v={READER_VERSION}"></script>
+    <script src="../theme.js?v={READER_VERSION}"></script>
+    <script src="../explore.js?v={READER_VERSION}"></script>
   </body>
 </html>"""
 
 
 
 
-def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, topic_map=None, assignment=None):
+def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, steps, primary):
     href = build_entry_href(entry)
     canonical_url = f"{site_url}{href}"
     title = build_entry_title(entry)
@@ -494,21 +579,18 @@ def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, top
     prev_link = f'<a href="../{slugify_entry(previous_entry)}/">&larr; Previous</a>'
     next_link = f'<a href="../{slugify_entry(next_entry)}/">Next &rarr;</a>'
     date_picker = render_static_date_picker(entry)
-    navigation = f"""
-          <div>
-            <nav class="entry-nav" aria-label="Entry navigation">
-              {prev_link}{date_picker}
-              {next_link}
-            </nav>
-            <div id="dateJumpStatus" role="status"></div>
-          </div>"""
+    navigation = f"""<nav class="entry-nav" aria-label="Entry navigation">
+            {prev_link}{date_picker}
+            {next_link}
+        </nav>
+        <div id="dateJumpStatus" role="status"></div>"""
 
     prev_head_link = f'<link rel="prev" href="{build_entry_href(previous_entry)}" />' if previous_entry else ""
     next_head_link = f'<link rel="next" href="{build_entry_href(next_entry)}" />' if next_entry else ""
 
     esv_block = render_esv_block(esv_text)
     poem_html = render_poem_html(entry["poem"])
-    topic_chips = render_topic_chips(assignment, topic_map or {})
+    topic_chips = render_topic_chips(steps, primary)
     link_title = f"The Believer's Daily Treasure — {entry['display_date']}: {entry['title']}"
     return f"""<!doctype html>
 <html lang="en">
@@ -525,24 +607,14 @@ def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, top
     {prev_head_link}
     {next_head_link}
     {render_font_links()}
-    <link rel="stylesheet" href="../../style.css?v={STYLE_VERSION}" />
+    <link rel="stylesheet" href="../../style.css?v={READER_VERSION}" />
     {render_analytics_script(f"../../analytics.js?v={ANALYTICS_SRC_VERSION}")}
   </head>
   <body>
     <div class="page">
-      <header class="site-header">
-        <div class="brand">
-          <p class="site-eyebrow">Abraham Lincoln's Daily Devotional</p>
-          <p class="site-title">The Believer's Daily Treasure</p>
-          <p class="site-tagline">Texts of scripture, arranged for every day in the year.</p>
-        </div>
-        <div class="site-actions">
-          {render_primary_nav("../../", current_page="devotional")}
-          <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
-        </div>
-      </header>
-
+      {render_site_header("../../", "devotional")}
       <main class="main-content">
+        <nav class="collection-nav" aria-label="Reading collection" hidden></nav>
         {navigation}
         <article class="entry-card" aria-live="polite">
           <header class="entry-header">
@@ -551,6 +623,10 @@ def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, top
           </header>
           <section class="entry-section entry-section--scripture">
             <h3 class="entry-section-title">Scripture</h3>
+            <div class="verse-reference">
+              <p class="entry-verse-ref">{escape(entry['verse_ref'])}</p>
+              {render_reader_controls()}
+            </div>
             <div class="verse-columns">
               <div class="verse-block">
                 <span class="version-label">KJV</span>
@@ -558,32 +634,23 @@ def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, top
               </div>
               {esv_block}
             </div>
-            <p class="entry-verse-ref">{escape(entry['verse_ref'])}</p>
           </section>
           <section class="entry-section entry-poem">
             <h3 class="entry-section-title">Poem</h3>
             <div class="entry-text">{poem_html}</div>
           </section>
-          {topic_chips}
         </article>
+        <nav class="collection-steps" aria-label="Continue reading" hidden></nav>
       </main>
 
-      <aside class="entry-permalink" id="devotionLinkArea" aria-label="Share this devotion">
-        <a id="devotionLink" class="entry-permalink-link" href="{href}" data-link-title="{escape(link_title)}">
-          <span class="entry-permalink-flourish entry-permalink-flourish--left" aria-hidden="true">&#10086;</span>
-          <span class="entry-permalink-text">Share this devotion</span>
-          <span class="entry-permalink-flourish entry-permalink-flourish--right" aria-hidden="true">&#10086;</span>
-        </a>
-      </aside>
-
-      <footer class="site-footer">
-        <p class="footer-sites"><a href="https://lincolndevotional.com/">LincolnDevotional.com</a>, the daily devotional Abraham Lincoln carried.</p>
-        <p class="footer-sites"><a href="https://tworiversmatters.com/">TwoRiversMatters.com</a>, covering Two Rivers, Wisconsin city government, meetings, and civic news.</p>
-        <p class="footer-legal"><a href="../../copyright.html">Copyright</a></p>
-      </footer>
+      {render_reading_actions(href, link_title, topic_chips)}
+      {render_site_footer("../../")}
     </div>
     <script src="../../static-entry-nav.js?v={build_static_asset_version()}"></script>
-    <script src="../../theme.js?v=20260123"></script>
+    <script type="application/json" id="collection-data">{inline_json(steps)}</script>
+    <script src="../../library.js?v={READER_VERSION}"></script>
+    <script src="../../theme.js?v={READER_VERSION}"></script>
+    <script src="../../reader.js?v={READER_VERSION}"></script>
     <script src="../../permalink.js?v=20260519a"></script>
   </body>
 </html>
@@ -752,7 +819,8 @@ def generate_site(entries, esv_cache, output_root, site_url, topic_taxonomy=None
     entries_dir.mkdir(parents=True, exist_ok=True)
     topic_taxonomy = topic_taxonomy or {"topics": []}
     entry_topics = entry_topics or {}
-    topic_map = build_topic_map(topic_taxonomy)
+    payload = build_explore_payload(entries, entry_topics, topic_taxonomy)
+    steps = collection_steps(payload)
 
     for index, entry in enumerate(entries):
         slug = slugify_entry(entry)
@@ -761,12 +829,14 @@ def generate_site(entries, esv_cache, output_root, site_url, topic_taxonomy=None
         previous_entry = entries[index - 1] if index > 0 else entries[-1]
         next_entry = entries[index + 1] if index + 1 < len(entries) else entries[0]
         esv_text = esv_cache.get(entry["mmdd"], {}).get("text", "")
-        html = render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, topic_map=topic_map, assignment=entry_topics.get(entry["mmdd"]))
+        html = render_entry_page(
+            entry, previous_entry, next_entry, esv_text, site_url,
+            steps[entry["mmdd"]], entry_topics.get(entry["mmdd"], {}).get("primary_topic"),
+        )
         (entry_dir / "index.html").write_text(html, encoding="utf-8")
 
     explore_dir = output_root / "explore"
     explore_dir.mkdir(parents=True, exist_ok=True)
-    payload = build_explore_payload(entries, entry_topics, topic_taxonomy)
     (explore_dir / "index.html").write_text(render_explore_page(topic_taxonomy, payload, site_url), encoding="utf-8")
 
     write_sitemap(entries, output_root, site_url, topic_taxonomy=topic_taxonomy)

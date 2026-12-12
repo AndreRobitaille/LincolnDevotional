@@ -70,6 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!renderedMmdd()) {
                 devotionalContent.title.textContent = "Error loading data.";
                 devotionalContent.devotional.textContent = error.message;
+            } else {
+                pageRoot.dispatchEvent(new Event('readingchange'));
             }
         }
     }
@@ -212,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (buildPermalinkHref(entry)) {
                 updatePermalink(entry);
             }
+            pageRoot.dispatchEvent(new Event('readingchange'));
             return;
         }
 
@@ -240,6 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             updatePermalink(entry);
             rememberRendered(entry);
+            pageRoot.dispatchEvent(new Event('readingchange'));
             return;
         }
 

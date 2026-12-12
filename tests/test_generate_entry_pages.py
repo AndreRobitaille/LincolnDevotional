@@ -285,7 +285,7 @@ class GenerateEntryPagesTests(unittest.TestCase):
             self.assertIn('<footer class="site-footer">', explore_html)
             self.assertNotIn('static-entry-nav.js', explore_html)
             self.assertNotIn('permalink.js', explore_html)
-            self.assertIn('<script src="../theme.js?v=20260123"></script>', explore_html)
+            self.assertIn('<script src="../theme.js?v=20261212"></script>', explore_html)
             self.assertIn('<script src="../explore.js', explore_html)
 
             # New browse UI elements
@@ -550,12 +550,12 @@ class GenerateEntryPagesTests(unittest.TestCase):
         self.assertIn(f'<h1 class="entry-title">{self.entries[0]["title"]}</h1>', html)
         self.assertIn('<p class="site-title">The Believer\'s Daily Treasure</p>', html)
         self.assertNotIn("<h2", html)
-        self.assertIn('<a aria-current="page" href="/">Devotional</a>', html)
+        self.assertIn('<a aria-current="page" href="/">Today</a>', html)
         self.assertNotIn("index.html", html)
         self.assertIn('rel="preload" as="style"', html)
         self.assertIn("onload=\"this.onload=null;this.rel='stylesheet'\"", html)
         self.assertIn("<noscript><link rel=\"stylesheet\"", html)
-        self.assertIn('<script defer src="../../analytics.js?v=20260509e"></script>', html)
+        self.assertIn('<script defer src="../../analytics.js?v=20261212"></script>', html)
 
         self.assertEqual(len(EXPLORE_TITLE), 64)
         self.assertEqual(len(EXPLORE_DESCRIPTION), 147)
@@ -565,9 +565,9 @@ class GenerateEntryPagesTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<h1\b", explore)), 1)
         self.assertIn('<h1 class="entry-title">Find a devotion for today’s need</h1>', explore)
         self.assertIn('<p class="site-title">The Believer\'s Daily Treasure</p>', explore)
-        self.assertIn('<a href="/">Devotional</a>', explore)
+        self.assertIn('<a href="/">Today</a>', explore)
         self.assertNotIn("index.html", explore)
-        self.assertIn('<script defer src="../analytics.js?v=20260509e"></script>', explore)
+        self.assertIn('<script defer src="../analytics.js?v=20261212"></script>', explore)
 
     def test_sitemap_lastmod_is_stable_until_page_content_changes(self):
         with TemporaryDirectory() as tmp_dir:
@@ -659,8 +659,8 @@ class GenerateEntryPagesTests(unittest.TestCase):
         self.assertEqual(data["name"], "The Believer's Daily Treasure")
         self.assertIn('<h1 class="site-title">The Believer\'s Daily Treasure</h1>', html)
         self.assertEqual(len(re.findall(r"<h1\b", html)), 1)
-        self.assertIn('<a href="/" aria-current="page">Devotional</a>', html)
-        self.assertIn('<script defer src="analytics.js?v=20260509e"></script>', html)
+        self.assertIn('<a aria-current="page" href="/">Today</a>', html)
+        self.assertIn('<script defer src="analytics.js?v=20261212"></script>', html)
         self.assertIn('rel="preload" as="style"', html)
 
     def test_home_has_no_intro_and_keeps_the_noscript_browse_link(self):
@@ -685,9 +685,9 @@ class GenerateEntryPagesTests(unittest.TestCase):
             self.assertIn(heading, html)
             self.assertIn('<p class="site-title">The Believer\'s Daily Treasure</p>', html)
             self.assertNotIn("<h2", html)
-            self.assertIn('<a href="/">Devotional</a>', html)
+            self.assertIn('<a href="/">Today</a>', html)
             self.assertNotIn('href="index.html"', html)
-            self.assertIn('<script defer src="analytics.js?v=20260509e"></script>', html)
+            self.assertIn('<script defer src="analytics.js?v=20261212"></script>', html)
             self.assertIn("<noscript><link rel=\"stylesheet\"", html)
 
     def test_scripts_other_than_analytics_do_not_call_gtag(self):
@@ -713,11 +713,11 @@ class GenerateEntryPagesTests(unittest.TestCase):
         explore = (ROOT / "explore" / "index.html").read_text()
         self.assertEqual(len(re.findall(r"<h1\b", explore)), 1)
         self.assertNotIn("index.html", explore)
-        self.assertIn('<a href="/">Devotional</a>', explore)
+        self.assertIn('<a href="/">Today</a>', explore)
         for page in pages:
             html = page.read_text()
             self.assertEqual(len(re.findall(r"<h1\b", html)), 1, page.name)
-            self.assertIn('<a aria-current="page" href="/">Devotional</a>', html)
+            self.assertIn('<a aria-current="page" href="/">Today</a>', html)
             self.assertNotIn("index.html", html)
 
 

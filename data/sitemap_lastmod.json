@@ -1,1482 +1,1482 @@
 {
   "about.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "785e99369ab43eac325ef16dfe693b52c38f7f741acc29024007ded3d87fec4c"
+    "lastmod": "2026-12-12",
+    "sha256": "9052574b8a80eaa2100542da45d3608c99c54941a3de330867bba6b2d4ccb96f"
   },
   "copyright.html": {
-    "lastmod": "2026-10-03",
-    "sha256": "98e5136b4b1cf823a14faafb3c026b95508ddb1ed468ee55c332d106bd548b6a"
+    "lastmod": "2026-12-12",
+    "sha256": "3e1417a440e3d43a0457294131c03d1481a94348559d178708dde0b2f4096d93"
   },
   "entries/april-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "af8ebefedbbe9f7a72a23aadf001d78c380f1bdb279ea6ff39bcfe2d99e0e4f0"
+    "lastmod": "2026-12-12",
+    "sha256": "8cbb45f9355bf467e7214fc17a81e8b2c5843dc77aa229c12770be9bb4b0beb6"
   },
   "entries/april-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "188cca15580b397c90d69b30ab9b6b9371b971b18779e4487ba9ef744329b99c"
+    "lastmod": "2026-12-12",
+    "sha256": "3697d0a9784f81922d77a33492ea59c9b24cf5e5430bf9c7198ff19f327bdbb4"
   },
   "entries/april-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "60b720ef454c5f81652d614174dd69c1cfcd837af38dc529dfaceb91f4f603f7"
+    "lastmod": "2026-12-12",
+    "sha256": "638554760ee1f060d7277ae78adb78a848eef9ac97d35f988f10e3c011fc4794"
   },
   "entries/april-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "38c7b7c77546e20eca1b910bebc83b0d9ff337f853b2b2292fae62e825c5c371"
+    "lastmod": "2026-12-12",
+    "sha256": "016b8820de6ab380f50f6fce8ebc73f4c4a71948d34438f045201060e6373adb"
   },
   "entries/april-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0fd21df660d177dfd130a88d568d072795dd3ab755ceb1e83beb867a589488ce"
+    "lastmod": "2026-12-12",
+    "sha256": "ddec2543914d83d8c0e31141ba64cb60a3b57b0a963696bc5d449a707a12a9f8"
   },
   "entries/april-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "67c78ac14c9f3af865609c57953614bd3fc8f43e3769e59ed081238e84322284"
+    "lastmod": "2026-12-12",
+    "sha256": "6b95b844abc8d2457888ad5fe4861f808f445a6d349a46dab126f652c3b30fbd"
   },
   "entries/april-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8d25d8d480c8baf839df469ed082639b902685946603954f5ec06e0062d83492"
+    "lastmod": "2026-12-12",
+    "sha256": "c946e79dab7f31fa0ec18dda9467d6774592f102e952e7f0f02cdf3d1cf3abe7"
   },
   "entries/april-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2f8dbfef4d9ff7aa7373d90ac5d80c7093c1e879c1ea50d128ba464d73250c1c"
+    "lastmod": "2026-12-12",
+    "sha256": "3e290d7700dbd6323500370a21197cca7563ca3566b54c58ef2699df5d6cb62b"
   },
   "entries/april-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "468201fa20388be7b958203e30e63e8b0034524c07ea6e88ec733eba66ba121b"
+    "lastmod": "2026-12-12",
+    "sha256": "bb0c1671a48866bb003fc94b94a2b994c616687ff4540422ee6297e995be4ba9"
   },
   "entries/april-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "6b084dfc47ad9de4fce70e13723d54ddee1679a121cd7aae429bdc4eae4571b5"
+    "lastmod": "2026-12-12",
+    "sha256": "00fe043040f42899d66f77f9d7b980b5b98e59731913487ff9a8d1b82227dcf4"
   },
   "entries/april-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4daa33e4ed13475118962263474f155e1c1fb868b7223770d064312ad79c156b"
+    "lastmod": "2026-12-12",
+    "sha256": "2fc3061104df95594f4ec4d032ce619d8828bbb5d90979a1b0c6d95e59239149"
   },
   "entries/april-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "18cbb276ddf236e337f74ab1fdba847de7a68cca7ed0ccdd903620176a6b53cb"
+    "lastmod": "2026-12-12",
+    "sha256": "76cbcd35627809e4663709a57fe55121c1a6c30cfd6aa17ee8b6caf485071627"
   },
   "entries/april-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "cfe7f2552f9219c721f1498adb72d801bf222cb702a6a784e8a3c61953c9c3eb"
+    "lastmod": "2026-12-12",
+    "sha256": "aa454a53428bbaa1001ebc11dcda2568e9ea2717c5eefcc5cde6af06e1bd91bc"
   },
   "entries/april-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "96b674e710b5df02f3f26fb87627be7893accf958268284b6df9dc6065605630"
+    "lastmod": "2026-12-12",
+    "sha256": "7298f1c6f2bd0023ad1cd7bb3a3efd794ed433562e87eedad2dca507a24044f7"
   },
   "entries/april-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c0bdd22dfd76ef8e0fced7e019822558e46f0e8864ff226fb1aca23a87dbce90"
+    "lastmod": "2026-12-12",
+    "sha256": "9d9778db4090937b66b585190aa0ca981d06bc994165d1e9141e9ef76bc4f269"
   },
   "entries/april-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4d2c54eee213e3d11e2108508a80d0370f7837414bcbbda721b5dd52b3ce9131"
+    "lastmod": "2026-12-12",
+    "sha256": "5798ce75c025e6012a21c0c1daf7e1ac48a964654fdc7cade031cf21d3ef30bf"
   },
   "entries/april-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "5083de0414f76a5f6da1d680adbbe4f2353273a1250caf17e82bd195de9bd85d"
+    "lastmod": "2026-12-12",
+    "sha256": "d139ac4c138d2fb957c6d23ecd27389319d90776bc4b281e2c5aab55a2cd3ae1"
   },
   "entries/april-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "578bcf9d8a189ee73f05ed9ef2fda1edebaab2ddc8dd0f31137d293706ab545b"
+    "lastmod": "2026-12-12",
+    "sha256": "a7e41b1bda5b261262d1328a717fb9471c161f2441715b50cba22c9a058f2a42"
   },
   "entries/april-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c6714c6bed070d1abf695de15e5ec2a7c37dfdd4d91e98f543d90f279f5a456f"
+    "lastmod": "2026-12-12",
+    "sha256": "cd5883ecf2d699bebbcb2fc2baa4f53afa4eea3152eecb6bcb426e1f9196caaf"
   },
   "entries/april-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "16094f15d83342d6a806f2c8060c751cdc97d864f72ee6865b8619fc2810a29f"
+    "lastmod": "2026-12-12",
+    "sha256": "4fed79df9377218c6ef65e9771e71811c6a388dfeda702acb7a78c97799df066"
   },
   "entries/april-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0fa17146c0cf5953cbe3be897bb2389cf5f0ff5755875392c10556a88c2dbe31"
+    "lastmod": "2026-12-12",
+    "sha256": "ff040291ae94aed43164fbecdedb927fe3725a5c4b1a1c1e03e89b8f54b4df61"
   },
   "entries/april-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "87c26c6be83d5c769d3a220c026564ab993d99ee9c766668721124d50e730744"
+    "lastmod": "2026-12-12",
+    "sha256": "7887961e5e4fb2226c558b5e29b0bb5ce27ea6668f692121ef62a94e2e5dce40"
   },
   "entries/april-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "85c9b333c231ecd930984418dd7881d880ade5f0ef29427999db97462fe748b7"
+    "lastmod": "2026-12-12",
+    "sha256": "07f54ec6f463ec385414d0320b44d877872c4accbbebba930909b72034328ea7"
   },
   "entries/april-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2d03aca73216ad867ccb8fa1015a67b00e11a9d235849fc9cb53b62eb2205662"
+    "lastmod": "2026-12-12",
+    "sha256": "94440a86650fbda9c92a9939c0578c5e122cf07cc4ab14cb39085342cdafbe1a"
   },
   "entries/april-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "815bb17f2988db4ff42b5736bb1a6bc1ac89245b7aead6ff18d1f1337c8ef270"
+    "lastmod": "2026-12-12",
+    "sha256": "b3d4cd8e7cf1e69cac898abf7b798b4a0f36ff84e35a3abfe6e536be296d48c9"
   },
   "entries/april-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a6bad05b22812660d316b75cefa84e13d8441f3a3feeb4498c780b6fd92cf1d9"
+    "lastmod": "2026-12-12",
+    "sha256": "91d542bec1648837a53b07247c56eec25e0fd3343882222630c380bfdffabb40"
   },
   "entries/april-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b03b66dadec7de5615bb55f7542318df00aaac2108973de5f06c2f4b351b3e31"
+    "lastmod": "2026-12-12",
+    "sha256": "2ab2e22feeb4d8dbcbd980e61509e3dc58b0476b3712d7f497db30b15cb6be5e"
   },
   "entries/april-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "63cff63d711f42810321384eb43566fe3c5c2b20961344d7c1c8ce0bd5eb4942"
+    "lastmod": "2026-12-12",
+    "sha256": "0ebd4294bc9866ed269f66a2b9c6585182cc2a4e5670373ce711a9056f8db6e0"
   },
   "entries/april-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8af19b3c513f3824ff32f813d692777ba036123d633f0b3b44049cad88a7888e"
+    "lastmod": "2026-12-12",
+    "sha256": "8b83480cd7926983e7108942f802c3261791b01023a9b77c00590f4739110b5d"
   },
   "entries/april-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "336658554643b3f6f733e19cf5c55df882ea0cf182d59ae76618c9d53ba38c67"
+    "lastmod": "2026-12-12",
+    "sha256": "1b892a5f136365a6e03bf115f6d55fc9288e6dada5411f05c3acd7596430e6ef"
   },
   "entries/august-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e0b64333444bb69eb9075c3bdaa42e74527b47d0b7fe5c818b893c1f236aae95"
+    "lastmod": "2026-12-12",
+    "sha256": "a4a8578b5e11d48ef8869421f1fbae28c4c2a6cbb9cd672e6eb3130691ba9119"
   },
   "entries/august-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1bd3de81fe309424ef455ae482f742c2c32eedfa919c1912edc0d09ac40d4564"
+    "lastmod": "2026-12-12",
+    "sha256": "98ac976b045dbfd8d42eeef47bd59704dae317245dedf453cf1259bb2986527c"
   },
   "entries/august-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "86747e2cbe2219edb9a79133e789ba014d7803bfb7e90c88958a8712d9f56317"
+    "lastmod": "2026-12-12",
+    "sha256": "5a6ab63ba5cc34d6596bdca227a185a5930e94719d4bfa4d36ec84dd714c37ac"
   },
   "entries/august-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3269318260cca60b4cc4b9cec799bfa28bb3aa20c5372dfc61d3ee6b18bdd933"
+    "lastmod": "2026-12-12",
+    "sha256": "00f70b12b24929872067de92d342952360b8ef088251a47fd93f982e7d1950b4"
   },
   "entries/august-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "27c75e81bf04b01e84e05a36d668becab25fa9b73efe5a60d5a107b281980747"
+    "lastmod": "2026-12-12",
+    "sha256": "7c7cb8da48ef0d6dbecd59ab81ec73ffc1d66158cd3c083c759668a36944a88d"
   },
   "entries/august-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a88b23df26df941cf87f5d46e2495492ef5005c56e17a7ce2940d1d5c18c2f41"
+    "lastmod": "2026-12-12",
+    "sha256": "1fcd81da952b5a60b1e4d256a5d53ad71858f9bfafea16762a27742f27e1185f"
   },
   "entries/august-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b9865c6d1b8ed4d40183adc76a884796c97388734add86fc366900a1e5e02d04"
+    "lastmod": "2026-12-12",
+    "sha256": "2374c59b283f6f037593872f854d8de126c8fc00da74e08e8fba922639aeb2a4"
   },
   "entries/august-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c44b99c6513e5f464e0e43b2a61a0ed5930065b62fbcfae36fefaf2d06513831"
+    "lastmod": "2026-12-12",
+    "sha256": "829f590b388ef0941a6999fcb785649bf60be89eff3c3b93a2cbeca4a174237d"
   },
   "entries/august-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "6c55b830ab9113d370eebca339e3d452deaeb27e90bc611a4bfe64342c0331eb"
+    "lastmod": "2026-12-12",
+    "sha256": "7c436e9eae52e989390e2b64f23253f108c6567b3c255addaf68ad74730554c6"
   },
   "entries/august-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "25d268ae1aa1d568ae9435afb0fc65998f354796bef929b7e92725270653b4d9"
+    "lastmod": "2026-12-12",
+    "sha256": "029b8ec426af415b06f7f6e59cf0298e05c3a0413491c4ab2f38e83733b8d602"
   },
   "entries/august-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9faa22b37986e86bfe29ead988387101179cf33ed3175513bc9f9653d7ef1497"
+    "lastmod": "2026-12-12",
+    "sha256": "22739b5c411b86de2e493e41edb62bcd8d4db1bcef3b82b9e7ad4ebecedd3278"
   },
   "entries/august-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "272fed48ea571fa099c82f8bc3081daddaa6d0b488c792575f5a00d5b929cf92"
+    "lastmod": "2026-12-12",
+    "sha256": "93e2652cb152a113f81e6f652036fe9e88dfa7daf4c8a5eac7faee559e9ca412"
   },
   "entries/august-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "18af2f7bcf608b4c44f48a536ae04934feb402e94c567975ea8bb82e14c1887e"
+    "lastmod": "2026-12-12",
+    "sha256": "80e98557083138af8a31a48f92fe7106db44e68d0107c1f1c33274ea1feaa1aa"
   },
   "entries/august-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4ee3b1e8ebbe26d2890e632f106792434592dc189eef660a55a5efb2dda4afe5"
+    "lastmod": "2026-12-12",
+    "sha256": "6364d2db8c2f0fc16be4947d88d271cee564df248ab46ac94bac35420983e755"
   },
   "entries/august-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3067445c97424d6bf72694a6594099e0be4327201ff557f0ed339ea653d4af98"
+    "lastmod": "2026-12-12",
+    "sha256": "9d8d5cc885fe67f4975fc6ad57d9f2da4813c2d5e6e7368a489b3d519fe0af55"
   },
   "entries/august-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f6d9f039a381282884857cb01587f2b0da98623f2f18d01f716171aaa1333d50"
+    "lastmod": "2026-12-12",
+    "sha256": "353a86e9c6d90a0849940407f608072a1b0374ba056a0214bf42c8863ccafaf9"
   },
   "entries/august-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0e8f3add22a9266dddb2d2016a38126de43a3ca940eb61b22ad3f2ba47bcb171"
+    "lastmod": "2026-12-12",
+    "sha256": "404873eab47eba5bfed8c229c4185d0172853fcf672a563088f42a01a634f3f4"
   },
   "entries/august-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "26c7566dede56b085b5d13d40a89dda0b568d47fe48dfbb35e45cb646569a565"
+    "lastmod": "2026-12-12",
+    "sha256": "cfd251e3cb6b0b1d8bc76d703469dd2858521a9767c323af56cde1223bef914d"
   },
   "entries/august-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a4d71c26a5f877526e3a4d8b16db4a9d58e706f884364948aa9812df2f8e047a"
+    "lastmod": "2026-12-12",
+    "sha256": "3e789647718a5585db0f83b9efe79393967f0483ae575a4efd628d56e855e211"
   },
   "entries/august-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "52e1714893ab5594277507e725acb220213332651b15fb3830350efd1d06952f"
+    "lastmod": "2026-12-12",
+    "sha256": "e4b56ce4a73a17c771f16cca8c14f0c48cd0b5ae46ff9b5326b9f841449352bc"
   },
   "entries/august-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "50dfc5690b21bab97e16c89c574c6fca94679ee011be9d67ffa82d0fee67a402"
+    "lastmod": "2026-12-12",
+    "sha256": "966ce5b854d3a3c3f3a001496a00b0335e88fbdd1fd1d1b7039794fbba265557"
   },
   "entries/august-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "02e04967fbef78f20581c536c28637a00ee48128140eed884aa4215cd77acc7c"
+    "lastmod": "2026-12-12",
+    "sha256": "95526c67605a9b9a28a0e089893cc461e93cb9c2dde5e85917e4f565934fcfc0"
   },
   "entries/august-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3d304cd703b9aaab7a425c407d034e4ba582f3488cb3234e73b81b7614b5156d"
+    "lastmod": "2026-12-12",
+    "sha256": "be8108777434d4544226af76bacae63356c6365851ffa172dace9cac677245b4"
   },
   "entries/august-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "98f7f195db0cb4646ba4c729bf3cc9300b40c1882b8fd99de5573dd0b44a04d1"
+    "lastmod": "2026-12-12",
+    "sha256": "71d5661413e103908ef8046c936dab2bd852fc574e1c042b243cf18f141ed06a"
   },
   "entries/august-31/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ef28dd8e94d687a1ec2c25d25fde7953a28eea6d646a953e6c6287474cfc72bb"
+    "lastmod": "2026-12-12",
+    "sha256": "f3d67b3691553aa9f3b662605573b1c2335fdaf1a6ddf0a39b67ca2a1296019f"
   },
   "entries/august-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4078d9813bfbc48d767a6e42114360331471a0ddd07f7951f3427c4d69db2bee"
+    "lastmod": "2026-12-12",
+    "sha256": "ea21b7d370bad15e6dcedeb2bbaa1c9e7fff0eb0fea6077a57a1474d8a91bbeb"
   },
   "entries/august-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "67aac225eb897e6edf78a7923ab81dbb4104ece8230e665b91e0db4bdc06c637"
+    "lastmod": "2026-12-12",
+    "sha256": "0ba58715232fa8a24011ac4630a1a6a6f0a6219a63042a302e010f75188b82ce"
   },
   "entries/august-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f147832c329ddac4b794b5ba854cf23e80764b299c2b26f06614a0f3be4b0bdc"
+    "lastmod": "2026-12-12",
+    "sha256": "38bf0cbfc7fa48672391d437a8293641252a79a04fc4f9b587728411268b8377"
   },
   "entries/august-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "48db45b99b8fa21af699f18f59919d19bd1433d9c2443c3610e7cf19faad8064"
+    "lastmod": "2026-12-12",
+    "sha256": "1684dbab47d744276a4dea54502d9aa84bd6a0811ae435c894f836e607406d34"
   },
   "entries/august-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e0935124b70d6895e57287e3ad0b620b4d2824a9f67e84bb422daa208afd6b1e"
+    "lastmod": "2026-12-12",
+    "sha256": "2fcc88a793bb25d2d891090d247809daae876731fea0a0956ff86d8d2c5953ce"
   },
   "entries/august-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e0ef160db383b31a711f43fb6110a4b0652260a3a8d8a83564b9fed6436ca663"
+    "lastmod": "2026-12-12",
+    "sha256": "d575c85dc2d3e6003ea0fc0d8dc7073e4fb2b89366d85162e49b2218e2014410"
   },
   "entries/december-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c8d2a9b2f38781650b719e5e06e8f1ea5a7f1548fd1cb335fe5dbd1d8e60e9ec"
+    "lastmod": "2026-12-12",
+    "sha256": "31f29dc9618c4c7f9f25fd6f1dc0d2ea1cc1b9a9d4de6469bf19ee5e6521e43a"
   },
   "entries/december-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e11186d401b2e7142cb1d193ece8aa2546556193233bd19c2b5a2a9ff421253b"
+    "lastmod": "2026-12-12",
+    "sha256": "8e910dadf836e325dbcdff98ef6624579fb735510c6ae0b4ede0edef0099422b"
   },
   "entries/december-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "587069ea90de00114bfb5cc6971e573bd634bb2ff58545b5417ba1f8f7a33fac"
+    "lastmod": "2026-12-12",
+    "sha256": "decc9b17e70719006114e79578ae9213d799b2dc066f8dc8038e703cdd4e79d3"
   },
   "entries/december-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a237110076e2869e13324a21dd2f10587300ba3765ba77c1f727b5f9f8423d13"
+    "lastmod": "2026-12-12",
+    "sha256": "1f4593c0302ba1ef35bd64f90ff8c76fcc703737592f897bdb044e32f1478c71"
   },
   "entries/december-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "02478ddcd7bb9827b5fb6ff64bdd47c55d8e8556a6ff6fdf045ba6c013fd308a"
+    "lastmod": "2026-12-12",
+    "sha256": "92ee6d12de9ea6074538a0b9daad7104523c3418cdb6d549248645bb988551ff"
   },
   "entries/december-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e809f8ed14a51f86ded63f29c94b5ec8f405f9ad65e36d30183efe3b8760442e"
+    "lastmod": "2026-12-12",
+    "sha256": "e427b36b970ee42c67d2dceb76ac6e7805137f25e3b77b15daf540edb6dad589"
   },
   "entries/december-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "98d71f43e6510060ca9b1624eb7c082d5013d84b15d5a28cee798d7e7d4e51af"
+    "lastmod": "2026-12-12",
+    "sha256": "087ea9f315220d14a1047a844963e229f4ce9b3e2ee019330b7ff78b42b83f41"
   },
   "entries/december-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "bdee2598aaf831b562f50f448470d87c3bc869e879cafb09ad96f96d41906446"
+    "lastmod": "2026-12-12",
+    "sha256": "d46d66b9f8c4dd4dc77248a5051030e9e39323987a6d931474c85670d0257e21"
   },
   "entries/december-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4c57ac601d2bbea85fd171a3dde6668c53591d37d4a56aacac32e8fe018b829c"
+    "lastmod": "2026-12-12",
+    "sha256": "9a3c6a685e7a7f71aaf3e7cfdadda8d898928fbe6971807e4ab78dd49636d5f4"
   },
   "entries/december-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "69f00ec79070c280dcb0b081dec2f9f0401fe7f78ed503e6d5cbd628e46c091a"
+    "lastmod": "2026-12-12",
+    "sha256": "622f99723c66bd6af38217fc96df1d38baaeef9394591ba9953504a8d03fa982"
   },
   "entries/december-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "19a8095f7781670ddabc94008583e6afbb697f7ea553a80e20e0dc55986f4c75"
+    "lastmod": "2026-12-12",
+    "sha256": "9c6dfb74722cbac6d2afb663358c95f0e5dc7a65233a3fdb199754a50d1911b9"
   },
   "entries/december-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c9d2d72b5ef1161e5f87fb15b6b86a9f6707df7627f01cfc727281fcd099fae0"
+    "lastmod": "2026-12-12",
+    "sha256": "eca27f9f8dffbba6bbe873cccfc333dcaf4ad460e3eb5110cacb5f4c1cf26c26"
   },
   "entries/december-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "80934c14e970489767a1fff1bbaf36abdd873c8558dfa012f2722c72fa1c5c1c"
+    "lastmod": "2026-12-12",
+    "sha256": "fd79f02cc9811239cd77781af481ec4f7bf90479354b90d067ce6e643261ab32"
   },
   "entries/december-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "81d24eda6d28b0c781d5a328c26972fd6e5cf701155bc9224ebe462b028865f1"
+    "lastmod": "2026-12-12",
+    "sha256": "74b27319e22ba64d315a926392e77ac1901da27c1fff2998bdf3f3fe60bdecba"
   },
   "entries/december-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f22715a6c64307083b87412e5c70600b5b0d296d878a08e7c519f47a4b20c5c2"
+    "lastmod": "2026-12-12",
+    "sha256": "dabd1b8d99c26919f8475ce80cc22b9a3e12b6382726c709c65349ef104027c5"
   },
   "entries/december-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0ec81a9d07e01b705299085f36d50a6f8d57a290c5f553db8b1add4b4793b9b0"
+    "lastmod": "2026-12-12",
+    "sha256": "c203a4e254c181ff677672071587cc0a6b596c6c368957133498ef48da0eacf1"
   },
   "entries/december-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f3d6161b15194b192664c72c9bff6b693a8dd51baabc5fbf60422e5edec8f2c6"
+    "lastmod": "2026-12-12",
+    "sha256": "8b2d97ce7602d4be8b8ad65861a56511ef7555888d242a614ec6b357be7e136a"
   },
   "entries/december-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7cd80e0344d55770b7eb461992a1821f19b6d7b51ff665bca74495a51def75ea"
+    "lastmod": "2026-12-12",
+    "sha256": "ebe25f1ba4f9b5ff7d67ac940c0bc7923fb2ad84d495a1efb4331f12421e5265"
   },
   "entries/december-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "06f3543ed41104efc9284cc4e8e9451fc34054c8c85c04d74d7b48ac698efb51"
+    "lastmod": "2026-12-12",
+    "sha256": "b83e5dea8f3a1e473309505219c8e37872f91fcb289d07094b1342a0e8c7096c"
   },
   "entries/december-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9c43b8b71fbe3c9f9b7d3a1a7e2b4bb9454017a215b8054a536f2441f29038f7"
+    "lastmod": "2026-12-12",
+    "sha256": "2f1951875f1260a7a3d93eeecc61723ecf8433bf12d41ef79e9095ff187e321f"
   },
   "entries/december-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8934c53a0df77cde68bf25ea78cbc24a4df70f9aa90fd651bea90ae5f79fd80c"
+    "lastmod": "2026-12-12",
+    "sha256": "96a2c385073bf9cb9fc1c2adb0c7e6ce22012d94f962a31c4909ea7b87952e84"
   },
   "entries/december-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "186f711d8d843ed9bb10b70e457c0f7558dbb00eb8a85181e18536ccb798eb02"
+    "lastmod": "2026-12-12",
+    "sha256": "e5c1c930c610b6ae9a9696122d154d8e56accd2cd038b685a9d33f180ba121c4"
   },
   "entries/december-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0256ad5d20dbfcd728446d508fbbb4356b0c4bc27ae1b33895d27aa490fbf601"
+    "lastmod": "2026-12-12",
+    "sha256": "d21bb73804505dca5917da33bb25e7484e39250d59b4c4c09c5d033b82dfaa6e"
   },
   "entries/december-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1907ca194b4be3c22b74aa8d8ac0e2cf23962692547e49e9304406efaca56c10"
+    "lastmod": "2026-12-12",
+    "sha256": "7c35a3011bdd3ef908c52ca868503a103a75d3be37d0a1ff5b8e6512291fed7e"
   },
   "entries/december-31/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b505224f5dcec379534fcbbd49b1d4242553d5e1a88f74f20579e47bd85c1ca5"
+    "lastmod": "2026-12-12",
+    "sha256": "c2a1431da2e3c09e3248f34eeaa1025d0792978a9880fdd5b369c5c5d0f484dc"
   },
   "entries/december-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c7026927edf40d50dec706d7f76886861481830cbb00194e3ca95b6a1a0fbc12"
+    "lastmod": "2026-12-12",
+    "sha256": "54b0fb2f5ad4d50d1bc645606941cb0abe73a55f76e105e7dfedea1f8870b3ec"
   },
   "entries/december-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2e13855e60c0987fd9252f808590e3df713fd94b8d3c48da50c8428102315b48"
+    "lastmod": "2026-12-12",
+    "sha256": "851bb56d6314c9fefb433efe69a23af2effc21a6e40701854faa24773ce6df8c"
   },
   "entries/december-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b0f69fba68a420a94f7389f16654c61d79ce52be520e2b503e10c5afa88904f5"
+    "lastmod": "2026-12-12",
+    "sha256": "5de0ad3c319df5e19af4e7b2ce83594a5e72c7763e79530914d06b4f82f61ff9"
   },
   "entries/december-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "77d3661cf660fb03789480e681f55a292568f4af69b9dabbb263ade916d4ed15"
+    "lastmod": "2026-12-12",
+    "sha256": "4547d2c051b07cc1ef8a184b526ba6644d557ef4229899679de9833ea519b9f6"
   },
   "entries/december-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f64981496d2c84fdcaaeb002917517ca0f9cc3c4f79ca2a24544443621a4f17b"
+    "lastmod": "2026-12-12",
+    "sha256": "0d0ea5b8a5e385db49c82e507d628e5ebcc13a88e89a735631758ecdf09c4306"
   },
   "entries/december-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e3fc02cef5045091da9fb06176007340410361570e91da0d146fbcc6675388bc"
+    "lastmod": "2026-12-12",
+    "sha256": "50ccc0145c6b048c7f04d5514320a75dc08fea9fff229a41a3dd97714794fd1c"
   },
   "entries/february-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f505b2c9706c3b6c9ca8df23681a3c8efaf4ac916dcb39c71925cbaa9d765280"
+    "lastmod": "2026-12-12",
+    "sha256": "c4a74ebadc267f2ffaafd1ccfd4cab3fc3b513ee7be1adf47c4cdc9ffc2d9323"
   },
   "entries/february-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "23a97e9b74a82b92a2cb48b4e01fb6120bed321cf2e23ca02887cae829ae02ad"
+    "lastmod": "2026-12-12",
+    "sha256": "00166c63861873e375b07c1101d21f36b951de63b6fa1e86f74cca3770141f02"
   },
   "entries/february-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c0612f323da43248ddcd81f6f982755b95e1362bec5a62e8ef6a241650a26eb9"
+    "lastmod": "2026-12-12",
+    "sha256": "ad7c9483c8031e8972671276918f1e8b2511658cbe66c8ebaefaf3c31e6bb7ca"
   },
   "entries/february-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ef80676835f9befa01ef4ef925c4f15132d5a857136e9ee6c4ad23a35aca3fc2"
+    "lastmod": "2026-12-12",
+    "sha256": "087885cc72fac79bc560965419fad6c1364398941c7a4ecddb61fa4c52aa123c"
   },
   "entries/february-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "376c2cb6846c58826e63e75e6d569f45a2b034a9f58db04d0c4b9aa9f3551933"
+    "lastmod": "2026-12-12",
+    "sha256": "3a90f91df55fb0510208d354d6a6c088ffd9a108b70b4b6a61a1c0f89e32f000"
   },
   "entries/february-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b22ad8091897208d87c606ca6e07b35fbc2de74489768cda0b9d4e9e92439ee5"
+    "lastmod": "2026-12-12",
+    "sha256": "38b7f90669d510ad9b401ebd7321bdc803860e8b617c90254f30ae6e3ec25897"
   },
   "entries/february-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "921bc559dd7fd0b5c04d4270f409548a88663a6815b12f1c576ff3f78107e41e"
+    "lastmod": "2026-12-12",
+    "sha256": "19001172e5d5cff527937a90328c09ad279ba5fc713c42ec88483970fce084c6"
   },
   "entries/february-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8deafab545a5f7750d4442d8b97aa4cac6af5a65e9dacb5d3f0e226068e2609f"
+    "lastmod": "2026-12-12",
+    "sha256": "5848214168d656022819ed2cab0947beabd87c241f00d83b6d5f976c56bf6b63"
   },
   "entries/february-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1b802e10f6ad04942c338250b0cebc5b9bd225dc33db2cbf6300726398bef060"
+    "lastmod": "2026-12-12",
+    "sha256": "f0916bd846199cb0dd08fb8dae8909afa04353305d00b82535e01d68b983494e"
   },
   "entries/february-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "55e6b47e4a8daf12be49d11784a7f797fa8b26c5623415e5eace5a63cacdb510"
+    "lastmod": "2026-12-12",
+    "sha256": "fadec1a192d819de297e47a1b385e136a97aba3703bbecb2aac94726ac8b1824"
   },
   "entries/february-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d1913b05d985bb98236b976929f7133b6a36bfd79b3c7814d8e0a067ed5154b8"
+    "lastmod": "2026-12-12",
+    "sha256": "104778155ebafff44d09f5e698f88fea30fbbc4989e92b7c672302f39ddf050e"
   },
   "entries/february-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "227b23b95dff2540d3218fc54d45727e142948ca8663ec23ec15dff1a2761243"
+    "lastmod": "2026-12-12",
+    "sha256": "45f95e9208864155934768fd9173163b286a23c86a65541c1df25104fd28082e"
   },
   "entries/february-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "09e8d7f82624ca09c23832551264bc57ce46b637ec58004aa60121e08898f679"
+    "lastmod": "2026-12-12",
+    "sha256": "1069ad854a7d700188ecd293b52f7ce71697ceea9b9aa3dbd266bcd64a5f779a"
   },
   "entries/february-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b0f73e105e584e30657036b8b60aa0f5d7c51bed806bf7ec8b5af0f797cd9e0c"
+    "lastmod": "2026-12-12",
+    "sha256": "e0e3c841a7f0e53b55de5f0ed8141fe62892e6d0ba3a68b83ce5f476bfe6d59f"
   },
   "entries/february-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d18f350ad51e43fd4929e68c9336ed785f74ec857f39d319065dd6371bb99d29"
+    "lastmod": "2026-12-12",
+    "sha256": "f1209d27e78e1e7a6303a881c8cb361416a67acc6f4533e7b94516483311cecd"
   },
   "entries/february-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "263ecd34a64c04486f75d822d91c1d62696878024c2cabc0d52f05d4ee58b8a2"
+    "lastmod": "2026-12-12",
+    "sha256": "97dd540a9a5793d83f204e946779ff5c5cf21aa622465f80ccd64cd462511197"
   },
   "entries/february-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "352bbc31f9874bed19d7973caa33c149f4a2c44de80edee7298f8e08f1ac1415"
+    "lastmod": "2026-12-12",
+    "sha256": "e96f39e07cadfa879e6ea80be6ed22cae086af2923979c1f968088659c5ebf06"
   },
   "entries/february-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1beadd4e13110f324aaadad774363bb39ce46dbf48fd6bf930df6e485d836f28"
+    "lastmod": "2026-12-12",
+    "sha256": "e66d310f7ac3445379bce4eb88c8fdb50c1726a351770307780c5d2859394add"
   },
   "entries/february-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f6f990e1f56dd95c7ed3185a72b15fe29b546d7af1aebce39f339a03ef195d1d"
+    "lastmod": "2026-12-12",
+    "sha256": "4f9577f8f9b858fd2b6492315a2917de83519877d161df57e985a30c24ad396d"
   },
   "entries/february-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7236ea6f894a6bb106efa0bb28e6964c63a7b33b215230901ad4838af0c64dee"
+    "lastmod": "2026-12-12",
+    "sha256": "d29cbbea2956a0abb01622b5b8db2edad69a2bb02d4db905a7f6e4e52e1bf5d3"
   },
   "entries/february-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "af08e02c1f082e00f8d956a4ddd49dc3ab972c041e1f60545061b9cb71ad7b82"
+    "lastmod": "2026-12-12",
+    "sha256": "d4fa7a99cea70243016c3664b88a09a7b7090f8ad349b310a98ce9adccfbfa12"
   },
   "entries/february-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1f1531bbd3788fe8bb0f0ed56e55022093ef862560d369949e0be067e36c153d"
+    "lastmod": "2026-12-12",
+    "sha256": "c73729f8898193fadb63f9c7f79754b8335b7060e366c4d7005b31be1bccad3a"
   },
   "entries/february-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e0a056f9c86c1c57d000bb921a6dd856ef762b102a7a8ca5369a56155d9c010c"
+    "lastmod": "2026-12-12",
+    "sha256": "969655b2fb695713a8096c45e03385a1bc34472242183080adc700cb4f78c43c"
   },
   "entries/february-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "007ef86affa9615af44a8fa8cc1bda9cf0ce4a07b74960f80e1a80684a8730f4"
+    "lastmod": "2026-12-12",
+    "sha256": "d2e8a39b6f58f7c4dd78e99dd9fa93276a261a5df83116705d57330fbc88adff"
   },
   "entries/february-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1728fbcb8c3998fdfdbab044214ed4c2df3c87e37e400aef10f76da72c9af40e"
+    "lastmod": "2026-12-12",
+    "sha256": "087896a16ee44dd125428ef1a773f12b1652c1ec2b572c75a936e96b1910c641"
   },
   "entries/february-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4ffa0d42f28e9a8aefc767d3d73e2cd415f15f7bb3b8e3582618dea05b4a4fa8"
+    "lastmod": "2026-12-12",
+    "sha256": "ab7e3ef14cd125101a20394173eeac0badf11db02452de4b237e17a4c556e545"
   },
   "entries/february-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1213fdeb599e639892eaa714c1f7c7db8c8eed82adff6f295ae7932f396f094f"
+    "lastmod": "2026-12-12",
+    "sha256": "7f454063352dbecf35710f9c2e2c1a9581f388585005b03be81c972f3302cda3"
   },
   "entries/february-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "13c92c32556a1a5370c8127a4949ff6d5395eb04880b9e9033ff77c62855e628"
+    "lastmod": "2026-12-12",
+    "sha256": "f67daab971de851501bc3def68506553cf183d0673cc3460a1da724e98bfac69"
   },
   "entries/february-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4d3802248b1777bacaa9946797ce1693bf53e3f3a77145cceb7e6c4ae9a6f4f8"
+    "lastmod": "2026-12-12",
+    "sha256": "f7a40499ab536d9de1a169e5b729756549fa42eca67c39a4968fdd9b9887472a"
   },
   "entries/january-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b0173e00c83bca351ec052bacec50b5885bc4f023b8bcc804aee2fbe157fb35b"
+    "lastmod": "2026-12-12",
+    "sha256": "ad3df9562ceb3e37065c5b689a8ca6709cc7fad6d2d2b90c11eb5c666afa6c6e"
   },
   "entries/january-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b06eb7c8748eebd80f01d09e807e39e49b1cda453482a6d4b08ac18803b86f2c"
+    "lastmod": "2026-12-12",
+    "sha256": "ac7880522105e0ae6dacf45bc59c70f70569803289682bc3face07ba2cae7524"
   },
   "entries/january-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b4108265e3bb8381a6af327db8b228030d2112c97b6fa368287dfe739277fc9e"
+    "lastmod": "2026-12-12",
+    "sha256": "15c4858492a05225581700deb07a6d32ebc66734e308de583b8008def0369e5b"
   },
   "entries/january-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0e69936ebbcb29bc30525b7234459e43e5c4f9a3c1b2e2a92aa9b2d9575a6c9a"
+    "lastmod": "2026-12-12",
+    "sha256": "45a23fec3e7e12952abf0882cef015838b62d686c9e5261f1b942a427497526d"
   },
   "entries/january-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7a47f89260e54da6b75cb73dfaab22f139be6845e24de58416c344aa0185d72a"
+    "lastmod": "2026-12-12",
+    "sha256": "58606d2abe0a59798d6550dc25b6d3499228fbd09fb24ef4bb21b3755fb7cc62"
   },
   "entries/january-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8065cee8518f6f7753783a4809daf146994c9330c744d85cf01a65686dfd8a70"
+    "lastmod": "2026-12-12",
+    "sha256": "9f9f9ea6555754a7882486a0c00f252f17885b1269b1d153f53ea97b4a889d68"
   },
   "entries/january-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "62b4809388d9d61df8c428bb625206cd54ad7481b571e20b4065963bba90df61"
+    "lastmod": "2026-12-12",
+    "sha256": "6c354ce1465456e4ef1ca5872b1d7da6710428e5a815680c773317bb0b8f5b88"
   },
   "entries/january-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "10a7e3d80921b8887d0c17c481c9901d4858342f5a5c5b35befb0c5f94cd5a60"
+    "lastmod": "2026-12-12",
+    "sha256": "41551874b79f0c2326248d2564a697c663a48e7d6dc4a45ef583599689ae255e"
   },
   "entries/january-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "6119f13d16088d43e77196ff39f4eb4bad51dc888240874a3ab9c986d5297123"
+    "lastmod": "2026-12-12",
+    "sha256": "c506178c1ce36072e4ce89db9d2b84f1c22cca25f5c7768e2eecb9a64c8561a2"
   },
   "entries/january-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "414629f3e423ac009b3813c112ced6a1fd04bef543c3c3efefbcdc6590838e3f"
+    "lastmod": "2026-12-12",
+    "sha256": "4d6cf606ababb16c6c37707e468a7269adba91c7bbabc688ecccb1228b835686"
   },
   "entries/january-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ae82b5e33fd7d3d7c24522c135e4b7adb240e0b3c84e271596dd15ed334f8748"
+    "lastmod": "2026-12-12",
+    "sha256": "63a0bb5a1a79c220bda3dcad05dce0b52f469c8275c544299aba7e26c4d93f3e"
   },
   "entries/january-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0e91a89d4af0ff9a8d2d1dcc435d5e39ff2bb06206e8f1832ae06a688a8a0395"
+    "lastmod": "2026-12-12",
+    "sha256": "4a9d6464febe29b25cdf66c72dc801f3743c872728404146c1f02308b8253035"
   },
   "entries/january-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "593684d376736b4d176285fb5d40e5a188189fe496ff25f50a71f0f9b2d10de7"
+    "lastmod": "2026-12-12",
+    "sha256": "db00b07a03ee67b8db52278775c4e5de4f1d8ba4e446c60edfe4cb5bc0500841"
   },
   "entries/january-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a74596fb255397401f0c86fd7326a3faccaaade1cfc8cb5f60ae323c482ef39f"
+    "lastmod": "2026-12-12",
+    "sha256": "18f8a1ca639ebf6404bf6625451ffef7ec63ac7e2c2336fabf946ae00f44e5de"
   },
   "entries/january-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "74963792e24a28133f930fa598dfb1c3431c26081621e31b89047c4d4e4b18a6"
+    "lastmod": "2026-12-12",
+    "sha256": "7c9747a08ea189bed05d926941cc38b293500468817e24027c26a2869911dbeb"
   },
   "entries/january-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c936c8842cc9ad84b1389b8ffa01321df8d19e4c6b2ae1661719e25cf09bd574"
+    "lastmod": "2026-12-12",
+    "sha256": "3f7578d30f7e70d385021434bde23d3ccc5b5d813a3ec08ab0985b591f19351a"
   },
   "entries/january-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ae0038c9b7b63b165cb48b1d4d58c9d8c6bcd8d537d7f7c2f092ef19f8655bb6"
+    "lastmod": "2026-12-12",
+    "sha256": "82ccbd1de01c803ad7a690ee13e1945ca5dc396eb357812a63760e2c69d9ad0b"
   },
   "entries/january-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "57b51d32d93d77b9d8ec0463e5bfbd10473bc302a31da67d9dbb8e31b38fb5fa"
+    "lastmod": "2026-12-12",
+    "sha256": "d8c33a13803d466bf9df7564e222ca17fd17a1dd7c06b5e9e2fd717ff6b827ff"
   },
   "entries/january-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e5eebffa0e8db8624663a82010f060b757d477532c61a36d3c1886039e5e7bfe"
+    "lastmod": "2026-12-12",
+    "sha256": "df6606741c33db66323acf9f9a064430e3cb1a799683cbc2392cd0563791b8a1"
   },
   "entries/january-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e6c760d6cdf41fb9186b11ded35602f272ef25b5d2f82ed49f637c76594c4cff"
+    "lastmod": "2026-12-12",
+    "sha256": "278ed24cdd79bb19cb32bebfdf783b425700521966b459b47aafe71da15ecf59"
   },
   "entries/january-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "61e671c5563ceaf258f508bc2514601b60b9809c2ab67977a29b8546d77f1497"
+    "lastmod": "2026-12-12",
+    "sha256": "6e0eb098b0429265ff77ed5399120c6ca2d606db3e954b46d7b09ed098ea9afc"
   },
   "entries/january-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "bc296d4524a4478ef310d88e5d516c1bf57d36a6dab430948760a8b7516390d3"
+    "lastmod": "2026-12-12",
+    "sha256": "941160aabd9d6ec1f3529c28e9116cc5349129e6f5146312df55e38655461587"
   },
   "entries/january-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "6ea5d210753efce87fa2eda5e57b2aba858071b021cc5f53fd86aeca0472edb2"
+    "lastmod": "2026-12-12",
+    "sha256": "b6189749d83760cd2aae4ef82ffa01e40d9f868dbe624309a9fe8b09ca44dc93"
   },
   "entries/january-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b3e19c1b8e05e73ef820cf99756a014787a09d4fce1fd356dc507b3e0adf4210"
+    "lastmod": "2026-12-12",
+    "sha256": "153fb23dfe6b1a5b7eb9240f0e4c07428257f62f151c34c93db369265b382a64"
   },
   "entries/january-31/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7acbc1e4832fbd17a7d3c47395aa6740bb3b7a8dcce32c836af93bc77c2675db"
+    "lastmod": "2026-12-12",
+    "sha256": "c2afdca18339e7c3cfebda75af875b30a9cd7dc7a71c881d54154b7394cdb072"
   },
   "entries/january-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d6390162abeef7c16442c7fd74dd5c14bdce2b0234321ca7f381c7111aaa5c97"
+    "lastmod": "2026-12-12",
+    "sha256": "febb0c7732360b75af0bb50a1e29f74ccf7ab8c50a380015e548321d2532bb40"
   },
   "entries/january-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1f4bc1cb3e53a644f9d3ac42d7698ab7f1096c44d90c869461ab108f309ae65f"
+    "lastmod": "2026-12-12",
+    "sha256": "5ab219695e818990645ccaa3558b772cef440c2869cf23f7d4711bffbffbe695"
   },
   "entries/january-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c8376c8bb5b79624910057c437b6800cdc7ddbb2c8d297e2d91b207a4da72572"
+    "lastmod": "2026-12-12",
+    "sha256": "bb4164ec54cc2581193f43a22edda972a2d6fcabfba639aab6e295a1df975eaa"
   },
   "entries/january-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "58169b281d9a4985b1a4a91d53c59a8b75fa576cee9ddd42d585f742eaa661cf"
+    "lastmod": "2026-12-12",
+    "sha256": "e27a91aff9aaeb8a552e87706c1a1fb15ef5cbe4004d60340e2d53c8b222bc6b"
   },
   "entries/january-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "95af2b8200d849c9630803a5eced5b62a2054f78ea32263955556f470d6246b8"
+    "lastmod": "2026-12-12",
+    "sha256": "e948177db6aaabfa789000dc74eebba511bca125d429b0429cc04b5485004c26"
   },
   "entries/january-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "fa6c19244c13212accdc996615a935a810b70213b8e3b77b08345c1b8b6dd1a9"
+    "lastmod": "2026-12-12",
+    "sha256": "68e3cfe55abdff4641c73e47b70cb6257f790fec30aa4f0103e5ad6f2d6eb97a"
   },
   "entries/july-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b9661415307c460916bb337e9e07d068ec926b838d9dbe1ab2251aa5e2626486"
+    "lastmod": "2026-12-12",
+    "sha256": "2f5bed36d9eb038926f398af021aedf11c98e5fffd2e4e86d258c3898330cab8"
   },
   "entries/july-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a942e99253d958fdb77b17809194381b1bdba2997428ccccaec212123a371c89"
+    "lastmod": "2026-12-12",
+    "sha256": "f9d746040d359c5e4a3888a4c98629828aa9fe807419c2951bd1f120f921a379"
   },
   "entries/july-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "037be24b680e829a2baa4c6071f3192c47923b561756219d9ba1c4c88032eae5"
+    "lastmod": "2026-12-12",
+    "sha256": "ea2500bff35c16708bf40c15ef5b2f68d5ee18af1ba90cf3c90817bb64bf42bb"
   },
   "entries/july-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "717b430ab0bf76f259bade838a1d7d78676e6e34ef3082447e9e616e68527aba"
+    "lastmod": "2026-12-12",
+    "sha256": "725645cf2b4bc1ffd97b4452c643e2275f12af9b9ad01600d121f8098856de23"
   },
   "entries/july-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1bf4db5968e3d1cc498586296c7d60782f3c4c9eb8293dbcda99a67ad8276659"
+    "lastmod": "2026-12-12",
+    "sha256": "dad58e2c2a7005e0e9cc5286ae875b6da835aa70961b6778f7c67642a7daac48"
   },
   "entries/july-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "019fa1ef4632fac127d0908bc03b0130d46a716b8dd54e1eff68c72e5e97ff71"
+    "lastmod": "2026-12-12",
+    "sha256": "df6ae24fc1b4dbb1a9e1a67622c6a3a02200efe618d96e720fd62902d8b4e394"
   },
   "entries/july-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "5644427e05b2c855356640ccea5cabbffd864c526e596ea9e0304f7789096ea7"
+    "lastmod": "2026-12-12",
+    "sha256": "c7321dbbbdee79728258dbbf5ff60b384efce385eb1e95209c1dda7f2cd01665"
   },
   "entries/july-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "5732df443389683947cf95950894e399f28ecab19aad85fb3e6e1b325402077b"
+    "lastmod": "2026-12-12",
+    "sha256": "e952b30d40918f59e9f12b3e5fc1df77ad4eac6ea941cfdaccc66752852e6136"
   },
   "entries/july-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b3637125d061cb0df56ce5475fda04efc3e4857897efadee8f9c5bde47d4e5a7"
+    "lastmod": "2026-12-12",
+    "sha256": "76d77cf8d96be4b13aee55da8ade9c5b24fa4923887bb65642d0ada6c74a1b7b"
   },
   "entries/july-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4fffcacd55a531357512993feda8562b8386677d7160842631a12d2a62e69bf9"
+    "lastmod": "2026-12-12",
+    "sha256": "5ed9bdae356d553ca6ffc73077ac90c63dfd435ddddf4ad7405c49e96399dfc7"
   },
   "entries/july-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "65ce1e4c1799af8c80d8942290122837118c724455205f1dd833766744978359"
+    "lastmod": "2026-12-12",
+    "sha256": "f00aabcfa1c31ec3bcb4edbfb67ebf499d5357dd9a0992a7568374ecd6ce3297"
   },
   "entries/july-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "bdfe041befddff42ec0fda973c6a888225f593f7cc85f0f8ed7e1c7b389379ee"
+    "lastmod": "2026-12-12",
+    "sha256": "2a22960a0cabb76d901b83c519e625a58013e3bdf082e95738411518a625f3d5"
   },
   "entries/july-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2914e1211eff8f86dcb5e830d2b8cdc3133e97c58e0d381d415855a9ba644928"
+    "lastmod": "2026-12-12",
+    "sha256": "2add6a0981af64bb8a48bb0f522869f861930e0e17241ca63cbab708b3ff38d5"
   },
   "entries/july-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9b093025dfe9ab58b32a8b68d446ca544fcecdbcb0da118c1c1a9084b8ce0033"
+    "lastmod": "2026-12-12",
+    "sha256": "584c6999977eb8723f56fb67e20c25009a4a4d46e0fd8af6dfe99d8f2dea6547"
   },
   "entries/july-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "dab3197562563041f95cfe89457344876de019a0efaaf8efd6ed26ad0341944b"
+    "lastmod": "2026-12-12",
+    "sha256": "b9d07ad7dfb566948883d2ba7931e6b9d1888236f9beb9144a3ae76fa24296ac"
   },
   "entries/july-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "5ead2122e2317e4b6eb4687fcafd1cb2a3859d1a5ae31812f4742707e15c270f"
+    "lastmod": "2026-12-12",
+    "sha256": "eee2b27795863e67cfe84dd396d017799cba10b4fff204be6222ccb49b45b157"
   },
   "entries/july-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8b21bf73c9821d8d78b08ff43196754e0ba4a7fefd4cc25844c29f68577fdc18"
+    "lastmod": "2026-12-12",
+    "sha256": "14d8db599d0d5f0a4417649fb826a8906768696a6a100d573e2634116e7b6a84"
   },
   "entries/july-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "84a1c6be29e7c450118f2a7265185102fe0c5384fbc372816964284c0c2cdc8f"
+    "lastmod": "2026-12-12",
+    "sha256": "505aa841f200c3db0e5aa808797c95a8a9a46a3714b65c6325b1ad808853ad89"
   },
   "entries/july-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c26a4345741408d62beba60c92008bba9fc6d4552766640675af0be0c7df457f"
+    "lastmod": "2026-12-12",
+    "sha256": "a186d4a4f339ddb6844794905af3bb1eca299b590bd4b19b11182722681be8e4"
   },
   "entries/july-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e2b9835d0bf1bbae59648b7c90c786d0792bb8a4c7c0b8a82869826c68d05cf0"
+    "lastmod": "2026-12-12",
+    "sha256": "36270dc6b226a725a3682f95f811a8e04197950aade159cccaac1caed8e10ab1"
   },
   "entries/july-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "747462ca3a098f02f52774f5f141c89545b475f4f4c67fd9d63af73a9289e799"
+    "lastmod": "2026-12-12",
+    "sha256": "2ded9817088eaf23a414fd6d0f516af0232fab89cd6d516af9e201752dcc53b4"
   },
   "entries/july-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f590edc1ae8b233bcd8cd06abbe9688fd800eaf88a9cd7afbf9002f783b1b4bc"
+    "lastmod": "2026-12-12",
+    "sha256": "d636f21299aa5fb3c0573d928db519c779a63010f01206535d24be09f9216d22"
   },
   "entries/july-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c765bcdbfaf1df62d9cad9295a0f23dcdcc0889d1f10eb469e5126e42677ca61"
+    "lastmod": "2026-12-12",
+    "sha256": "e17e3458a61fccae9a36fcd988771b24d62c59d4da8a652c431cb4d3ae44c94e"
   },
   "entries/july-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ff391e0e3f845f754b8258253cbdc3ebc520d95104bbdadafecc0655fcb18ef0"
+    "lastmod": "2026-12-12",
+    "sha256": "e3f843e86b8bf8bf69fc7e0e362c2b60a4a99664e074193e5e245dae29a54de6"
   },
   "entries/july-31/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d6da5db841b3a4e6491f0b52589eae1786bffa2b7d40093b5dacdfa4b3f95318"
+    "lastmod": "2026-12-12",
+    "sha256": "9ab99b763f5ad99f0406dc15f36e546acc17fbbac08bb6363d7822575e1b7c8f"
   },
   "entries/july-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a99f5e588113bdb8d91ba0949222d1d82a329686a7490fd57dc73f3e1235b7ce"
+    "lastmod": "2026-12-12",
+    "sha256": "34e8966fce74521fb1b70f1caac63d672f7937decea509a51eb635043cc6b812"
   },
   "entries/july-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8defe5708915208734a4ec99acdb4423988b8e9c39935e38c12aa1da39ba8bbc"
+    "lastmod": "2026-12-12",
+    "sha256": "b6f7b703ff2b53815e9d750587aaf7929968a0403428620a799465ac9f420e3c"
   },
   "entries/july-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "db3a00891ae45158b54cc458017b320cf459f4fcc5b7af07278f9ac9aa363228"
+    "lastmod": "2026-12-12",
+    "sha256": "05af8a48ac16b22a7316f6d589019c8621cc621b8270433a2dc4c6c96303ff7a"
   },
   "entries/july-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a9a98e1d942559dbf0c51b8cbc63f4c0a19eca58b45a1024d9ff74cf6dcbc5d4"
+    "lastmod": "2026-12-12",
+    "sha256": "618bef26ab284d0e867fce9c392cec3b3f16ac6379d9f5d8a7a6401b430afdbd"
   },
   "entries/july-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b57ae48de905bb0ecbef09a82b6df38f5b2a37cf4a771d8653fc26c152875b50"
+    "lastmod": "2026-12-12",
+    "sha256": "89ec99a1964056af344071704125b7e6314e37a7ddb5bfebc30dc250e3e999c1"
   },
   "entries/july-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a4565ddfa750179f65ac4ddbcfcf04dabb602b9dfee1ca0dad056422b7d3d216"
+    "lastmod": "2026-12-12",
+    "sha256": "0d3cebd129503993581f54546b422c7c41686b3a52f087add00a0210057be172"
   },
   "entries/june-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0ad8f010b6eb4b536693d81a0ecbeeb6bedc5ccc26640f99d34ef7167a77ef79"
+    "lastmod": "2026-12-12",
+    "sha256": "bc2d78e12538b1027b351e140bb609d8695b9a296c51727e60a8d705b2c4d240"
   },
   "entries/june-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f4db9a49d51b61148cad4955d6e56c9f57ed26518e95a8e24f5762f2ea20bff3"
+    "lastmod": "2026-12-12",
+    "sha256": "264e0f2aecfd56e3e6515bf237af6c36c4c361917984f8a9ae25671695df665f"
   },
   "entries/june-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "787822da298385a219001350f56f488e49aa43cb30928217f9eab5c8f0a7aaa3"
+    "lastmod": "2026-12-12",
+    "sha256": "891d0e6e46fa2ae7b903ad28cb632759e6e35afff2e7eaa2a8259c038766eb61"
   },
   "entries/june-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e30af7e00131524d884da563d8cd1a1ebf75e9f96dbcf8decb763e6974f9ab86"
+    "lastmod": "2026-12-12",
+    "sha256": "1634b4c1955ee809ed6e147d7ecd518b6a59009fe2fe6982f2e2a446f14ba2d0"
   },
   "entries/june-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "22d2421d264bef924886116364bcc9cd14ff97656d01f535b5db650be8710679"
+    "lastmod": "2026-12-12",
+    "sha256": "854d9d7a50991c6a44e11013034a65cd3bf4b88655889d95ce97f3c73d0f3a25"
   },
   "entries/june-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9ad5aee4fb0a737c940834deeca702642c51d4e79e1aefaa1eacb553990d659a"
+    "lastmod": "2026-12-12",
+    "sha256": "c35ceac009991b40b9761b4b750253bfb5708a674a011db6695573101c82e963"
   },
   "entries/june-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d4160f915113d5df3cdd18ea7423c750bccf09f6a9e82bb8b090e9bab361e590"
+    "lastmod": "2026-12-12",
+    "sha256": "95914a7b68145eea656c4a4cb0f7dfbd3d8635f236431b41ef3d3b2eefd0fcf2"
   },
   "entries/june-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "066d471589a0b8e1c75af1720c26723d9a7fc85da9e5b09c6023f6622b048388"
+    "lastmod": "2026-12-12",
+    "sha256": "f151ac3feaf5496e9026093d5f17e3a6621aedb158b3c5520168787c1d5c1a56"
   },
   "entries/june-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "135e5ba9b683801bd02e2cb5195cfb1939aef88a0887d9e093d943f4a3404646"
+    "lastmod": "2026-12-12",
+    "sha256": "ef660316f11d825d0943f29b87e8731006efd127a578a6e5f209b6ffefdc31de"
   },
   "entries/june-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "aad8cd7db5a343ad90030349ec5827deba69e3b9c44424dd796c25bd669dd9b6"
+    "lastmod": "2026-12-12",
+    "sha256": "37a682a4b3c02182687aab13f5e5e7ac1e926477bc209880fd4f4c9a6ca8d8b1"
   },
   "entries/june-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2e0ab48a8d1873403ec5670e8005d9fa040a26fe6904b3254a991f47ba923d4c"
+    "lastmod": "2026-12-12",
+    "sha256": "a78cee3d4b92160e30be43c442da1677b01faa8e21289be9960c0262d8a5fe2f"
   },
   "entries/june-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3e731b1d401d1c9f0b2626ba7a9f837b0c657f88e185dbec07f53559f83889e2"
+    "lastmod": "2026-12-12",
+    "sha256": "a5968a77a1492565e8d95fba1b39b6d88bcf8dc0e4f5e8b80e5fb6f610024c7d"
   },
   "entries/june-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3a54375d39d8a95c4304ebb8c78efbac4bc23ddf4d1300b58cfa9ed58393c8d7"
+    "lastmod": "2026-12-12",
+    "sha256": "54abbc5d6714c757f95d3e52cb5c24b0effb57269fc7afa6c00807e2e6b14bce"
   },
   "entries/june-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e8364bb90d35968b7bfa0e2e679fdbed889a1e2654df6556e166c5f7b14be582"
+    "lastmod": "2026-12-12",
+    "sha256": "f1ae80a4911d5e602ece7170c06dac670c6bec3d5a12cc79190fcb49ab2cbe5a"
   },
   "entries/june-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "046b3a9a187b5040ec894aec4ffa363bd8574910bc9db568e6a78212218cde28"
+    "lastmod": "2026-12-12",
+    "sha256": "cf06ac18576e38f0c559bdcc11692da094ac76d3cfc892f654c8fa94161215dc"
   },
   "entries/june-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0b2013853e31c563e146cb67d9d97505fc228574218107e34e78d7f2c0c37538"
+    "lastmod": "2026-12-12",
+    "sha256": "2d54081c6c64d8df7677406569f12d00a8fca662994164879552d8c79b945d66"
   },
   "entries/june-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a37556448ec7ea2dbf65d47fa0e997d0f9e9ea5d43ffdec421248c476395c3ef"
+    "lastmod": "2026-12-12",
+    "sha256": "eecaefa939d868f81754a93fdcfa93775c9d4ad44f53b99eb2ea1170ea690342"
   },
   "entries/june-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "74283025c54c1ca591c57ed914d2b955cf9d43080a784679dc945d1fbf0ce26d"
+    "lastmod": "2026-12-12",
+    "sha256": "b28ecd4132a1c9d429a7191716f74643bcca00cd8090e8d6eaf275ad6fd7f0c7"
   },
   "entries/june-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0193192e87b6580ff46ea78e6cc85b71f05f30fab844ad8fc6350681c2285f47"
+    "lastmod": "2026-12-12",
+    "sha256": "e8f32258f53779aa550aea83a29450b774e178215a0c03b37d7ac4886503e145"
   },
   "entries/june-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "78594ba9b669f807d63e18acee757599d4ff1b70d793d548a4c071268c9ef143"
+    "lastmod": "2026-12-12",
+    "sha256": "26680bb305f7cf9866d40bb4d6a09b435e20dd5bc61602d08ff15d69c8859b8b"
   },
   "entries/june-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "816a2d20455f551498f75ebedc240c28f3c398d55e3690f09e30e476a6e2e4a7"
+    "lastmod": "2026-12-12",
+    "sha256": "914d20d8c1a577c1af0a532b3d6e01b3d0deadbf4d312845f4dcd01f06e467c5"
   },
   "entries/june-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ab5af17e340fe97dfc040b76266445a5b63b0995711b1a736579f7e000c46cbf"
+    "lastmod": "2026-12-12",
+    "sha256": "4c77cbac8fa40e7ad8b548f71b68f215058bbefe1acdc62c20b75c3c1a5855fc"
   },
   "entries/june-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ba00391a0213cbcc5556fc7db66b6050402c8cdbe7ebe915f993ca129c91cae3"
+    "lastmod": "2026-12-12",
+    "sha256": "0081c6aa310fd589e26f5f72f11ccdc6aabe5735c9c53e2a4666b9fa336c853f"
   },
   "entries/june-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "549b7bdad5ab1b941dedea4846bdb07ec91e01e86a9ca9262a0a19304f0ba4b4"
+    "lastmod": "2026-12-12",
+    "sha256": "4c3b8037d2308b3a1e3466bf9581ffce3f11f80c04af1fc168df2fcbc199fa68"
   },
   "entries/june-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d84ce4f019a8d62800bcfcad1796133f9749ac05fc924a86f40b8ecc8e89991d"
+    "lastmod": "2026-12-12",
+    "sha256": "f57bcfa96a0fa833b044dbc3e73e2459681fc081b2f4262020722e44657ad26f"
   },
   "entries/june-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2a3d592d16ac6eddefb2442c4ac623a2c4ca1684b37828b6775bbf3a5e2203e8"
+    "lastmod": "2026-12-12",
+    "sha256": "28dc79283080d56549bae264bce98a33c17816c37656eb8082d08e354e2da650"
   },
   "entries/june-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "890444d55c4afd20bccd4ba3285e2e60056205b7862f299d70ef85e759fcc677"
+    "lastmod": "2026-12-12",
+    "sha256": "aa506b0b225e48ad7126d64e3b0af552c7ba91b3019cc90615a590ab145c750f"
   },
   "entries/june-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3d3ff44cf7ffb5060b61d1746d83cb42de2671fc8ee56e27473126c1e7a5a23b"
+    "lastmod": "2026-12-12",
+    "sha256": "cb708d297934b095f5c4083b4e9a80df2ab231395974ddf9bc8b7f3ff7279494"
   },
   "entries/june-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "6811785adf44db03820f3e3d0ff73a801fcb387cbe37fab5523bad2d47db910d"
+    "lastmod": "2026-12-12",
+    "sha256": "0aebbd1236b6c0b122e66ca8fce750b438136d212b6cc0089c4951d834495f83"
   },
   "entries/june-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d010bd9c048a7caad844850c44205753ec0237dd2f12d254d822504a3833ee74"
+    "lastmod": "2026-12-12",
+    "sha256": "24c8fa6d91f04319a4e3686b53cdac4167d719336d555c7d7e6f8c7b15a5363e"
   },
   "entries/march-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "80c0178159f945424098e5127a169cd2ff08389fd42d05d4930903fe7c0b6a16"
+    "lastmod": "2026-12-12",
+    "sha256": "355efd61d28a03645fd0825cb91b94f3269fb39bcd027da29b0341946affb9b9"
   },
   "entries/march-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "498edc2db289a845458f3e41fe2504cc979931a4dfe01d9d499c478c862422bd"
+    "lastmod": "2026-12-12",
+    "sha256": "e4d5d34b3d599b9c82cdf50c7ebb65029c8d68cf2a8f0a656658bab58b0fffba"
   },
   "entries/march-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "18d1514b2eb7f296d97695ff4fc037a8861a9aa49aa6cb2c6ce84b04b0cf7e1d"
+    "lastmod": "2026-12-12",
+    "sha256": "ad09f161398dbe568ab2a3ac3da21ce6458062fb7a80ebe24ad84dfc6c5cd7d3"
   },
   "entries/march-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c0392ab3fd493484aed9b80efcddef28ad02fca7fee3e6c023dc5c9e6e3acfcf"
+    "lastmod": "2026-12-12",
+    "sha256": "152b1806ec95ba2b5e6787f1093e37a3c97e153e031ac92260b5aea33748d98c"
   },
   "entries/march-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "379311aab01ee54079f0547d1e750a053480ba9c5325b5041524e6ee8b22ab74"
+    "lastmod": "2026-12-12",
+    "sha256": "00d7c6fb7502cef719952cdbac58a7ce186edd6b05de2df6e7f187ac740245e9"
   },
   "entries/march-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e3296e4407f2443618bb09f07b8f51218b0884ff16c71e8fe5c84f52ac847053"
+    "lastmod": "2026-12-12",
+    "sha256": "e239de432068632d5194f2be6d7c2e30700d6fb814404f746dfa69c1961790e5"
   },
   "entries/march-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7220c3d6f262dcc03bb0b289270133874559827aa73e37918b29f26f64ebb5f1"
+    "lastmod": "2026-12-12",
+    "sha256": "fc1d32e8172000fb6715f3167d5a62eed3c97d230920de7433f824f2193416f7"
   },
   "entries/march-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7be144f02e7665b141db2699c1ce76180059fcd5e48dfc0002d07da5a358a064"
+    "lastmod": "2026-12-12",
+    "sha256": "f74df6135fa9d525e11756e513cc268d3fdee9eed009fbb50066424dcf9ed032"
   },
   "entries/march-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "cded42d72812cdaa8bae880ed2043edb8d025a1ca1684b80b37c578fbfb275d7"
+    "lastmod": "2026-12-12",
+    "sha256": "11741005e74e055ae1574aff997864f9c1dd94e78ba8b8739479c928f916afa2"
   },
   "entries/march-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b5c5dffaae23dab75447f051e69bb38f10809a332ee7e59946025f68b3bb5ad4"
+    "lastmod": "2026-12-12",
+    "sha256": "5255786faf2c21e21584d21a6ec16aee353f51c09ce746d0b882cdfe988892ad"
   },
   "entries/march-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "6dcdaefce63fe5adae8f4404cc2d6a7ae6dff1352f5da2e6b95d4bc65f4a2708"
+    "lastmod": "2026-12-12",
+    "sha256": "cc013db00bdad1d8be4b1cebdfae6bf5c9081ca2bf3e43dc5bce9e3fc20c3dc6"
   },
   "entries/march-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4d0cc465c0b18e3dd579f5854bcd073ba05134a976db61e509358ad7c06bf6d1"
+    "lastmod": "2026-12-12",
+    "sha256": "2dc2342088f7fbdba03faf9ebfe9a547243106305c3b624fa89a2a95f4b05a7a"
   },
   "entries/march-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "6fbbdb4b81f38e3acba77cf090a015d22a38b227dca2e32e9307be11f0ebbdac"
+    "lastmod": "2026-12-12",
+    "sha256": "4f71aba3e42d2addcc11cf6af9c5c39c1c99eff5ba48b9ee75d005fed81f5399"
   },
   "entries/march-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3231c9a3d95c8b2a28381a185d293347bc83dd1b912d237d5437cea8a24a23c0"
+    "lastmod": "2026-12-12",
+    "sha256": "ab76cdb7abdb7d7397daa6219371de1903f1640beff17880fa9356aea8b3276e"
   },
   "entries/march-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9f60d57964a4b3598604033cd2e4b3d27f3bd2c1e77225302b202c5bdeaaf608"
+    "lastmod": "2026-12-12",
+    "sha256": "0e9719dd59e6db8ce72e8c3bc471fbf560c3f7b75dc2683d09976131e33807a9"
   },
   "entries/march-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f7d1b2158186de5d0589a5c98640b5f84868a492f982ff5bf9bb67a7ffec0740"
+    "lastmod": "2026-12-12",
+    "sha256": "b3fddf82b9cfafe64f795ea568038870ccef107f97f28cf94138191797397a73"
   },
   "entries/march-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d325738ab5b5b6ca5a3b510fc8e8eaf78b72c0d0345e7dc3fa0bb73a5c14e666"
+    "lastmod": "2026-12-12",
+    "sha256": "0581160908510fbeb6174b2861d592cfbae9d0f9e1eff91f1a4d71f447fafeec"
   },
   "entries/march-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "56bc64801a7ae74877ab5cd48b988443ec37fcd2c118a2d9025408e99ab731b6"
+    "lastmod": "2026-12-12",
+    "sha256": "6d2ec3d9fb419d17d07a6c39e228854e3290a5e23ad797d26ca3e20590eaf1f6"
   },
   "entries/march-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "fa87a850cde936d7802e74f55439990fb39610c35f5f00088cbd1846ca031af9"
+    "lastmod": "2026-12-12",
+    "sha256": "f00af025506f980d94bc3a58e87a1bf0625ca90fe3b33d944393bf751584f752"
   },
   "entries/march-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "deac463f8962ff8bc4c18feedfbdfb8479dcbe67ef049e32d141b25289da255b"
+    "lastmod": "2026-12-12",
+    "sha256": "af7c07cd99863549c61d3da6074cfef5e77cfae0374ed6e68d140c65deb088c8"
   },
   "entries/march-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "63374e1b516d8ce0e1d0689d1309cc891eec5eeb7e79d4b7ddfd0642e393a65d"
+    "lastmod": "2026-12-12",
+    "sha256": "b2a38c50905831316051211da6d9ff6f8b601a7d6614997852c0b378b09ace41"
   },
   "entries/march-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c632e0e5bf0c73e2ccf0d16448ad7019cf045701e7ffe034cca27ea56b6fc1d3"
+    "lastmod": "2026-12-12",
+    "sha256": "bc7e982e4e3cf06cf189a3571a1652f07310a1e0af3efe1dec5e798989538e9e"
   },
   "entries/march-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9063446f9ddd8ca764f1dea47a03cd387d3b6944adebce70ae8e6f7dcea0f865"
+    "lastmod": "2026-12-12",
+    "sha256": "17e19ab7ff527078bcd665d42da4cac8dbee255c80092db248ed45d766507558"
   },
   "entries/march-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "afdd4e6092e9f309b801aadb5e07960a1fc54402ca2bf9593cb2d62610369c21"
+    "lastmod": "2026-12-12",
+    "sha256": "c55161d30d8a8bbfa875c41dfcbe3c6870130a7ccdd72aa7d79e1ef49c01f034"
   },
   "entries/march-31/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "de169887b901114923c232c3baa6521f546dc43a3e01f132ce08946d68e676ca"
+    "lastmod": "2026-12-12",
+    "sha256": "f64140bb7237e51a1a6dfd2577b87bc1db421ff6cf55a11250387c7399a2804f"
   },
   "entries/march-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "840a0ba37634929f86c4dbf1bad308f5bf1a2b6a5977a5fcca91b6faedb62543"
+    "lastmod": "2026-12-12",
+    "sha256": "54bdf80a9fd8c45011066b52c6389d521688c193fe7ebc319347e3259f5d9b72"
   },
   "entries/march-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "72fee6d3f4d8a8448c8bb9f1567e34778e0f659dcd3639ecf519b0f3fd49b2a8"
+    "lastmod": "2026-12-12",
+    "sha256": "89dcc20e2d909bfd7cbec5b5357ffca16f58a2a6706e301a3259f5adb90c9376"
   },
   "entries/march-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "063a8ab03be31dcc92aa97ed108dd901e21f43c44b9e3567605942f11fa134a5"
+    "lastmod": "2026-12-12",
+    "sha256": "95a9be9ba2b1334708e608be61c40b1cd69476754afd7b06c9bb896347d04af8"
   },
   "entries/march-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4e392525837452b8dcd5649f5d6e5b01365fa2d0ef06de63a834cd91a3d40690"
+    "lastmod": "2026-12-12",
+    "sha256": "137d8d76f05469cf9aa9ae273dfa27a1441fae62025de97e79a92a8e9f4ba62b"
   },
   "entries/march-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ec4b08cbc24aab6b4c9148a2c35e90153447daf5c256ff231117d5a47a96a547"
+    "lastmod": "2026-12-12",
+    "sha256": "d197e3317afdb55586c5c0d4db722d8a0b909fce1fdfd3d036a6a42ee5fedd75"
   },
   "entries/march-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "327457ce983a6212d7d4d32c63c8938f563de2f1a5071dfa0d23d2fbe3a390f0"
+    "lastmod": "2026-12-12",
+    "sha256": "88b06bdc45e431db7f32905a5726cb09da5e0da41721c66ac76a0a847b579265"
   },
   "entries/may-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "877a2b3497110cbaa4ae96117205d7b111f3fc3e1d00d60dcd904dc04c674061"
+    "lastmod": "2026-12-12",
+    "sha256": "5a6233b7c9ebbc70f09c615ef23229960a0c4c827f31f6b704cdd36c3d127d4a"
   },
   "entries/may-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "984bbeac2ea089af8c20f3d35820424e7aefe236a77bf0aede23ff281bb9b46b"
+    "lastmod": "2026-12-12",
+    "sha256": "5b7d0bb5f58d560cc34add16cedfff074f15a23cdbae5673d4edce73303e15e2"
   },
   "entries/may-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "54343024d9bf0b7c7c753d020b78562d8de0eb9b3a0f2de4c0b6b974cd14ecdf"
+    "lastmod": "2026-12-12",
+    "sha256": "1b9668652f0080bf428407cac25fc85170df9bbe50dae567962b16ff61af7f1e"
   },
   "entries/may-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "721168466959be060cc9f9b0332c587a16a4e0f4200d18458c0ea9c70d80a90f"
+    "lastmod": "2026-12-12",
+    "sha256": "1df9271e4b3e0b68728d10704d966bf0ff10a299c806acd38f820872e2eb9a8f"
   },
   "entries/may-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "5e8c0faffeb6339ed231f78ce5aa866be4718b664a4699e559346ff4ca41a1a2"
+    "lastmod": "2026-12-12",
+    "sha256": "b756291378573f2e949d0a2e320119bb787a7892491f4bf142015a616af5167a"
   },
   "entries/may-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a7c09aed2d8536e3b896c131c2fe201aa2af86c971f3e8890dcfd81149510f51"
+    "lastmod": "2026-12-12",
+    "sha256": "e384401d9f36ab04770fde9dff30336f286ebe9444a7918d309beca0d3b88fec"
   },
   "entries/may-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a3745ca77f0f989c1fe8e13696cf535794a80f5bd950825399c61f257dd0bf9c"
+    "lastmod": "2026-12-12",
+    "sha256": "e2f5c3c4d71e3d564e41c036969dfe6ad45fd024252195f91ad4aefdfea601b4"
   },
   "entries/may-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a2416fc7b30ff56b228f070b3e682884320b35b1fcc387119079310bee14718c"
+    "lastmod": "2026-12-12",
+    "sha256": "be3722b91e0c6a7ac4f30699cd8aff7e969c858f74790327d5a7a243951978d6"
   },
   "entries/may-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ccb524e9b1570bddc23737341d6db1bad8cf6c7f62647b048ddbfa9b84453695"
+    "lastmod": "2026-12-12",
+    "sha256": "ff46cf23e5bd367c519d8e30a1506fdea8cff889cd1d682d0d1b483c2ebfa6fc"
   },
   "entries/may-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "66d19c98aacedc2e3d374d4597305f4e6df406403adee3738344ff4980b5889a"
+    "lastmod": "2026-12-12",
+    "sha256": "6e7ea2cc55fd1a331a199aab1e61e76228424ded014b7bfa414315e08220933f"
   },
   "entries/may-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7330931f7e62aa3b1d3279cadbdcb412157a1707125e0d7b94d72046c54db36b"
+    "lastmod": "2026-12-12",
+    "sha256": "97cd322a2bcab750af5a7a365874de47c7ec76327eb34ed6878dc6a69edd3ae3"
   },
   "entries/may-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "df3e717b54927f3918326aedfd2b30db0d4473c231b8b358d042650c1400a348"
+    "lastmod": "2026-12-12",
+    "sha256": "2d76e8e7f6917cea8b400eee1731d55e807257b8cfbb8b1e47d74c3e9956a69e"
   },
   "entries/may-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "84fd467582d180d1ee6ff64e86fd7bcc553bb9f49163bd4caaed2975de930d84"
+    "lastmod": "2026-12-12",
+    "sha256": "95e4930f4b78436e6ba3ec523984d3e02c6163275f5cda8cd049d5dccf9396ec"
   },
   "entries/may-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4366be9b9ddddaaf24b48c5bca6ef190801da33e3e0d5473ae07f3080e7aa729"
+    "lastmod": "2026-12-12",
+    "sha256": "02efb44cc40ab6105bda5a7b8680523fdc74c0ba54b8c22f721e90ee9fde9b1e"
   },
   "entries/may-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "baec86495400376d222b6e0d47a93c881529cc861dc87f2ca0bb2cfd0dcdf829"
+    "lastmod": "2026-12-12",
+    "sha256": "aa8b4d1d4d72a5f2e0e934c362fb677bd5781697bacc7e8e1114e973f6fa5b71"
   },
   "entries/may-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "75abc81c1c893bf4c55990f38fc25f3e0999ef86f6a078426a9036b57e8d00ca"
+    "lastmod": "2026-12-12",
+    "sha256": "c9d816b7263e9f0d7f1a42ac050f2375a8515ff15cd146599ab8490a173604fe"
   },
   "entries/may-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ca58e3b5c5387c1ea132009cdfb1094a52db5cef20a6b5cac047b35d337fde44"
+    "lastmod": "2026-12-12",
+    "sha256": "bdbcf07b369580effe23e9a0af2367d8260d36ff00072e34b75428dc62294a1d"
   },
   "entries/may-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a0a95f8e8af01023d3739c4e8ff69fde0d595133158190040e369deddb26d07f"
+    "lastmod": "2026-12-12",
+    "sha256": "7edf0dd16cf157045a26b9e9089d09cbab0976b22f54cc6fced36010bda385f4"
   },
   "entries/may-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "eeb450a7f7aac1f6b9b0edd15dbbc047f16137ef1100a4b65bf116426c071985"
+    "lastmod": "2026-12-12",
+    "sha256": "cb62b8542b909351eeee4faabcc9ce130725fc764751db5aaeaef4fb34a398e2"
   },
   "entries/may-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0091a8a9e0151ef176a61230d4fc101bdb91c4e1a0524a2ed3bb091e2a6fc013"
+    "lastmod": "2026-12-12",
+    "sha256": "f225da487932e1e698e9fbcb72910943382b6925a079e0b0e7e8e3f4a8d9146e"
   },
   "entries/may-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "67584b61416d01462de247eadb5abbd37b4fa36bf3caa0a2c5bf1f419136a1fc"
+    "lastmod": "2026-12-12",
+    "sha256": "4970e231fffafe9805a6b5addead380ba78412cb0c827d3db952a1c857d95cdb"
   },
   "entries/may-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "987fbf156a866ddc25e642423bdab286876f4e4f34f1c2250fee5abf5668b759"
+    "lastmod": "2026-12-12",
+    "sha256": "67ccae80e0cb77eeddf2533e90c8a3bb4fcb3da7d4446bb33ad8330591920ee8"
   },
   "entries/may-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "bbf0c1cfa3379b7904797ac50c2df6f7b17fab6d6b44c84a4b6b5f760993e518"
+    "lastmod": "2026-12-12",
+    "sha256": "532dc4645ded84b73a01fb786e689028e2bb75bbd8eccc57bba9a52b5c763e56"
   },
   "entries/may-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ff1147f5ac680ed4195812285649fa25a7d8f7560ed2cba2d4e0c94043f1ead4"
+    "lastmod": "2026-12-12",
+    "sha256": "6a76faddecfa667e551fb9c19b9df438453b63f7c98997e55836b7d9709e449c"
   },
   "entries/may-31/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "52105079b9fd74d2c0724b2496c5a477552de3d74622c5963d7d5c002be85238"
+    "lastmod": "2026-12-12",
+    "sha256": "a39f0dd68b6ca50e0c79602e559f018632f7122c8afa656a816eca2cab1a2619"
   },
   "entries/may-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0249d800a6da5cd43945301c0e4b59f6340272709b8dbb3d011f2d9743578629"
+    "lastmod": "2026-12-12",
+    "sha256": "a792fa0589d5b4b7b578fce9aeaaa57515a7b3dbdeb9247f8b723668ffdbf69d"
   },
   "entries/may-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0dac823f46840b147cab422e95153a75e5ea35e9041e424cf1f696524d6b996f"
+    "lastmod": "2026-12-12",
+    "sha256": "de063c2f83adc053501ea54491bd8aace29590abc5723d3a3bfc582b1a7bbf26"
   },
   "entries/may-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ed96e38b3058af20efdae94e403595648a80a5a8fce14c4bab91f8ddbd57d45c"
+    "lastmod": "2026-12-12",
+    "sha256": "cbd7b5cd7f17c474d30945c42cb294cacabd119e40403828d60c04be78fe9658"
   },
   "entries/may-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "92ae2388db74255ff69098c0642745d232188ec0d72476e4605342ee8795eeab"
+    "lastmod": "2026-12-12",
+    "sha256": "722fb1e98a7d98c6aa5b4cc43298f98dd14ce673c6af3a0853c400f912c307f4"
   },
   "entries/may-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "08e360075e0281ba5b927c3280a0d865697617e655746de4f6a13a3da5694f4b"
+    "lastmod": "2026-12-12",
+    "sha256": "0254d5fbb072d7a78a185e33d65ac7037a5ecef4da0d2f597aaae36fd4c34928"
   },
   "entries/may-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0dbc1296fa6879e0254b0ce1f07d6e194824c842c5f1dbe902d842835d7f60c2"
+    "lastmod": "2026-12-12",
+    "sha256": "24edc213c6cffc4f563449f21d31d56179440445f309d88b4e03ac34996263f6"
   },
   "entries/november-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2f6ccef6376ea2ca529af7866b39c20a68b42015a36919fadecc765d55cafdec"
+    "lastmod": "2026-12-12",
+    "sha256": "72ef61767901b2cb5caa8639c280409f3d4811862bb2fa008d3bc29a4c72a0a2"
   },
   "entries/november-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a26abf4c8c0871dd7bb3a75d7837426e2b1032f79c4834ae8062a1cec03c8d90"
+    "lastmod": "2026-12-12",
+    "sha256": "af36c1d52dd423ba98a63b035fb6fac18186291fbc7ffe1b830894ca680472c9"
   },
   "entries/november-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9cdde11766d21c7762037389385e6f52f16bbd7e825c80b0fecd8e1167950874"
+    "lastmod": "2026-12-12",
+    "sha256": "de4c4015e8f8228e8be4057c12c543c16c220ec45941a41a3ce241531478959d"
   },
   "entries/november-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7d3392ab91d372bb52ba234447cfa1ea4c58991b8f1a66638b1c0959b110cfa9"
+    "lastmod": "2026-12-12",
+    "sha256": "f65e2a616fce9dcf8653840f00aa97e2420a1585d0230d6158a2a4fc56b302c2"
   },
   "entries/november-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "61eb1b172a0570ee10355433c1d9aad8900901077c8709e20bc7eff0da9968bc"
+    "lastmod": "2026-12-12",
+    "sha256": "9c05d146fb528dc59288564175ef0b8f1f5bb28a315ca0269acea6a17a7f92fc"
   },
   "entries/november-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ea5bd8d09f1225239331bbe9b7d46d48c093c70c1b2628b91bf7b47d2a6d3bbd"
+    "lastmod": "2026-12-12",
+    "sha256": "41660a65d9c78e1b6b7f29555a6888c05fae0d83f5561e23d4969997f634ca15"
   },
   "entries/november-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d5130f6e5109dc57765e43fe00fc446a85b116e11dcb43a4faca437055f06b3a"
+    "lastmod": "2026-12-12",
+    "sha256": "de2011f6729430512c2276b0c9e9a4f33c78f2ea8625d3288aaea7057d8ffda9"
   },
   "entries/november-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "44891a86eaa38d8f73ce980bbc4289f4161ad209d5b773f09050b6adb30cc757"
+    "lastmod": "2026-12-12",
+    "sha256": "4df2330b6493126c0b4e895bbc0058cfe596c1086afc6d3fa2daf741370da828"
   },
   "entries/november-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8f1ac0cd22726d9c858da81da23dc52f3ddf231ef3641a84155e2e3411f7e7e0"
+    "lastmod": "2026-12-12",
+    "sha256": "db2696d243cee70b2e02b9389c2c34436aa73c7f6deb846b371b9732275ae44c"
   },
   "entries/november-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0edb6bcee40d4e2762b963479a604a6390334821a0afbd9b51fd080f619bf82c"
+    "lastmod": "2026-12-12",
+    "sha256": "47b4293a5c0ee7b12b7438f4f03b1ae165c0edfb9f41aa26c03ddb0a4a5b04ee"
   },
   "entries/november-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4c8178aab46d220a0fcfd8dc212daaa2ffdfc7385ae377fb04e4fbb0eb78449d"
+    "lastmod": "2026-12-12",
+    "sha256": "8b2bdc5c577af941b062771a6f8cdf5e211c43e90bc7225f72c9d9747fdf55ec"
   },
   "entries/november-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f930dd60616b7b4f3c0d86625028630ed8ae4d014d5ab6c90df56707b6961cdd"
+    "lastmod": "2026-12-12",
+    "sha256": "cf139955a495685014017e4e1bfb937851d8605028a63636fd77e06669806e18"
   },
   "entries/november-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "68e284600e339b924a15b5d5445cdfa327079cb3c36efaef7b0ce302a297d4f1"
+    "lastmod": "2026-12-12",
+    "sha256": "ebf5b254a061a4bf4f080ed7ccac6fc5b0c772daa7da604a4084b825818c1b90"
   },
   "entries/november-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "423905596673dc91be462a3ec1d2f609c9444111211a2b3ce1c83e221d52b10d"
+    "lastmod": "2026-12-12",
+    "sha256": "9961324aeb2ff8ea499764a6c7337601ce6dcf443c6bd189c61c769735affb08"
   },
   "entries/november-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b1284ea39074b266c727c60ca01c62876cf564600154f443180092fb34fffe51"
+    "lastmod": "2026-12-12",
+    "sha256": "5313f1b731278999d8572755d07d27f441d19c93ee6b9c1d0f7db6368dde4bac"
   },
   "entries/november-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d012ab24f2f2f80f9c809ebdca04e6e050bccd9d373f439a049b0a052da8a931"
+    "lastmod": "2026-12-12",
+    "sha256": "371278f17fbee7cb959eecad4510bc427baf7b1c8835dd22605967093d681419"
   },
   "entries/november-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b0c3e1c9868265b8814f087ea6dbeda35f518b1432590754add289ce6bf20de8"
+    "lastmod": "2026-12-12",
+    "sha256": "6efb1cfee6d98953cc0ad735fccab4c655e6355d9bacd461416c81cd69c88fd7"
   },
   "entries/november-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "d2f76af392365de9a8b716aa738048574676ba5e8efd0976cab824c17c34c039"
+    "lastmod": "2026-12-12",
+    "sha256": "fb7f203074ef40bdd9d5bbe5c89559096a68bc56dd425cf722e7ba7ea94b9d84"
   },
   "entries/november-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2bcfe01798fd84a10af4ccde13af35da25c88d5f89aa3f44c466319ca51cf29e"
+    "lastmod": "2026-12-12",
+    "sha256": "cd13ced4cab841c1a48f426c20c54ab6991b579e51f0baa155a9577847ede33e"
   },
   "entries/november-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "660e2dc1080cb7135ae3e6ebb33d5b650ac7cf0d50c61f6e365e0fdf0b8db682"
+    "lastmod": "2026-12-12",
+    "sha256": "407d190173ba3243ac8ca0134b025021c3550d98c6c11a4b4967e2cae3e847a3"
   },
   "entries/november-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f1e68b0ff75909e5fc4cb6d7dc5f8621c93d4a821fb7996a21111a23cbbeb10a"
+    "lastmod": "2026-12-12",
+    "sha256": "8d9547ff7a75e01bdaed43f5277e6180b2ceb961205056d5822b5ebfcce2a60d"
   },
   "entries/november-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "89c4aed2ae20bfe0c92e8db4e7f66f769d49ae29b4b73265ee91420b38b69d3e"
+    "lastmod": "2026-12-12",
+    "sha256": "1b6f6de6eacf066c2e3237e43dd3f1cd71a93629ec49001a9172f94c94ef6be7"
   },
   "entries/november-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "5852a6ad9d45250def37aa028b13194e3239998a665e913cc1360ba5493a5cea"
+    "lastmod": "2026-12-12",
+    "sha256": "d9633ef1635f1b2febf43c068cbed60cbe68504194e3ce985b2cdeb67b8b8ccd"
   },
   "entries/november-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "300a494545293c1a689e4941b4873dfb8abf37d297aee425f1a9b007a64a3bde"
+    "lastmod": "2026-12-12",
+    "sha256": "e6242bae6e451b0928ed7bad43ac5bbf82691f0af93ed366911d55938651e900"
   },
   "entries/november-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "be8fabb2f14407310f64bd29a16fb6831996f8490b6adb194d1f0bcd9550c5b2"
+    "lastmod": "2026-12-12",
+    "sha256": "1b285593c8f97883788eae50027adc0066a055763d7de6d2d79b6864eadec2be"
   },
   "entries/november-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2437e5a447ae35abbf73b3247f2cf02e5b314c904e5c09329f7170e3f84474d8"
+    "lastmod": "2026-12-12",
+    "sha256": "6ab796f2cce620fe1291362690157e6e1ea657c9959b0ea66e08b50291392182"
   },
   "entries/november-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "46a9e7d070c9f98379cc9c787ecdcfde8628f7759a588b78b1fb22153d40d498"
+    "lastmod": "2026-12-12",
+    "sha256": "1e9303b7a07d7b6aec6400604d322d6d1153f13cdec14db3d053f14a6be448de"
   },
   "entries/november-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "f06c2c4b02ffd2a490c3b3c110ee1e43f9def71cad90efe69f8e0aac7463f3bc"
+    "lastmod": "2026-12-12",
+    "sha256": "fc6662f17c0f7840288a7635b7665ac3bc3e6f3e348a729ecb30f8bf2df0a541"
   },
   "entries/november-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9c2a6819cecf54f08ecffdbec6244280eab5257680da180bcd121829fd27c9f2"
+    "lastmod": "2026-12-12",
+    "sha256": "2db6152765066d0fe16821eab6bca09e7836b685dcbd1dbca3c3aef9f6151c23"
   },
   "entries/november-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "fe05107a561731efed59c5c5fc9c4b750bb6dd92aee31cd2a417d08fd981fc50"
+    "lastmod": "2026-12-12",
+    "sha256": "8a472aa4cfeb34dc2b512f9ac0297d72f7faab9af191bd40b1f1cf13e2fce523"
   },
   "entries/october-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a958b6f30f9e57543c629c5f4e9a1578c62e82c97280204c68db32b7c6cc0a2a"
+    "lastmod": "2026-12-12",
+    "sha256": "c13739ae9b4b9e577e37511b0c37ebe8525766745fcf08dafbd8e96bfbd3331e"
   },
   "entries/october-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7114ec5f406ee0e59d8259c5ecc8992e2090617b73a2d93fa49c5524f41fe5fa"
+    "lastmod": "2026-12-12",
+    "sha256": "645e6c5e08a36daf96230b0755b94265379cc933562cf68ff85f386c64ea0e94"
   },
   "entries/october-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "da87cb7a48d60677f6400b90efbcab1ffddc17f315375b5b8455fa8cae422967"
+    "lastmod": "2026-12-12",
+    "sha256": "90827e448b4b6e2e94f4196c09fee955b0030c0277646905c1cb70383a443e23"
   },
   "entries/october-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4ed18405379d00f54e0fb207a07cfd13b1d7b87362ff671630cdf41508dc3a8f"
+    "lastmod": "2026-12-12",
+    "sha256": "0cac296391d839de8413498c2cab6337c5194c4b5bf6256f4c3a32bdce0250aa"
   },
   "entries/october-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "82d630071f917033e22ea829b66bf81ad0d8a449f4c3fbae7638201fb778cc21"
+    "lastmod": "2026-12-12",
+    "sha256": "e79b29cf181f0d3854040c0fee332cf532d10fa5c5e929115db78e7fca39768e"
   },
   "entries/october-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "58129f5fc7ed26f100d36b15c7d9844101e6bc4e9ea21ca8d4777ce6a2d8ee79"
+    "lastmod": "2026-12-12",
+    "sha256": "e5451a2997358639884555065582f90da3c89c8bb319900df5be8a4222761587"
   },
   "entries/october-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "09dbf2a683c7645fd30be7d55573ddb72a1d8d6cb198a6fe463326e0e0a78d1c"
+    "lastmod": "2026-12-12",
+    "sha256": "e514465ddc1370eb475db9dd19e1b4d34530d2fc041485018c9238a55d8cd7f5"
   },
   "entries/october-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9057bc5f4c54cd29b5935776a7c21cef600ba5ca2c11c90bfddde0e067b2a69a"
+    "lastmod": "2026-12-12",
+    "sha256": "a6311f7de63e587df9040414eb80c9236bbbf03fb4750c9ae4ca51bc4dd21c97"
   },
   "entries/october-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9fc8090d3cd95acd87ae4481247d6cc39503479ccf980f76ba116ed725cbae4a"
+    "lastmod": "2026-12-12",
+    "sha256": "a44eebe3ab80c62a96799f8afa9c63d1bf7201e9e71cd4b6d320fea4456b4e9a"
   },
   "entries/october-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "223ee1cc8e0841a5a26ea2ce6bd98478aa0eb8d4beee5c10ae1a6e3d1c6dd244"
+    "lastmod": "2026-12-12",
+    "sha256": "4c0e4a56014a34cb76ba85f23d9310071d7cae6974a6167039069f54e4fbe4a9"
   },
   "entries/october-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1ec43d5f070265addae0cc3a762e8fd892d47fd02ab131c0b966034fa777bbb1"
+    "lastmod": "2026-12-12",
+    "sha256": "0e0687c4fba91f17e5dbf0d57e9d708684463a7bc43e0ee35dae3b9dad99de17"
   },
   "entries/october-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "981266fa56a0a4eeec4ac08388bb417ce00d9db95f8d0f68888be3389bfa0b0c"
+    "lastmod": "2026-12-12",
+    "sha256": "fe0e9bda451e8b290ddb5873662a6f9ac8896e975907178acff49a5acd80b7c1"
   },
   "entries/october-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "999569c75ebd1db735e53da2cc2be2199337e2fdb81b19d4c386a5db8b696840"
+    "lastmod": "2026-12-12",
+    "sha256": "8d4205b0ac3fc803cfd555e40a6de8eb9f9a8b525efcd8459093705cc79e1cc7"
   },
   "entries/october-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2cec85db72c2abe2d4088a8f4b29f44ff5c08db54fabaa81d5d000b71630523e"
+    "lastmod": "2026-12-12",
+    "sha256": "1bf2ee637e67588dddc5bec637e3d256593a6ff4cff4a6004431bf89e8c2d7c3"
   },
   "entries/october-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9e7dd6da61a5c0ba9d0fd18ad040429c4c5f54fd6634cbd6d15ab5563583e659"
+    "lastmod": "2026-12-12",
+    "sha256": "f55392d90177a5dca0c89392b4fc60a0bea2c49f7d58aed45e6bab575657cd15"
   },
   "entries/october-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0f828883794bc8e19a4e1d05b8e842d9a9c36a116d38158cdaa541e39205f5ef"
+    "lastmod": "2026-12-12",
+    "sha256": "be902ecfe1a3c16bac73b85375c169f77d362c3689869299e1f8822558f10249"
   },
   "entries/october-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "088396b9652a92f9fff36d208bd5af5ee6d5f9d915e3a62a1f9798216633af11"
+    "lastmod": "2026-12-12",
+    "sha256": "638428870760b3707c299d61d76d3d9f9dda94d9de624f4a04c36145e53478ad"
   },
   "entries/october-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "bde1030c5c5650f32bf01ab751881d04790489e00fe5b884f3be500762240fe8"
+    "lastmod": "2026-12-12",
+    "sha256": "7b53ac4f91f281bef19da40709aecc55648068228c3586422e5746549d467e9d"
   },
   "entries/october-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "b63ca9cc86c4f69c391dc34ce52fc132513a27ff954632c65e1adc92fb49c279"
+    "lastmod": "2026-12-12",
+    "sha256": "c95e0099ecdef9775053375c094397d2a4cb91f6d1fc9e6ccd28a1e18a6380a9"
   },
   "entries/october-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "16c90f531b06372bb3aa77422a37e7829b3231a462981eef2774e51f1c32d866"
+    "lastmod": "2026-12-12",
+    "sha256": "78d44039deddc9971e5ce379aa021778995baf7fc6dae6d44bb25965674092d4"
   },
   "entries/october-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "bebfd59df79f5ac230384296fa3d956623cdb69eb79a92b3d9ae55d807ae7e4e"
+    "lastmod": "2026-12-12",
+    "sha256": "f222e25836c00cfa72b67b8cbd4c998969ab81855c1f9d0c9eb620514fb2ce4e"
   },
   "entries/october-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3b2016e5ede2723d399143d33c00ffe8ae951deaa4ceb855f97a2a62b8cb8401"
+    "lastmod": "2026-12-12",
+    "sha256": "9393c6ae00c05559f939da49ace6db1d1d3b57f8c2c97bd077fb1985a5a3e461"
   },
   "entries/october-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7551b84f1d4c35c839d4c0c6402d145ecc8d048f0b5659620f1f67242b70f7a4"
+    "lastmod": "2026-12-12",
+    "sha256": "d83fcc2ca2fdbcc7e464e1450233ddc05dfdd171ae92278ddbe85cc56b04b699"
   },
   "entries/october-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "71f672f4961589dd147b39741d8e36d118e3529886bdd8330b82d78b220990c2"
+    "lastmod": "2026-12-12",
+    "sha256": "44c26c38d781b2c3c4eb701d464162f39b621174a9d9cf2122e9cc6ab02d0318"
   },
   "entries/october-31/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3ecf76a8ea8b761cbc30b3943941697ee4f481140fef0ff0e3242b9b9fbdd83e"
+    "lastmod": "2026-12-12",
+    "sha256": "1722f9d2433c188a32a16bae9aba1646002edbe12d75c36b3423ecfdf667db21"
   },
   "entries/october-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "364156ad8f3dcd038723347d98a91fb46b3efb704ee38a2cf75ff065209df574"
+    "lastmod": "2026-12-12",
+    "sha256": "a816c7744347c76043203f4fede320231bdcc54f85a5fd5d88cf0dd1b367b61c"
   },
   "entries/october-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "013a0c588650172074d9ed924620d92c0dc724302d8e66207f35d90e69bc9c78"
+    "lastmod": "2026-12-12",
+    "sha256": "cccdf71da9338b91b0107df0a63e9cb378358c4186be2598617b8ccfd6509c6c"
   },
   "entries/october-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "5ef789020cc2118260f778f0ee1bd294e13bc5725d707250fcc03b01b7281c08"
+    "lastmod": "2026-12-12",
+    "sha256": "8c267d69947a873492f3e0f728ff2d328ce3cd58d2f4722f331aa18ac339d8ad"
   },
   "entries/october-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "bc113379ea550a0052a650b968ce6d55e7b4a6914b835c46f4cd17622d973106"
+    "lastmod": "2026-12-12",
+    "sha256": "870737ed445e132da73e2c875e5744eef938d8735a16a0880d3cd3c03261c1ee"
   },
   "entries/october-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "495c875698a60857b889f01a74ee088fa38857cd747027391dd5f1ee13c78b76"
+    "lastmod": "2026-12-12",
+    "sha256": "ff3178f8415556e753570006e69c6c870dedf7a12277855430eefea799c004d4"
   },
   "entries/october-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "3c567ef41853ce63b1fad299a3e625d3604ed19aaf8209974daefb2b6c4e698f"
+    "lastmod": "2026-12-12",
+    "sha256": "03c3173e7b508897e6fba2913028a3d720b946cf757db5c9648d102c8f832a58"
   },
   "entries/september-1/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e20bab47aafaf180f1b553d65eaf025da82e6293ed1b372421b1668b9d9abbb5"
+    "lastmod": "2026-12-12",
+    "sha256": "efb9021d05d7e3916a8d6095b1e4aceb38dde53ffb4afc293a9d45eb1de615eb"
   },
   "entries/september-10/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7c3c4db47da77754eb01c11272c2573f8f6f7f3608413945ce1e5160e7c3b513"
+    "lastmod": "2026-12-12",
+    "sha256": "720b634ae73caeab5c496aa3c914c721383028c4a04f2883c04a020d9a7ec9b6"
   },
   "entries/september-11/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "a19716f113c3b8011836e9a35d28d5c2d30b66db8754853d4df012382f4e6142"
+    "lastmod": "2026-12-12",
+    "sha256": "a0e3b109ceae19f817cfc2a2ac4f6e98d743524533af890e0006ea3df7311e65"
   },
   "entries/september-12/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "1c96ad6bf56f24e714197c26dd0b8e17804cc50b256c263e92395144afbc600c"
+    "lastmod": "2026-12-12",
+    "sha256": "89e2b3d9c49334bbb4486e4f0ad7123f179b612742e6e88ad03eb4c0f657a69b"
   },
   "entries/september-13/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "527dab0fa777ac6a64387a09c93f801e04d3d6932812feacb334e0264586948b"
+    "lastmod": "2026-12-12",
+    "sha256": "a9efda95a151acdc3b073e5f68d23f43513c747cd21594a155bced742268984e"
   },
   "entries/september-14/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "900f6f41a34c1d0a19646208a3ddfdd4c88947b1b0cab6651607e0f7447eb753"
+    "lastmod": "2026-12-12",
+    "sha256": "752b47e52ac716052c1cd410e9afd40ebfc93e02d9391d05f2067815f1540f80"
   },
   "entries/september-15/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "146467effaf96cb2b73b5f4b143b236b5357c02a313aa7e768af0ed5dee91d03"
+    "lastmod": "2026-12-12",
+    "sha256": "953508ed222a1fc48635840c28b1776877e2ed8fe18cdbe25beeccff284a3418"
   },
   "entries/september-16/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "2a5b2d12a3878c912fdacc2bd097d500536c79ae13a8b929abb928970b855f2c"
+    "lastmod": "2026-12-12",
+    "sha256": "c475f74903ace54e2d9daa0a14d0f3fd5f00399d1b8c236e5ae4d099499e2625"
   },
   "entries/september-17/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9c4223f0ed59651eccbc40aa4f996a52dfa9081084c5cfd1e56e34339a2fb523"
+    "lastmod": "2026-12-12",
+    "sha256": "5f0cfd3a279d54c6d3f03f5d72c6196c217a2b7ef8fff9e209e85624cdb003ab"
   },
   "entries/september-18/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "708cf17f84f742ba804c151626d72dd93c13e8d3a0cc72aec09fa376dd0d0dc6"
+    "lastmod": "2026-12-12",
+    "sha256": "b19f5a7ee566ba9f6c5f2fc4eea112981488b1353bf97f93ece11b425530f2de"
   },
   "entries/september-19/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "cb2480f7959ce8ae0f2fb58f50b823146a77b0d5796273264b020583dd51f699"
+    "lastmod": "2026-12-12",
+    "sha256": "1733257c6b1ff6bf2848e0e29e1d19502f705335ca13cb09cd513afdb42378ed"
   },
   "entries/september-2/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "cf7ced24659a5cef17b0822b92cac662636444715295568b198f559867ed5a1b"
+    "lastmod": "2026-12-12",
+    "sha256": "5be2f2259e7e5f9e081a1d68cd48b41f8c02786a799ec53a35cf044429724c48"
   },
   "entries/september-20/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "4b4bc001baa15b951ee23c27442e4c2b6015b6654ef2a9b523985859adb0a0a9"
+    "lastmod": "2026-12-12",
+    "sha256": "ab1cbb543784fc75a3e43dc09bad09750b71481aeeb37ed205eec21b3d846875"
   },
   "entries/september-21/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8051700f2c6491c371f4c0a07b432e1d197468360809cc57d608ecdd78ec0632"
+    "lastmod": "2026-12-12",
+    "sha256": "04c32f7826b76dda4cea5948b9929f12a06c891d81274489e9b8a44c52c03fb4"
   },
   "entries/september-22/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "587a8a9d652e0bb23f2ef638a9bba63bc02d2fd84a6cbf78d7dcf92ccf9b0698"
+    "lastmod": "2026-12-12",
+    "sha256": "c47f5a1ce18fd85b31f5ffa5deb2398caabefb7850202295e489f62fe96987b1"
   },
   "entries/september-23/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8e478e19616a981ed128214f96849391dbf9ed474e90c3f7ca1e28db46049dc0"
+    "lastmod": "2026-12-12",
+    "sha256": "d7655a8a8ca5b98a34f3db4d2ef9a07475af5882b2590528e0f5295fda4074a1"
   },
   "entries/september-24/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "5567952944715ed2dffb68dff97b00c5b9d1335380fa3948782945cf1f8fc79b"
+    "lastmod": "2026-12-12",
+    "sha256": "bb274015f2ff262fb48afb2dbad65949db1a3ad4e2954cd8391e086657ff12a4"
   },
   "entries/september-25/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "21e7b051c14fd5e77e40cd5fd11a14e2775ff24123f7e5d41b9851cae82f103c"
+    "lastmod": "2026-12-12",
+    "sha256": "e3846a221b66b40251edf403921ed72b8fee827865774b6596929ee9262eb382"
   },
   "entries/september-26/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "c9d7d44f714c0d8a115c982046e6140939fc1a85bf5b51d11f7175e6818d7e09"
+    "lastmod": "2026-12-12",
+    "sha256": "546b179f2893ed9cbb842697cb283f490448474d77315780b3cbc01338de1bac"
   },
   "entries/september-27/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "bf1cffae10937e1f55088c8b826c35b735126e9d3b908f9c1b552357398ff42a"
+    "lastmod": "2026-12-12",
+    "sha256": "8a185091dc0b3c4ead96fb548244f522a36258fa8e07977cd9a45a727fba287b"
   },
   "entries/september-28/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "9aaf23aedd7a76fd589459b59d48615e7854633f78ff7b5b820a055ece21e126"
+    "lastmod": "2026-12-12",
+    "sha256": "14bb09fecec7f28a0090cfcc4f38aeada394a99a674cec14362ad7bf47832fb6"
   },
   "entries/september-29/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "acbf858489cf9db4a32726853f3a86857b0774a44fde42e0f41fe7961c71a23d"
+    "lastmod": "2026-12-12",
+    "sha256": "9acf44791e51534e1640408d17bac2344f343ec5aef0a3acb3ad24aa7d75053e"
   },
   "entries/september-3/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "e890ec2d56720dd6a71e65f6e79c25ceb3c1651d07319ebb883b7f642aaaf5a8"
+    "lastmod": "2026-12-12",
+    "sha256": "f788fda130aaf6a280c47cf95c88198a1db7b63b02fdc2b925d1f9c6a8433872"
   },
   "entries/september-30/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "0af451a2134c86715022e5e010f585e320a4dddd213c851aafe2b2d7c1ab8aff"
+    "lastmod": "2026-12-12",
+    "sha256": "b0298c589a97ab685952dca233b009d4f74f3b2831cbbd21b6c1090912f66f02"
   },
   "entries/september-4/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "91f252316e112c43d460078ebdfd474127c017f020108f57bfad6ab002256804"
+    "lastmod": "2026-12-12",
+    "sha256": "a559c5790f5b9212a0579afe2de7f53655ef4cf0c055f56f68f32d465a650e77"
   },
   "entries/september-5/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "17792e1ed4761cc2bcd7e34a817720d63c5a16bc7fcf10888141237cbd8dd9cd"
+    "lastmod": "2026-12-12",
+    "sha256": "7855aef8fdce3735097d7c77cc12451f6bde2900fa9746a02308d4540572f366"
   },
   "entries/september-6/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "fa30ec917a1d5b598bc665d4ba1d659c70603f2eba0a88cae065cfc1ae4f800f"
+    "lastmod": "2026-12-12",
+    "sha256": "818697d902edf07be506df7bd682bb73374b7bfc0209db3da4b16923e2efb38f"
   },
   "entries/september-7/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "8975ef6913cef2ea2b2f1b37615f4dd5237e6e87a256b918b91372c254c29984"
+    "lastmod": "2026-12-12",
+    "sha256": "976873dc71022d53e1ef1c614aba70784ba142404cf58490b06076c674458147"
   },
   "entries/september-8/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "ee98a9298ee6487e0991fe353e34e852690b1380be8db60941fb9fb5f08588de"
+    "lastmod": "2026-12-12",
+    "sha256": "ad90d3deee89066b43177c349264c063e1c3523463a57436359b0f1b8bb08235"
   },
   "entries/september-9/index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "5e00ca7c87ccffb8d582b3e9eb70ba69cd594c111c0f2a3f03d7ebaf4db5cba8"
+    "lastmod": "2026-12-12",
+    "sha256": "c313461c4ccbfe0e073bf1274b2d4fccc649ce728c9c6dc23f39e630d40123de"
   },
   "explore/index.html": {
-    "lastmod": "2026-11-01",
-    "sha256": "b74be0f24838030eaf1b9dbdfe334d6bb96608b04db6c15b5264381a781ab506"
+    "lastmod": "2026-12-12",
+    "sha256": "342c3500ac1ffad208a2d8e5c1d59581b831e774d8e156f0b1e7723c2c5e1a7e"
   },
   "index.html": {
-    "lastmod": "2026-12-04",
-    "sha256": "7e8c398a53e3a93c8de5712aea062aa6599df80a95c6cb28f1fa3e76626c6683"
+    "lastmod": "2026-12-12",
+    "sha256": "f283fa4ecd755019038e236e7db716eba07ffeaec5f939b4a5bdad8faa92123b"
   }
 }

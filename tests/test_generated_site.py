@@ -1,11 +1,14 @@
 from datetime import date, timedelta
 import json
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.generate_entry_pages import ROOT, SITE_URL, generate_site
+from tools.generate_entry_pages import (
+    ROOT, SITE_URL, generate_site, render_reader_controls, render_site_header, render_site_footer,
+)
 
 
 MONTH_SLUGS = (
@@ -19,6 +22,49 @@ def load_data(filename):
 
 
 class GeneratedSiteTests(unittest.TestCase):
+    def test_day_and_collection_navigation_cover_the_same_approved_readings(self):
+        entries = load_data("entries.json")
+        routes = load_data("routes.json")
+        assignments = load_data("entry_topics.json")
+        taxonomy = load_data("topic_taxonomy.json")
+        steps = {}
+        for date_key, route in routes.items():
+            html = (ROOT / route.lstrip("/") / "index.html").read_text()
+            match = re.search(r'id="collection-data">(.+?)</script>', html)
+            self.assertIsNotNone(match, route)
+            steps[date_key] = json.loads(match.group(1))
+            self.assertEqual(set(steps[date_key]), {
+                f"{facet}={slug}"
+                for field, facet in (("topics", "topic"), ("reader_needs", "need"))
+                for slug in assignments[date_key][field]
+            })
+            for key in steps[date_key]:
+                self.assertIn(f'href="/explore/?{key}"', html)
+
+        for field, facet in (("topics", "topic"), ("reader_needs", "need")):
+            for group in taxonomy[field]:
+                slug = group["slug"]
+                key = f"{facet}={slug}"
+                members = [e for e in entries if slug in assignments[e["mmdd"]][field]]
+                for i, member in enumerate(members):
+                    step = steps[member["mmdd"]][key]
+                    self.assertEqual(step["name"], group["name"])
+                    self.assertEqual((step["number"], step["total"]), (i + 1, len(members)))
+                    self.assertEqual(step.get("previous"), routes[members[i - 1]["mmdd"]] if i else None)
+                    if i + 1 == len(members):
+                        self.assertNotIn("next", step)
+                    else:
+                        self.assertEqual(step["next"], routes[members[i + 1]["mmdd"]])
+                        self.assertEqual(step["next_title"], members[i + 1]["title"])
+
+    def test_shared_reader_controls_and_navigation_match_the_static_pages(self):
+        for name, page in (("index", "home"), ("about", "about"), ("copyright", "copyright")):
+            html = (ROOT / f"{name}.html").read_text()
+            self.assertIn(render_site_header("", page), html)
+            self.assertIn(render_site_footer(""), html)
+            if page == "home":
+                self.assertIn(render_reader_controls(), html)
+
     def test_all_calendar_dates_match_generated_routes_and_pages(self):
         entries = load_data("entries.json")
         leap_year = date(2024, 1, 1)
