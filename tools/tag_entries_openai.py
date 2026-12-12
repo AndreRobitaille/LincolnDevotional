@@ -18,7 +18,7 @@ ENTRIES_PATH = ROOT / "data" / "entries.json"
 TOPIC_TAXONOMY_PATH = ROOT / "data" / "topic_taxonomy.json"
 ENTRY_TOPICS_PATH = ROOT / "data" / "entry_topics.json"
 CACHE_PATH = ROOT / "data" / "entry_topics_cache.json"
-MODEL = "gpt-5-mini"
+MODEL = "gpt-6.1-terra"
 
 
 def load_json(path: Path):

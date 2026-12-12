@@ -149,6 +149,10 @@ class TopicPolicyTests(unittest.TestCase):
                     with self.assertRaises(TimeoutError):
                         tagger.main([])
                 self.assertEqual(paths["ENTRY_TOPICS_PATH"].read_text(), "{}")
+                with patch.object(tagger, "MODEL", "different-model"), patch.object(tagger, "fetch_assignment") as fetch:
+                    with self.assertRaisesRegex(ValueError, "model changed"):
+                        tagger.main(["--resume"])
+                    fetch.assert_not_called()
                 with patch.object(tagger, "fetch_assignment", return_value=response("b")) as fetch:
                     tagger.main(["--resume"])
                 self.assertEqual(fetch.call_count, 1)
