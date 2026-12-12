@@ -85,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
   dateInput.addEventListener("click", (event) => {
     event.stopPropagation();
   });
+  dateInput.hidden = false;
 
   let latestSelection = 0;
   dateInput.addEventListener("change", async () => {

@@ -57,12 +57,6 @@ EXPLORE_DESCRIPTION = (
 )
 ENTRY_TITLE_SUFFIX = " • Lincoln's Devotional"
 ENTRY_TITLE_LIMIT = 65
-FONT_STYLESHEET = (
-    "https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400"
-    "&family=Newsreader:wght@400;500;600&display=swap"
-)
-READER_VERSION = "20261212"
-ANALYTICS_SRC_VERSION = "20261212"
 SITEMAP_LASTMOD_CACHE = "data/sitemap_lastmod.json"
 ROUTES_PATH = ROOT / "data" / "routes.json"
 REQUIRED_FIELDS = ("mmdd", "month", "day", "display_date", "title", "bible_verse", "verse_ref", "poem")
@@ -94,18 +88,63 @@ def current_lastmod_date():
     return date.today().isoformat()
 
 
-def render_font_links():
-    href = FONT_STYLESHEET
-    return (
-        '<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
-        '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
-        f'    <link rel="preload" as="style" href="{href}" onload="this.onload=null;this.rel=\'stylesheet\'" />\n'
-        f'    <noscript><link rel="stylesheet" href="{href}" /></noscript>'
-    )
+@cache
+def versioned_asset(filename):
+    digest = hashlib.sha256((ROOT / filename).read_bytes()).hexdigest()[:12]
+    return f"{filename}?v={digest}"
 
 
-def render_analytics_script(src):
-    return f'<script defer src="{src}"></script>'
+def render_page_assets(prefix, page):
+    # Apply the saved reading layout before first paint, even on a slow connection.
+    initial_layout = """<script>
+      (() => {
+        const layout = document.documentElement.dataset;
+        layout.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        layout.translation = "kjv";
+        layout.loading = "";
+        const steps = document.getElementById("collection-data");
+        if (steps && location.hash && Object.hasOwn(JSON.parse(steps.textContent), location.hash.slice(1))) {
+          layout.loading = "collection";
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+          delete layout.loading;
+          // If preferences failed to load, leave both translations readable.
+          if (document.querySelector(".open-settings").hidden) delete layout.translation;
+          if (typeof readingLibrary === "undefined") {
+            document.querySelector('.site-nav [href$="#library"]').hidden = true;
+          }
+        });
+        try {
+          layout.theme = localStorage.getItem("theme") || layout.theme;
+          layout.size = JSON.parse(localStorage.getItem("treasure.size")) || "normal";
+          layout.translation = JSON.parse(localStorage.getItem("treasure.translation")) || "kjv";
+        } catch {}
+      })();
+    </script>"""
+    # Discover scripts while the HTML downloads. Deferred scripts still run in order.
+    scripts = ["library.js", "theme.js"]
+    if page == "explore":
+        scripts.append("explore.js")
+    elif page in ("home", "entry"):
+        scripts.extend(["reader.js", "permalink.js"])
+        scripts.append("script.js" if page == "home" else "static-entry-nav.js")
+    scripts.append("analytics.js")
+    return "\n    ".join([
+        initial_layout,
+        f'<link rel="stylesheet" href="{prefix}{versioned_asset("style.css")}" />',
+        f'<link rel="preload" href="{prefix}assets/fonts/newsreader-latin-v26.woff2" as="font" type="font/woff2" crossorigin />',
+        f'<link rel="preload" href="{prefix}assets/fonts/crimsonpro-latin-v28.woff2" as="font" type="font/woff2" crossorigin />',
+        *(f'<script defer src="{prefix}{versioned_asset(name)}"></script>' for name in scripts),
+    ])
+
+
+def refresh_static_assets(path, page):
+    html = path.read_text(encoding="utf-8")
+    start, end = "<!-- Page assets -->", "<!-- End page assets -->"
+    before, rest = html.split(start, 1)
+    _, after = rest.split(end, 1)
+    block = render_page_assets("", page)
+    path.write_text(f"{before}{start}\n    {block}\n    {end}{after}", encoding="utf-8")
 
 
 def build_description(entry):
@@ -146,11 +185,6 @@ def render_common_social_meta(site_url, entry=None, title=None, description=None
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />'''
 
 
-@cache
-def build_static_asset_version():
-    return hashlib.sha256((ROOT / "static-entry-nav.js").read_bytes()).hexdigest()[:12]
-
-
 def render_static_date_picker(entry):
     return f"""
               <div
@@ -160,7 +194,7 @@ def render_static_date_picker(entry):
               >
                 <span class="date-picker-label">Jump to</span>
                 <span class="current-date-display">{escape(entry['display_date'])}</span>
-                <input type="date" class="nav-date-input" aria-label="Jump to another date" aria-describedby="dateJumpStatus" />
+                <input type="date" class="nav-date-input" aria-label="Jump to another date" aria-describedby="dateJumpStatus" hidden />
               </div>"""
 
 
@@ -420,11 +454,11 @@ def build_search_index(entries, esv_cache):
 
 
 def render_facet_chip(slug, label, count, facet):
-    disabled = ' data-disabled="true"' if count == 0 else ""
+    disabled = " disabled" if count == 0 else ""
     count_html = f'<span class="facet-chip-count">{count}</span>' if count else '<span class="facet-chip-count facet-chip-count--zero">0</span>'
     return (
-        f'<button class="facet-chip" type="button" data-facet="{facet}" '
-        f'data-slug="{escape(slug)}"{disabled} aria-pressed="false">'
+        f'<button class="facet-chip" type="submit" name="{facet}" '
+        f'value="{escape(slug)}"{disabled} aria-pressed="false">'
         f'<span class="facet-chip-label">{escape(label)}</span>{count_html}</button>'
     )
 
@@ -446,7 +480,7 @@ def render_explore_results(payload):
         )
         sections.append(
             f'<section class="explore-month" id="month-{month["number"]}"><header class="explore-month-header">'
-            f'<h3 class="explore-month-title" tabindex="-1">{escape(month["name"])}</h3>'
+            f'<h2 class="explore-month-title" tabindex="-1">{escape(month["name"])}</h2>'
             f'<span class="explore-month-count">{count_label}</span></header>'
             f'<ul class="explore-entries-list">{items}</ul></section>'
         )
@@ -498,14 +532,25 @@ def render_explore_page(topic_taxonomy, payload, site_url):
     <meta property="og:description" content="{escape(EXPLORE_DESCRIPTION)}" />
     <meta property="og:url" content="{site_url}/explore/" />
     {render_common_social_meta(site_url, title=EXPLORE_TITLE, description=EXPLORE_DESCRIPTION)}
-    {render_font_links()}
-    <link rel="stylesheet" href="../style.css?v={READER_VERSION}" />
-    {render_analytics_script(f"../analytics.js?v={ANALYTICS_SRC_VERSION}")}
+    {render_page_assets("../", "explore")}
   </head>
   <body>
     <div class="page">
       {render_site_header("../", "explore")}
       <main class="main-content explore-main">
+        <p class="explore-opening" role="status" hidden></p>
+        <script>
+          (() => {{
+            const params = new URLSearchParams(location.search);
+            const library = ["#library", "#history"].includes(location.hash);
+            if (!library && !params.get("topic") && !params.get("need") && !history.state?.search) return;
+            const opening = document.querySelector(".explore-opening");
+            opening.textContent = library ? "Opening your library…" : "Finding devotions…";
+            opening.hidden = false;
+            // Reveal the static archive even if the enhancement script fails.
+            document.addEventListener("DOMContentLoaded", () => {{ opening.hidden = true; }});
+          }})();
+        </script>
         <header class="explore-header">
           <h1 class="entry-title">Find a devotion for today’s need</h1>
           <p class="explore-filter-description" data-filter-description hidden></p>
@@ -526,11 +571,11 @@ def render_explore_page(topic_taxonomy, payload, site_url):
         <section class="explore-filters" aria-label="Filter devotions">
           <div class="explore-search" hidden>
             <label class="facet-legend" for="devotion-search">Search devotions</label>
-            <input id="devotion-search" type="search" placeholder="Word, phrase, or scripture reference" aria-describedby="search-status" />
+            <input id="devotion-search" type="search" placeholder="Word, phrase, or Bible reference" aria-describedby="search-status" />
             <p id="search-status" class="explore-search-status" role="status"></p>
           </div>
           <div class="explore-retired" data-retired-filter role="status" hidden></div>
-          <div class="collection-picker" hidden>
+          <form class="collection-picker" method="get" hidden>
             <fieldset class="facet-group" data-facet-group="need">
               <legend class="facet-legend">By need</legend>
               <div class="facet-chips" role="group" aria-label="Reader-need filters">{need_chips_html}</div>{needs_note}
@@ -542,7 +587,7 @@ def render_explore_page(topic_taxonomy, payload, site_url):
                 {topic_groups}
               </fieldset>
             </details>
-          </div>
+          </form>
         </section>
         <div class="explore-summary">
           <span class="explore-count" data-result-count aria-live="polite">{payload['total']} devotions</span>
@@ -561,9 +606,6 @@ def render_explore_page(topic_taxonomy, payload, site_url):
       {render_site_footer("../")}
     </div>
     <script type="application/json" id="explore-data">{inline_payload}</script>
-    <script src="../library.js?v={READER_VERSION}"></script>
-    <script src="../theme.js?v={READER_VERSION}"></script>
-    <script src="../explore.js?v={READER_VERSION}"></script>
   </body>
 </html>"""
 
@@ -606,9 +648,8 @@ def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, ste
     {render_common_social_meta(site_url, entry, share_title, description)}
     {prev_head_link}
     {next_head_link}
-    {render_font_links()}
-    <link rel="stylesheet" href="../../style.css?v={READER_VERSION}" />
-    {render_analytics_script(f"../../analytics.js?v={ANALYTICS_SRC_VERSION}")}
+    <script type="application/json" id="collection-data">{inline_json(steps)}</script>
+    {render_page_assets("../../", "entry")}
   </head>
   <body>
     <div class="page">
@@ -622,7 +663,7 @@ def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, ste
             <h1 class="entry-title">{escape(entry['title'])}</h1>
           </header>
           <section class="entry-section entry-section--scripture">
-            <h3 class="entry-section-title">Scripture</h3>
+            <h2 class="entry-section-title">Scripture</h2>
             <div class="verse-reference">
               <p class="entry-verse-ref">{escape(entry['verse_ref'])}</p>
               {render_reader_controls()}
@@ -636,7 +677,7 @@ def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, ste
             </div>
           </section>
           <section class="entry-section entry-poem">
-            <h3 class="entry-section-title">Poem</h3>
+            <h2 class="entry-section-title">Poem</h2>
             <div class="entry-text">{poem_html}</div>
           </section>
         </article>
@@ -646,12 +687,6 @@ def render_entry_page(entry, previous_entry, next_entry, esv_text, site_url, ste
       {render_reading_actions(href, link_title, topic_chips)}
       {render_site_footer("../../")}
     </div>
-    <script src="../../static-entry-nav.js?v={build_static_asset_version()}"></script>
-    <script type="application/json" id="collection-data">{inline_json(steps)}</script>
-    <script src="../../library.js?v={READER_VERSION}"></script>
-    <script src="../../theme.js?v={READER_VERSION}"></script>
-    <script src="../../reader.js?v={READER_VERSION}"></script>
-    <script src="../../permalink.js?v=20260519a"></script>
   </body>
 </html>
 """
@@ -857,8 +892,9 @@ def main():
     topic_taxonomy = load_json(ROOT / "data" / "topic_taxonomy.json")
     entry_topics = load_json(ROOT / "data" / "entry_topics.json")
     validate_topics(topic_taxonomy, entry_topics, entries)
-    for relative in ("index.html", "about.html", "copyright.html"):
+    for relative, page in (("index.html", "home"), ("about.html", "about"), ("copyright.html", "copyright")):
         refresh_static_share_meta(OUTPUT_ROOT / relative, SITE_URL)
+        refresh_static_assets(OUTPUT_ROOT / relative, page)
     generate_site(entries, esv_cache, OUTPUT_ROOT, SITE_URL, topic_taxonomy=topic_taxonomy, entry_topics=entry_topics)
 
 

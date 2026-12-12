@@ -34,6 +34,7 @@ FIXTURE_HTML = """<!doctype html>
     <aside class="entry-permalink hidden" id="devotionLinkArea" aria-label="Share this devotion">
       <a id="devotionLink" class="entry-permalink-link" href="#">Share this devotion</a>
     </aside>
+    <!--home-slot:nearby--><!--/home-slot:nearby-->
   </body>
 </html>
 """
@@ -145,6 +146,42 @@ class RenderHomeReadingTests(unittest.TestCase):
         page.feed(stamped)
         self.assertIn("hidden", page.nodes["esvBlock"]["attrs"]["class"].split())
         self.assertEqual(page.text("entryEsv"), "")
+
+    def test_nearby_readings_follow_the_366_day_calendar_and_keep_their_own_translations_and_links(self):
+        entries = json.loads((ROOT / "data/entries.json").read_text())
+        esv = json.loads((ROOT / "data/esv_cache.json").read_text())
+        routes = json.loads((ROOT / "data/routes.json").read_text())
+        for when, expected in (
+            (date(2026, 1, 1), ["1230", "1231", "0101", "0102", "0103"]),
+            (date(2026, 2, 28), ["0226", "0227", "0228", "0229", "0301", "0302"]),
+            (date(2026, 3, 1), ["0227", "0228", "0229", "0301", "0302", "0303"]),
+            (date(2024, 2, 29), ["0227", "0228", "0229", "0301", "0302"]),
+        ):
+            with self.subTest(when=when):
+                reading = build_reading(entries, esv, routes, when)
+                nearby = json.loads(reading.nearby_json)
+                self.assertEqual(list(nearby), expected)
+                for day, item in nearby.items():
+                    self.assertEqual(item["mmdd"], day)
+                    self.assertEqual(item["href"], routes[day])
+                    self.assertEqual(item["esv"], esv[day]["text"])
+                    source = next(entry for entry in entries if entry["mmdd"] == day)
+                    for field in ("title", "display_date", "bible_verse", "verse_ref", "poem"):
+                        self.assertEqual(item[field], source[field])
+
+    def test_nearby_data_cannot_end_the_script_and_is_replaced_on_each_refresh(self):
+        entries, esv, routes = fixture_data()
+        entries[1]["poem"] = 'A line with </script> & "quotes"'
+        reading = build_reading(entries, esv, routes, date(2026, 11, 19))
+        stamped, sitemap = apply_home_reading(FIXTURE_HTML, FIXTURE_SITEMAP, reading)
+        self.assertNotIn("<", reading.nearby_json)
+        self.assertEqual(json.loads(reading.nearby_json)["0229"]["poem"], entries[1]["poem"])
+        entries[1]["poem"] = "Revised"
+        other = build_reading(entries, esv, routes, date(2024, 2, 29))
+        stamped, _ = apply_home_reading(stamped, sitemap, other)
+        self.assertEqual(stamped.count('id="nearby-readings"'), 1)
+        self.assertIn(other.nearby_json, stamped)
+        self.assertNotIn(reading.nearby_json, stamped)
 
     def test_utc_after_six_pm_central_stamps_the_central_date(self):
         now = datetime(2026, 11, 20, 0, 30, tzinfo=timezone.utc)

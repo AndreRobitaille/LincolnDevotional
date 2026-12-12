@@ -166,6 +166,28 @@ python3 -m playwright install chromium
 python3 -m unittest discover -s tests
 ```
 
+### Reader performance
+
+The daily refresh includes today's reading and the nearest readings in the home
+page. This keeps the first Previous and Next taps quick even when a reader's
+local date differs from Chicago's. The book always includes February 29, so the
+refresh accounts for the extra entry in non-leap years. Jumping farther loads
+the full archive once for that page. Dated readings and the monthly archive work
+without JavaScript.
+
+Run `python3 tools/generate_entry_pages.py` after editing the site CSS or JavaScript.
+It updates the asset URLs on all pages using hashes of the files. Keep the daily
+reading and its neighbors together by using `tools/render_home_reading.py` to
+change the date.
+
+The reader serves the same Latin WOFF2 files from Google Fonts locally. The
+original files are [Newsreader](https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBAbNJYQ.woff2),
+[Crimson Pro](https://fonts.gstatic.com/s/crimsonpro/v28/q5uDsoa5M_tv7IihmnkabARboYE.woff2)
+and [Crimson Pro italic](https://fonts.gstatic.com/s/crimsonpro/v28/q5uSsoa5M_tv7IihmnkabAReu49Y_Bo-HVKMBi6Ue6s8fNE.woff2).
+Their licenses are in [assets/fonts](assets/fonts). When changing fonts, check
+the reading and By Topic on a narrow screen with a slow connection. Watch for
+moved controls and changed line breaks, including with saved reading preferences.
+
 ### Scripts
 
 - **Tag entries** — `python3 tools/tag_entries_openai.py --dry-run --limit 2 --report`

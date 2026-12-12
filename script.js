@@ -1,332 +1,131 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const devotionalContent = {
-        title: document.getElementById('entryTitle'),
-        displayDateElement: document.getElementById('entryDisplayDate'),
-        devotional: document.getElementById('entryDevotional'), // KJV
-        esv: document.getElementById('entryEsv'),
-        esvBlock: document.getElementById('esvBlock'),
-        verseRef: document.getElementById('entryVerseRef'),
-        poem: document.getElementById('entryPoem')
-    };
+(() => {
+    "use strict";
 
-    const prevDayBtn = document.getElementById('prevDayBtn');
-    const nextDayBtn = document.getElementById('nextDayBtn');
-    const currentDisplayDateNav = document.getElementById('currentDisplayDate');
-    const datePicker = document.getElementById('datePicker');
-    const datePickerWrap = document.getElementById('datePickerWrap');
-    const permalinkArea = document.getElementById('devotionLinkArea');
-    const permalinkLink = document.getElementById('devotionLink');
-    const pageRoot = document.getElementById('devotionalContent');
+    const home = document.getElementById("devotionalContent");
+    const picker = document.getElementById("datePicker");
+    const displayDate = document.getElementById("currentDisplayDate");
+    const status = document.getElementById("dateJumpStatus") || document.querySelector(".reader-status");
+    let nearby = {};
+    try {
+        nearby = JSON.parse(document.getElementById("nearby-readings").textContent);
+    } catch {
+        // An older cached home page can still use the full archive.
+    }
+    const today = new Date();
+    let year = today.getFullYear();
+    let displayedYear = year;
+    let requestedDay = home.dataset.entryMmdd;
+    let selection = 0;
+    let archive;
 
-    let allEntries = [];
-    let esvCache = {};
-    let routeMap = {};
-    let currentDate = new Date();
-    let currentYear = currentDate.getFullYear();
-    let currentEntry = null;
-
-    // --- Data Loading ---
-    async function loadDevotionals() {
-        try {
-            // Fetch both data files in parallel
-            const [entriesResponse, esvResponse] = await Promise.all([
-                fetch('data/entries.json'),
-                fetch('data/esv_cache.json').catch(e => {
-                    console.warn("Could not load ESV cache:", e);
-                    return null;
-                })
-            ]);
-            const routesResponse = await fetch('data/routes.json').catch(() => null);
-
-            if (!entriesResponse.ok) {
-                throw new Error(`HTTP error loading entries! status: ${entriesResponse.status}`);
-            }
-            allEntries = await entriesResponse.json();
-
-            if (esvResponse && esvResponse.ok) {
-                try {
-                    esvCache = await esvResponse.json();
-                } catch (e) {
-                    console.error("Error parsing ESV cache:", e);
-                }
-            }
-
-            if (routesResponse && routesResponse.ok) {
-                try {
-                    routeMap = await routesResponse.json();
-                } catch (e) {
-                    console.error("Error parsing routes manifest:", e);
-                }
-            }
-
-            // Set date picker to today and load today's entry
-            const today = new Date();
-            datePicker.value = today.toLocaleDateString('en-CA'); 
-            currentDate = today;
-            currentYear = today.getFullYear();
-            displayEntryForDate(currentDate);
-        } catch (error) {
-            console.error("Could not load devotional data:", error);
-            if (!renderedMmdd()) {
-                devotionalContent.title.textContent = "Error loading data.";
-                devotionalContent.devotional.textContent = error.message;
-            } else {
-                pageRoot.dispatchEvent(new Event('readingchange'));
-            }
-        }
+    function dayKey(date) {
+        return String((date.getMonth() + 1) * 100 + date.getDate()).padStart(4, "0");
     }
 
-    // --- Date Formatting and Finding ---
-    function getMMDD(date) {
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
-        const day = date.getDate().toString().padStart(2, '0');
-        return `${month}${day}`;
+    function pickerValue(day) {
+        // The devotional always has February 29, even in a non-leap year.
+        const pickerYear = day === "0229" && new Date(year, 1, 29).getMonth() !== 1 ? 2024 : year;
+        return String(pickerYear).padStart(4, "0") + "-" + day.slice(0, 2) + "-" + day.slice(2);
     }
 
-    // Formats date for display (e.g., "June 2")
-    function formatDisplayDate(date) {
-        return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-    }
-    
-    // Formats date for display in nav (e.g., "June 2, 2025")
-    function formatNavDate(date) {
-        return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    async function fetchData(name) {
+        const response = await fetch("data/" + name + ".json");
+        if (!response.ok) throw new Error("Could not load " + name);
+        return response.json();
     }
 
-
-    function findEntry(date) {
-        const mmdd = getMMDD(date);
-        return allEntries.find(entry => entry.mmdd === mmdd);
+    // Only browsing beyond the days in the HTML needs the full archive.
+    async function loadReading(day) {
+        archive ??= Promise.all([
+            fetchData("entries"),
+            fetchData("esv_cache").catch(() => ({})),
+            fetchData("routes").catch(() => ({})),
+        ]);
+        const [entries, esv, routes] = await archive;
+        const entry = entries.find(item => item.mmdd === day);
+        const required = ["title", "display_date", "verse_ref", "bible_verse", "poem"];
+        if (!entry || !required.every(field => typeof entry[field] === "string" && entry[field])) {
+            throw new Error("Reading unavailable");
+        }
+        return { ...entry, esv: esv?.[day]?.text, href: routes?.[day] };
     }
 
-    function findEntryIndex(entry) {
-        return allEntries.findIndex(item => item.mmdd === entry.mmdd);
-    }
-
-    function buildPermalinkHref(entry) {
-        return routeMap[entry.mmdd] || null;
-    }
-
-    function updatePermalink(entry) {
-        if (!permalinkArea || !permalinkLink) {
-            return;
-        }
-
-        if (!entry) {
-            permalinkArea.classList.add('hidden');
-            permalinkLink.removeAttribute('href');
-            return;
-        }
-
-        const href = buildPermalinkHref(entry);
-        if (!href) {
-            permalinkArea.classList.add('hidden');
-            permalinkLink.removeAttribute('href');
-            return;
-        }
-
-        if (permalinkLink.getAttribute('href') !== href) {
-            permalinkLink.href = href;
-        }
-        const datePart = entry.display_date ? ` — ${entry.display_date}` : '';
-        const titlePart = entry.title ? `: ${entry.title}` : '';
-        const linkTitle = `The Believer's Daily Treasure${datePart}${titlePart}`;
-        if (permalinkLink.dataset.linkTitle !== linkTitle) {
-            permalinkLink.dataset.linkTitle = linkTitle;
-        }
-        permalinkArea.classList.remove('hidden');
-    }
-
-    function renderedMmdd() {
-        return pageRoot && pageRoot.dataset.entryMmdd ? pageRoot.dataset.entryMmdd : '';
-    }
-
-    function rememberRendered(entry) {
-        if (!pageRoot) {
-            return;
-        }
-        if (entry && entry.mmdd) {
-            pageRoot.dataset.entryMmdd = entry.mmdd;
-            return;
-        }
-        delete pageRoot.dataset.entryMmdd;
-    }
-
-    function replaceText(node, value) {
-        if (node && node.textContent !== value) {
-            node.textContent = value;
-        }
-    }
-
-    function getAdjacentEntry(entry, direction) {
-        if (!entry || !allEntries.length) {
-            return null;
-        }
-
-        const currentIndex = findEntryIndex(entry);
-        if (currentIndex < 0) {
-            return null;
-        }
-
-        const nextIndex = (currentIndex + direction + allEntries.length) % allEntries.length;
-        return allEntries[nextIndex];
-    }
-
-    function buildPickerDate(entry, year) {
-        if (!entry) {
-            return null;
-        }
-
-        const pickerDate = new Date(year, entry.month - 1, entry.day);
-        if (pickerDate.getMonth() !== entry.month - 1 || pickerDate.getDate() !== entry.day) {
-            return null;
-        }
-
-        return pickerDate;
-    }
-
-    function syncDatePicker(entry, pickerDate) {
-        if (!datePicker || !currentDisplayDateNav) {
-            return;
-        }
-
-        if (entry) {
-            replaceText(currentDisplayDateNav, entry.display_date || formatDisplayDate(pickerDate || currentDate));
-        } else if (pickerDate) {
-            replaceText(currentDisplayDateNav, formatNavDate(pickerDate));
+    function display(entry) {
+        const { esv, href } = entry;
+        document.getElementById("entryTitle").textContent = entry.title;
+        document.getElementById("entryDisplayDate").textContent = entry.display_date;
+        document.getElementById("entryVerseRef").textContent = entry.verse_ref;
+        document.getElementById("entryDevotional").textContent = entry.bible_verse;
+        document.getElementById("entryEsv").textContent = esv || "";
+        document.getElementById("esvBlock").classList.toggle("hidden", !esv);
+        const lines = entry.poem.split(/\r?\n/).map(text => {
+            const line = document.createElement("div");
+            line.className = text.trim() ? "poem-line" : "poem-line poem-line--blank";
+            line.textContent = text;
+            return line;
+        });
+        document.getElementById("entryPoem").replaceChildren(...lines);
+        const link = document.getElementById("devotionLink");
+        document.getElementById("devotionLinkArea").hidden = !href;
+        if (href) {
+            link.href = href;
+            link.dataset.linkTitle = "The Believer's Daily Treasure — " + entry.display_date + ": " + entry.title;
         } else {
-            replaceText(currentDisplayDateNav, 'Select a date');
+            link.removeAttribute("href");
         }
-
-        const pickerValue = pickerDate ? pickerDate.toLocaleDateString('en-CA') : '';
-        if (datePicker.value !== pickerValue) {
-            datePicker.value = pickerValue;
-        }
+        home.dataset.entryMmdd = entry.mmdd;
     }
 
-    function displayEntry(entry, pickerDate = null) {
-        currentEntry = entry;
-        currentDate = pickerDate || currentDate;
-
-        syncDatePicker(entry, pickerDate);
-
-        if (entry && renderedMmdd() === entry.mmdd) {
-            if (buildPermalinkHref(entry)) {
-                updatePermalink(entry);
+    async function selectDay(day) {
+        const request = ++selection;
+        requestedDay = day;
+        status.textContent = "";
+        if (day !== home.dataset.entryMmdd) {
+            home.setAttribute("aria-busy", "true");
+            if (!nearby[day]) displayDate.textContent = "Loading…";
+            try {
+                const entry = nearby[day] || await loadReading(day);
+                if (request !== selection) return;
+                display(entry);
+            } catch {
+                // A failed download must be retryable even after switching back to a nearby day.
+                archive = null;
+                if (request !== selection) return;
+                requestedDay = home.dataset.entryMmdd;
+                year = displayedYear;
+                status.textContent = "Couldn’t load that reading. Choose the date again to retry.";
             }
-            pageRoot.dispatchEvent(new Event('readingchange'));
-            return;
         }
-
-        if (entry) {
-            const mmdd = entry.mmdd;
-
-            devotionalContent.title.textContent = entry.title || 'Title not found';
-            devotionalContent.displayDateElement.textContent = entry.display_date || formatDisplayDate(pickerDate || currentDate);
-            devotionalContent.devotional.textContent = entry.bible_verse || 'Verse not found.';
-
-            if (esvCache && esvCache[mmdd] && esvCache[mmdd].text) {
-                devotionalContent.esv.textContent = esvCache[mmdd].text;
-                devotionalContent.esvBlock.classList.remove('hidden');
-            } else {
-                devotionalContent.esv.textContent = '';
-                devotionalContent.esvBlock.classList.add('hidden');
-            }
-
-            devotionalContent.verseRef.textContent = entry.verse_ref || '';
-
-            if (entry.poem) {
-                renderPoemLines(entry.poem);
-            } else {
-                devotionalContent.poem.textContent = 'Poem not found.';
-            }
-
-            updatePermalink(entry);
-            rememberRendered(entry);
-            pageRoot.dispatchEvent(new Event('readingchange'));
-            return;
-        }
-
-        devotionalContent.title.textContent = 'No Entry Available';
-        devotionalContent.displayDateElement.textContent = pickerDate ? formatDisplayDate(pickerDate) : '';
-        devotionalContent.devotional.textContent = 'There is no devotional entry for this day.';
-        devotionalContent.verseRef.textContent = '';
-        devotionalContent.esvBlock.classList.add('hidden');
-        devotionalContent.poem.textContent = '';
-        updatePermalink(null);
-        rememberRendered(null);
+        displayDate.textContent = document.getElementById("entryDisplayDate").textContent;
+        displayedYear = year;
+        home.removeAttribute("aria-busy");
+        picker.value = pickerValue(requestedDay);
+        home.dispatchEvent(new Event("readingchange"));
     }
 
-    // --- Display Logic ---
-    function renderPoemLines(poemText) {
-        if (!poemText) {
-            devotionalContent.poem.textContent = '';
-            return;
-        }
-
-        const fragment = document.createDocumentFragment();
-        const lines = poemText.split(/\r?\n/);
-        lines.forEach((line) => {
-            const lineElement = document.createElement('div');
-            lineElement.classList.add('poem-line');
-            const cleanedLine = line.replace(/\r/g, '');
-            if (!cleanedLine.trim()) {
-                lineElement.classList.add('poem-line--blank');
-            }
-            lineElement.textContent = cleanedLine;
-            fragment.appendChild(lineElement);
-        });
-        devotionalContent.poem.replaceChildren(fragment);
+    function move(direction) {
+        // Use the leap-year calendar for all 366 readings and year-end wraparound.
+        const month = Number(requestedDay.slice(0, 2));
+        const day = Number(requestedDay.slice(2));
+        const adjacent = new Date(2024, month - 1, day + direction);
+        year += adjacent.getFullYear() - 2024;
+        selectDay(dayKey(adjacent));
     }
 
-    function displayEntryForDate(date) {
-        const entry = findEntry(date);
-        currentYear = date.getFullYear();
-        currentDate = date;
-        displayEntry(entry, date);
-    }
-
-    // --- Event Listeners ---
-    prevDayBtn.addEventListener('click', () => {
-        const previousEntry = getAdjacentEntry(currentEntry, -1);
-        if (previousEntry) {
-            displayEntry(previousEntry, buildPickerDate(previousEntry, currentYear));
-        }
+    document.getElementById("prevDayBtn").addEventListener("click", () => move(-1));
+    document.getElementById("nextDayBtn").addEventListener("click", () => move(1));
+    picker.addEventListener("change", () => {
+        if (!picker.value) return;
+        const [selectedYear, month, day] = picker.value.split("-");
+        year = Number(selectedYear);
+        selectDay(month + day);
+    });
+    picker.addEventListener("click", event => event.stopPropagation());
+    document.getElementById("datePickerWrap").addEventListener("click", () => {
+        if (typeof picker.showPicker === "function") picker.showPicker();
+        else picker.focus();
     });
 
-    nextDayBtn.addEventListener('click', () => {
-        const nextEntry = getAdjacentEntry(currentEntry, 1);
-        if (nextEntry) {
-            displayEntry(nextEntry, buildPickerDate(nextEntry, currentYear));
-        }
-    });
-
-    datePicker.addEventListener('change', () => {
-        const selectedDateValue = datePicker.value; // YYYY-MM-DD
-        if (selectedDateValue) {
-            // Date picker gives date in local timezone based on YYYY-MM-DD.
-            // new Date('YYYY-MM-DD') can have timezone issues (interprets as UTC midnight).
-            // Safer:
-            const parts = selectedDateValue.split('-');
-            const year = parseInt(parts[0], 10);
-            const month = parseInt(parts[1], 10) - 1; // Month is 0-indexed in JS Date
-            const day = parseInt(parts[2], 10);
-            const selectedDate = new Date(year, month, day);
-            currentYear = year;
-            displayEntryForDate(selectedDate);
-        }
-    });
-
-    if (datePickerWrap) {
-        datePickerWrap.addEventListener('click', () => {
-            if (typeof datePicker.showPicker === 'function') {
-                datePicker.showPicker();
-                return;
-            }
-            datePicker.focus();
-        });
-    }
-
-    // Initial load
-    loadDevotionals();
-});
+    home.querySelector(".entry-controls").hidden = false;
+    selectDay(dayKey(today));
+})();
