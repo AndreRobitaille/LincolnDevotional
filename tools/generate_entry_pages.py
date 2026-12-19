@@ -46,10 +46,6 @@ ESV_CACHE_PATH = ROOT / "data" / "esv_cache.json"
 OUTPUT_ROOT = ROOT
 SITE_URL = "https://lincolndevotional.com"
 SITE_NAME = "The Believer's Daily Treasure"
-HOMEPAGE_DESCRIPTION = (
-    "A short daily Christian devotional with Scripture for every day, drawn from "
-    "The Believer’s Daily Treasure, the devotional Abraham Lincoln carried."
-)
 EXPLORE_TITLE = "All 366 Daily Devotions by Date and Topic • Lincoln's Devotional"
 EXPLORE_DESCRIPTION = (
     "Browse all 366 daily devotions from The Believer's Daily Treasure by month, "

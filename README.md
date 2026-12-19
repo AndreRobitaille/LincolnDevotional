@@ -172,8 +172,11 @@ The daily refresh includes today's reading and the nearest readings in the home
 page. This keeps the first Previous and Next taps quick even when a reader's
 local date differs from Chicago's. The book always includes February 29, so the
 refresh accounts for the extra entry in non-leap years. Jumping farther loads
-the full archive once for that page. Dated readings and the monthly archive work
-without JavaScript.
+the same `data/search-index.json` that Explore loads on demand. Browsers can
+reuse it for an hour. If that request fails, the reader uses `entries.json`
+and `routes.json` for KJV navigation and retries the index on the next distant
+jump. The source `data/esv_cache.json` is a build input excluded from FTPS.
+Dated readings and the monthly archive work without JavaScript.
 
 Run `python3 tools/generate_entry_pages.py` after editing the site CSS or JavaScript.
 It updates the asset URLs on all pages using hashes of the files. Keep the daily

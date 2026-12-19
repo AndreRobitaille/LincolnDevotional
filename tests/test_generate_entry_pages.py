@@ -670,17 +670,23 @@ class GenerateEntryPagesTests(unittest.TestCase):
         for field in ("publisher", "editor", "author", "datePublished", "about"):
             self.assertNotIn(field, data)
         title = "Lincoln's Daily Devotional: The Believer's Daily Treasure"
-        description = "A short daily Christian devotional with Scripture and a poem for every day, from The Believer's Daily Treasure, the devotional Abraham Lincoln carried."
+        description = "A short daily Christian devotional with Scripture and a poem for every day, from The Believer's Daily Treasure, the devotional Abraham Lincoln owned."
         self.assertEqual(description_meta, description)
         self.assertIn(f"<title>{title}</title>", html)
         self.assertIn(f'<meta property="og:title" content="{title}" />', html)
         self.assertIn(f'<meta name="twitter:title" content="{escape(title)}" />', html)
         self.assertIn(f'<meta property="og:description" content="{description}" />', html)
+        self.assertIn(f'<meta name="twitter:description" content="{escape(description)}" />', html)
         self.assertEqual(data["name"], "The Believer's Daily Treasure")
         self.assertIn('<h1 class="site-title">The Believer\'s Daily Treasure</h1>', html)
         self.assertEqual(len(re.findall(r"<h1\b", html)), 1)
         self.assertIn('<a aria-current="page" href="/">Today</a>', html)
         assert_page_assets(self, html, "")
+
+    def test_site_summary_describes_passages_and_ownership(self):
+        summary = (ROOT / "llms.txt").read_text()
+        self.assertIn("a King James Bible passage", summary)
+        self.assertIn("Abraham Lincoln owned", summary)
 
     def test_home_has_no_intro_and_keeps_the_noscript_browse_link(self):
         home = (ROOT / "index.html").read_text()
@@ -695,7 +701,7 @@ class GenerateEntryPagesTests(unittest.TestCase):
 
     def test_about_and_copyright_promote_the_page_heading(self):
         for relative, heading in (
-            ("about.html", "The Daily Devotional Abraham Lincoln Carried"),
+            ("about.html", "The Daily Devotional Abraham Lincoln Owned"),
             ("copyright.html", "Copyright and Public Domain Notice"),
         ):
             html = (ROOT / relative).read_text()

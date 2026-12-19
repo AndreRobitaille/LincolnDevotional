@@ -1,6 +1,6 @@
 # Lincoln's Daily Devotional (The Believer's Daily Treasure)
 
-> A free digital edition of The Believer's Daily Treasure, the 19th-century daily Christian devotional Abraham Lincoln carried. 366 daily readings, each with one King James Bible verse (1769 Oxford text), an ESV parallel, and a short period poem. Restored from an early Presbyterian Board of Publication printing.
+> A free digital edition of The Believer's Daily Treasure, the 19th-century daily Christian devotional Abraham Lincoln owned. 366 daily readings, each with a King James Bible passage (1769 Oxford text), an ESV parallel, and a short period poem. Restored from an early Presbyterian Board of Publication printing.
 
 ## Key pages
 - [About this edition](https://lincolndevotional.com/about.html): history of the book, Lincoln's copy, editorial approach
