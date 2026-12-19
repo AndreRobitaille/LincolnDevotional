@@ -34,20 +34,32 @@
         return response.json();
     }
 
-    // Only browsing beyond the days in the HTML needs the full archive.
-    async function loadReading(day) {
-        archive ??= Promise.all([
-            fetchData("entries"),
-            fetchData("esv_cache").catch(() => ({})),
-            fetchData("routes").catch(() => ({})),
-        ]);
-        const [entries, esv, routes] = await archive;
+    function readingFor(entries, day) {
         const entry = entries.find(item => item.mmdd === day);
         const required = ["title", "display_date", "verse_ref", "bible_verse", "poem"];
         if (!entry || !required.every(field => typeof entry[field] === "string" && entry[field])) {
             throw new Error("Reading unavailable");
         }
-        return { ...entry, esv: esv?.[day]?.text, href: routes?.[day] };
+        return entry;
+    }
+
+    // Reuse Explore's download for dates outside the embedded readings.
+    async function loadReading(day) {
+        archive ??= fetchData("search-index").then(records => records.map(record => ({
+            ...record, bible_verse: record.kjv, poem: record.devotional,
+        })));
+        const pending = archive;
+        try {
+            return readingFor(await pending, day);
+        } catch {
+            // Keep KJV navigation available and retry the index on the next jump.
+            if (archive === pending) archive = null;
+            const [entries, routes] = await Promise.all([
+                fetchData("entries"),
+                fetchData("routes").catch(() => ({})),
+            ]);
+            return { ...readingFor(entries, day), href: routes[day] };
+        }
     }
 
     function display(entry) {
@@ -88,8 +100,6 @@
                 if (request !== selection) return;
                 display(entry);
             } catch {
-                // A failed download must be retryable even after switching back to a nearby day.
-                archive = null;
                 if (request !== selection) return;
                 requestedDay = home.dataset.entryMmdd;
                 year = displayedYear;

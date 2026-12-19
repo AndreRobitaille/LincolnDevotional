@@ -1,7 +1,7 @@
 {
   "about.html": {
-    "lastmod": "2026-12-12",
-    "sha256": "ea91921089714dcf24a4ae3f4a5208f9eba5153d400a63a0fa3b84edd477a0af"
+    "lastmod": "2026-12-19",
+    "sha256": "a4b594bc7ecd2f2f099c26023e0479abe9d5af2b86775c020e11572dafa1dc99"
   },
   "copyright.html": {
     "lastmod": "2026-12-12",
@@ -1476,7 +1476,7 @@
     "sha256": "0715ed2670af180a3580a85f27518c0988925c5bcfe2a486518a74b5b40349bf"
   },
   "index.html": {
-    "lastmod": "2026-12-12",
-    "sha256": "bde345e917f4591616896c1eac406a23e8614e6e507220af1b81a7778385140f"
+    "lastmod": "2026-12-19",
+    "sha256": "9fb3dad0498fe8cf153d3db3dcd0814ce8dbbed392f344ef6a05fc6dff4d5876"
   }
 }

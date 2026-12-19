@@ -114,6 +114,12 @@ class GeneratedSiteTests(unittest.TestCase):
                 self.assertEqual(record["ref"], entries[mmdd]["verse_ref"])
                 self.assertTrue(record["text"].strip())
 
+    def test_esv_source_cache_is_excluded_and_legacy_upload_is_denied(self):
+        workflow = (ROOT / ".github/workflows/deploy.yml").read_text()
+        self.assertIn("**/data/esv_cache.json", workflow.split("exclude: |")[1].split())
+        self.assertRegex((ROOT / ".htaccess").read_text(),
+                         r'<Files "esv_cache\.json">\s+Require all denied\s+</Files>')
+
     def test_local_environment_files_are_neither_tracked_nor_deployed(self):
         tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
         secrets = [

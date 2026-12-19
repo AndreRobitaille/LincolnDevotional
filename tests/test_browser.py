@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 START_ENTRY = "entries/january-1/"
 LEAP_ENTRY = "entries/february-29/"
 ROUTE_MAP = "**/data/routes.json"
+READING_INDEX = "**/data/search-index.json"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -110,10 +111,53 @@ class BrowserTests(unittest.TestCase):
             self.assertEqual(page.evaluate("readingLibrary.list('recent').map(item => item.day)"),
                              ["0101", "1231", "1230"])
 
+    def test_distant_jump_and_search_use_the_same_index_without_the_esv_cache(self):
+        with self.page(timezone_id="UTC") as page:
+            self.serve_home(page, date(2026, 8, 8))
+            page.clock.set_fixed_time(datetime(2026, 8, 8, 12, tzinfo=timezone.utc))
+            requests = []
+            page.on("request", lambda request: requests.append(request.url) if request.url.endswith(
+                ("entries.json", "esv_cache.json", "routes.json", "search-index.json")
+            ) else None)
+            page.goto(self.url)
+            self.assertEqual(requests, [])
+            page.locator("#datePicker").fill("2026-01-02")
+            expect(page.locator("#entryDisplayDate")).to_have_text("January 2")
+            expect(page.locator("#entryEsv")).to_contain_text("ransomed from the futile ways")
+            expect(page.locator("#entryDevotional")).to_contain_text("ye were not redeemed")
+            expect(page.locator("#devotionLink")).to_have_attribute("href", "/entries/january-2/")
+            page.locator("#nextDayBtn").click()
+            expect(page.locator("#entryDisplayDate")).to_have_text("January 3")
+            index = self.url + "data/search-index.json"
+            self.assertEqual(requests, [index])
+            page.goto(self.url + "explore/")
+            self.assertEqual(requests, [index])
+            page.get_by_role("searchbox").fill("ransomed from the futile ways")
+            expect(page.locator(".explore-entry")).to_have_count(1)
+            expect(page.locator(".explore-entry")).to_contain_text("ESV:")
+            # Playwright routing disables HTTP caching. Both pages must use the same URL.
+            self.assertEqual(requests, [index, index])
+
+    def test_index_failure_falls_back_to_kjv_and_next_jump_recovers_esv(self):
+        with self.page(timezone_id="UTC") as page:
+            self.serve_home(page, date(2026, 1, 1))
+            page.clock.set_fixed_time(datetime(2026, 1, 1, 12, tzinfo=timezone.utc))
+            page.route(READING_INDEX, lambda route: route.fulfill(status=503), times=1)
+            page.goto(self.url)
+            page.locator("#datePicker").fill("2026-08-08")
+            expect(page.locator("#entryDisplayDate")).to_have_text("August 8")
+            expect(page.locator("#entryDevotional")).to_be_visible()
+            expect(page.locator("#entryEsv")).to_be_empty()
+            expect(page.locator("#devotionLink")).to_have_attribute("href", "/entries/august-8/")
+            page.locator("#nextDayBtn").click()
+            expect(page.locator("#entryDisplayDate")).to_have_text("August 9")
+            expect(page.locator("#entryEsv")).not_to_be_empty()
+
     def test_home_failed_date_change_preserves_the_reading_and_retries(self):
         with self.page(timezone_id="UTC") as page:
             self.serve_home(page, date(2026, 2, 28))
             page.clock.set_fixed_time(datetime(2026, 2, 28, 12, tzinfo=timezone.utc))
+            page.route(READING_INDEX, lambda route: route.fulfill(status=503), times=1)
             page.route("**/data/entries.json", lambda route: route.fulfill(status=503), times=1)
             page.goto(self.url)
             page.locator("#nextDayBtn").click()
@@ -134,17 +178,17 @@ class BrowserTests(unittest.TestCase):
             self.serve_home(page, date(2026, 1, 1))
             page.clock.set_fixed_time(datetime(2026, 1, 1, 12, tzinfo=timezone.utc))
             pending = []
-            page.route("**/data/entries.json", lambda route: pending.append(route))
+            page.route(READING_INDEX, lambda route: pending.append(route))
             page.goto(self.url)
             picker = page.locator("#datePicker")
-            with page.expect_request("**/data/entries.json"):
+            with page.expect_request(READING_INDEX):
                 picker.fill("2026-08-08")
             expect(page.locator("#currentDisplayDate")).to_have_text("Loading…")
             picker.fill("2026-09-08")
             picker.fill("2026-01-02")
             expect(page.locator("#entryDisplayDate")).to_have_text("January 2")
             self.assertEqual(len(pending), 1)
-            with page.expect_response("**/data/entries.json"):
+            with page.expect_response(READING_INDEX):
                 pending[0].continue_()
             picker.fill("2026-10-23")
             expect(page.locator("#entryDisplayDate")).to_have_text("October 23")
@@ -157,13 +201,14 @@ class BrowserTests(unittest.TestCase):
             self.serve_home(page, date(2026, 1, 1))
             page.clock.set_fixed_time(datetime(2026, 1, 1, 12, tzinfo=timezone.utc))
             pending = []
-            page.route("**/data/entries.json", lambda route: pending.append(route), times=1)
+            page.route(READING_INDEX, lambda route: pending.append(route), times=1)
+            page.route("**/data/entries.json", lambda route: route.fulfill(status=503), times=1)
             page.goto(self.url)
             picker = page.locator("#datePicker")
-            with page.expect_request("**/data/entries.json"):
+            with page.expect_request(READING_INDEX):
                 picker.fill("2026-08-08")
             picker.fill("2026-01-01")
-            with page.expect_response("**/data/entries.json"):
+            with page.expect_response(READING_INDEX):
                 pending[0].fulfill(status=503)
             expect(page.locator("#currentDisplayDate")).to_have_text("January 1")
             expect(page.locator("#dateJumpStatus")).to_be_empty()
@@ -402,7 +447,9 @@ class BrowserTests(unittest.TestCase):
             page.get_by_role("button", name="ESV", exact=True).click()
             page.get_by_role("button", name="Close").click()
             expect(kjv).to_be_hidden()
-            page.route("**/data/esv_cache.json", lambda route: route.fulfill(json={}))
+            index = json.loads((ROOT / "data/search-index.json").read_text())
+            next(entry for entry in index if entry["mmdd"] == "0229")["esv"] = ""
+            page.route(READING_INDEX, lambda route: route.fulfill(json=index))
             page.goto(self.url)
             page.locator("#datePicker").fill("2024-02-29")
             expect(page.locator("#entryDisplayDate")).to_have_text("February 29")
